@@ -106,7 +106,7 @@
                                         <label class="font-label-md text-[13px] text-text-primary" for="login-password">
                                             Password</label>
                                         <a class="font-caption text-xs text-primary-light hover:underline"
-                                            href="#">Forgot Password?</a>
+                                            href="{{ route('ShowForgotPassword') }}">Forgot Password?</a>
                                     </div>
                                     <div class="relative flex items-center">
                                         <span

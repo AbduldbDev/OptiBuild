@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ForgotPasswordController;
 
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
@@ -20,6 +21,12 @@ Route::post('/register', [RegisterController::class, 'register'])->name('registe
 Route::get('/register/otp', [RegisterController::class, 'showOtpVerifyForm'])->name('showOtpVerifyForm');
 Route::post('/register/otp', [RegisterController::class, 'verify'])->name('verifyOtp');
 Route::post('/register/otp-resend', [RegisterController::class, 'resend'])->name('resendOtp');
+
+Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotPasswordForm'])->name('ShowForgotPassword');
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+
+Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])->name('password.update');
 
 
 Route::middleware(['auth', 'UserType:user'])->group(function () {
