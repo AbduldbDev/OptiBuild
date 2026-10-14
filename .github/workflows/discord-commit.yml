@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Send each commit to Discord
+      - name: Send Discord notification for each commit
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           REPO: ${{ github.repository }}
@@ -22,24 +22,38 @@ jobs:
           import json
           import os
           import urllib.request
+          import urllib.error
 
-          event_path = os.environ["GITHUB_EVENT_PATH"]
+          webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
 
-          with open(event_path, encoding="utf-8") as f:
+          if not webhook:
+              raise SystemExit("DISCORD_WEBHOOK secret is empty or unavailable")
+
+          if not webhook.startswith("https://discord.com/api/webhooks/"):
+              raise SystemExit(
+                  "Unexpected webhook URL format. "
+                  "Check the DISCORD_WEBHOOK GitHub secret."
+              )
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
               event = json.load(f)
 
           commits = event.get("commits", [])
 
+          if not commits:
+              print("No commits to notify.")
+              raise SystemExit(0)
+
           for commit in commits:
-              message = commit.get("message", "").splitlines()[0]
+              message = commit.get("message", "").splitlines()
+              message = message[0] if message else "(no message)"
+              sha = commit.get("id", "")
+              short_sha = sha[:7]
               url = commit.get("url", "")
-              author = commit.get("author", {}).get(
-                  "name", "Unknown"
-              )
-              short_sha = commit.get("id", "")[:7]
+              author = commit.get("author", {}).get("name", "Unknown")
 
               content = (
-                  f"**New Commit**\n"
+                  f"📦 **New Commit**\n"
                   f"**Repository:** `{os.environ['REPO']}`\n"
                   f"**Branch:** `{os.environ['BRANCH']}`\n"
                   f"**Pushed by:** {os.environ['ACTOR']}\n"
@@ -55,14 +69,17 @@ jobs:
               }).encode("utf-8")
 
               req = urllib.request.Request(
-                  os.environ["DISCORD_WEBHOOK"],
+                  webhook,
                   data=payload,
-                  headers={
-                      "Content-Type": "application/json"
-                  },
+                  headers={"Content-Type": "application/json"},
                   method="POST"
               )
 
-              with urllib.request.urlopen(req, timeout=15) as res:
-                  print(f"Sent {short_sha}: HTTP {res.status}")
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      print(f"Sent commit {short_sha}: HTTP {response.status}")
+              except urllib.error.HTTPError as e:
+                  print(f"Discord returned HTTP {e.code}")
+                  print("Response:", e.read().decode("utf-8", errors="replace"))
+                  raise
           PY
