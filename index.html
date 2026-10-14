@@ -1,0 +1,2165 @@
+<!doctype html>
+
+<html class="scroll-smooth" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta content="web_standard" name="shell-type" />
+        <title>PRAS Laguna | Predictive Risk Assessment System</title>
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link
+            crossorigin=""
+            href="https://fonts.gstatic.com"
+            rel="preconnect"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            @layer base {
+                html,
+                body {
+                    margin: 0;
+                    padding: 0;
+                }
+                body {
+                    overscroll-behavior: none;
+                }
+                main > :first-child {
+                    margin-top: 0 !important;
+                }
+                main > :last-child {
+                    margin-bottom: 0 !important;
+                }
+            }
+            ::-webkit-scrollbar {
+                display: none;
+            }
+        </style>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            background: "#f9f9ff",
+                            "tertiary-fixed": "#83f5eb",
+                            "on-secondary": "#ffffff",
+                            "secondary-dark": "#9C8130",
+                            "on-surface": "#131c2a",
+                            "risk-very-high-tint": "#FBE5E6",
+                            "tertiary-container": "#004d48",
+                            surface: "#FFFFFF",
+                            "tertiary-fixed-dim": "#65d9cf",
+                            "primary-fixed-dim": "#a5c8ff",
+                            "on-primary-fixed-variant": "#1a477c",
+                            "text-secondary": "#5B6475",
+                            "risk-low-tint": "#F0F8E4",
+                            "on-error-container": "#93000a",
+                            "surface-tint": "#375f95",
+                            "on-error": "#ffffff",
+                            "on-secondary-fixed-variant": "#584400",
+                            "primary-fixed": "#d4e3ff",
+                            "on-secondary-fixed": "#241a00",
+                            "on-background": "#131c2a",
+                            "risk-very-high": "#D64045",
+                            "secondary-container": "#fdd979",
+                            "accent-tint": "#E6F6F4",
+                            "inverse-surface": "#283140",
+                            "primary-tint": "#E8EFF8",
+                            "surface-container-highest": "#dae3f7",
+                            "on-primary": "#ffffff",
+                            "risk-moderate": "#F2A93B",
+                            "surface-container-high": "#dfe8fd",
+                            "risk-high-tint": "#FDEBDD",
+                            "on-secondary-container": "#785d02",
+                            "risk-very-low-tint": "#E5F5EC",
+                            "bg-app": "#F7F8FB",
+                            "error-container": "#ffdad6",
+                            "primary-dark": "#0F2F55",
+                            primary: "#002e5b",
+                            "primary-light": "#2A5F9E",
+                            secondary: "#755b00",
+                            border: "#E4E8F0",
+                            "risk-very-low": "#2E9E5B",
+                            "on-primary-fixed": "#001c3a",
+                            "text-muted": "#8A93A5",
+                            "on-surface-variant": "#43474f",
+                            "primary-container": "#174579",
+                            "on-tertiary-container": "#4dc3b9",
+                            "text-primary": "#121826",
+                            tertiary: "#003431",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-low": "#f0f3ff",
+                            "risk-high": "#E8742C",
+                            "outline-variant": "#c3c6d1",
+                            "surface-bright": "#f9f9ff",
+                            error: "#ba1a1a",
+                            "on-tertiary-fixed": "#00201e",
+                            "inverse-primary": "#a5c8ff",
+                            "secondary-tint": "#F7F1DC",
+                            "surface-container": "#e7eeff",
+                            "bg-sidebar": "#FBFCFE",
+                            "inverse-on-surface": "#ebf1ff",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary-fixed-variant": "#00504b",
+                            "secondary-fixed": "#ffe08f",
+                            "surface-dim": "#d1daee",
+                            "risk-low": "#7BBF3F",
+                            outline: "#737780",
+                            "secondary-fixed-dim": "#e6c365",
+                            "on-primary-container": "#8db4ee",
+                            "surface-variant": "#dae3f7",
+                            "risk-moderate-tint": "#FEF3DF",
+                        },
+                        borderRadius: {
+                            DEFAULT: "1rem",
+                            lg: "2rem",
+                            xl: "3rem",
+                            full: "9999px",
+                        },
+                        spacing: {
+                            margin: "2rem",
+                            "space-xl": "2rem",
+                            gutter: "1.5rem",
+                            "space-sm": "0.5rem",
+                            "space-lg": "1.5rem",
+                            "space-md": "1rem",
+                            "gutter-mobile": "1rem",
+                            "space-xs": "0.25rem",
+                            "margin-mobile": "1rem",
+                        },
+                        fontFamily: {
+                            "headline-lg-mobile": ["Poppins"],
+                            "headline-md": ["Poppins"],
+                            display: ["Poppins"],
+                            "body-md": ["Poppins"],
+                            "body-lg": ["Poppins"],
+                            "stat-number-mobile": ["Poppins"],
+                            "stat-number": ["Poppins"],
+                            "headline-lg": ["Poppins"],
+                            caption: ["Poppins"],
+                            "display-mobile": ["Poppins"],
+                            "label-md": ["Poppins"],
+                            overline: ["Poppins"],
+                            "headline-sm": ["Poppins"],
+                        },
+                        fontSize: {
+                            "headline-lg-mobile": [
+                                "26px",
+                                {
+                                    lineHeight: "32px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-md": [
+                                "24px",
+                                {
+                                    lineHeight: "32px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            display: [
+                                "40px",
+                                {
+                                    lineHeight: "48px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "body-md": [
+                                "14px",
+                                {
+                                    lineHeight: "22px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "body-lg": [
+                                "16px",
+                                {
+                                    lineHeight: "24px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "stat-number-mobile": [
+                                "32px",
+                                {
+                                    lineHeight: "36px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "stat-number": [
+                                "40px",
+                                {
+                                    lineHeight: "44px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "headline-lg": [
+                                "32px",
+                                {
+                                    lineHeight: "40px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            caption: [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    fontWeight: "400",
+                                },
+                            ],
+                            "display-mobile": [
+                                "30px",
+                                {
+                                    lineHeight: "38px",
+                                    fontWeight: "700",
+                                },
+                            ],
+                            "label-md": [
+                                "14px",
+                                {
+                                    lineHeight: "20px",
+                                    fontWeight: "500",
+                                },
+                            ],
+                            overline: [
+                                "12px",
+                                {
+                                    lineHeight: "16px",
+                                    letterSpacing: "0.08em",
+                                    fontWeight: "600",
+                                },
+                            ],
+                            "headline-sm": [
+                                "18px",
+                                {
+                                    lineHeight: "26px",
+                                    fontWeight: "600",
+                                },
+                            ],
+                        },
+                    },
+                },
+            };
+        </script>
+    </head>
+    <body
+        class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"
+    >
+        <header
+            class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(23,69,121,0.06)]"
+        >
+            <div
+                class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md"
+            >
+                <div class="flex items-center gap-space-md">
+                    <a
+                        class="flex items-center gap-space-sm group"
+                        data-path="home"
+                        href="#"
+                        ><div
+                            class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm tracking-tight transition-transform duration-200 group-hover:scale-105 shadow-sm"
+                        >
+                            P
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-space-xs">
+                                <span
+                                    class="font-headline-sm text-headline-sm text-primary leading-tight font-bold tracking-tight"
+                                    >PRAS</span
+                                ><span
+                                    class="font-overline text-overline text-secondary-dark tracking-widest font-semibold"
+                                    >LAGUNA</span
+                                >
+                            </div>
+                            <span
+                                class="font-caption text-caption text-text-secondary leading-none hidden sm:inline-block"
+                                >Predictive Risk Assessment System</span
+                            >
+                        </div></a
+                    >
+                    <div
+                        class="hidden xl:flex items-center gap-space-xs pl-space-md py-space-xs bg-surface-container-low rounded-full px-space-md"
+                    >
+                        <span
+                            class="material-symbols-outlined text-secondary-dark text-[16px]"
+                            >verified</span
+                        ><span
+                            class="font-overline text-overline text-on-surface-variant"
+                            >NU LAGUNA CIVIL ENG. RESEARCH</span
+                        >
+                    </div>
+                </div>
+                <nav
+                    class="hidden lg:flex items-center gap-space-md"
+                    data-active-classes="text-primary font-semibold bg-surface-container-high rounded-full px-space-md py-space-xs"
+                >
+                    <a
+                        class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-space-sm py-space-xs"
+                        data-path="features"
+                        href="#"
+                        >Features</a
+                    ><a
+                        class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-space-sm py-space-xs"
+                        data-path="sop-methodology"
+                        href="#"
+                        >SOP Methodology</a
+                    ><a
+                        class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-space-sm py-space-xs"
+                        data-path="laguna-benchmarks"
+                        href="#"
+                        >Laguna Benchmarks</a
+                    ><a
+                        class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-space-sm py-space-xs"
+                        data-path="evaluation"
+                        href="#"
+                        >Evaluation</a
+                    ><a
+                        class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-space-sm py-space-xs"
+                        data-path="research"
+                        href="#"
+                        >Research</a
+                    >
+                </nav>
+                <div class="flex items-center gap-space-sm sm:gap-space-md">
+                    <a
+                        class="inline-flex items-center justify-center h-11 px-space-md rounded-full font-label-md text-label-md text-primary hover:bg-primary-tint transition-all duration-200"
+                        data-path="sign-in"
+                        href="#"
+                        >Sign In</a
+                    ><a
+                        class="inline-flex items-center justify-center h-11 px-space-lg rounded-full font-label-md text-label-md text-on-primary bg-primary hover:bg-primary-dark ring-2 ring-secondary-container shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                        data-path="register"
+                        href="#"
+                        >Get Started</a
+                    >
+                    <div
+                        class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+                    >
+                        <span
+                            class="material-symbols-outlined text-on-primary text-[18px]"
+                            >person</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="w-full pt-20 bg-background min-h-screen">
+            <div class="flex flex-col w-full">
+                <!-- Top Ambient Glow Field -->
+                <div class="relative w-full overflow-hidden bg-background">
+                    <div
+                        class="absolute -top-40 left-1/2 -translate-x-1/2 w-[980px] h-[480px] bg-gradient-to-b from-primary-tint/60 via-accent-tint/30 to-transparent blur-3xl pointer-events-none rounded-full"
+                    ></div>
+                    <div
+                        class="absolute top-80 -right-24 w-96 h-96 bg-secondary-tint/40 blur-2xl pointer-events-none rounded-full"
+                    ></div>
+                    <div
+                        class="absolute top-96 -left-20 w-80 h-80 bg-primary-fixed/40 blur-2xl pointer-events-none rounded-full"
+                    ></div>
+                    <!-- HERO SECTION -->
+                    <section
+                        class="relative max-w-7xl mx-auto px-margin pt-space-xl pb-space-xl lg:pt-24 lg:pb-28"
+                    >
+                        <div
+                            class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center"
+                        >
+                            <!-- Left Column: Copy & CTAs -->
+                            <div
+                                class="lg:col-span-7 flex flex-col gap-space-md z-10"
+                            >
+                                <!-- Overline Chip -->
+                                <div
+                                    class="inline-flex items-center gap-space-xs self-start px-space-md py-space-xs rounded-full bg-surface-container-high text-primary shadow-sm"
+                                >
+                                    <span
+                                        class="inline-block w-2 h-2 rounded-full bg-secondary-dark animate-pulse"
+                                    ></span>
+                                    <span
+                                        class="font-overline text-overline text-primary tracking-wide"
+                                        >ACADEMIC &amp; MUNICIPAL
+                                        DECISION-SUPPORT TOOL · NU LAGUNA BSCE
+                                        CAPSTONE</span
+                                    >
+                                </div>
+                                <!-- Hero Display Headline -->
+                                <h1
+                                    class="font-display text-display text-text-primary tracking-tight font-bold lg:text-[44px] lg:leading-[52px]"
+                                >
+                                    Predict Project Disruptions &amp; Cost
+                                    Overruns
+                                    <span
+                                        class="text-primary-container relative inline-block"
+                                        >Before Groundbreak.<span
+                                            class="absolute -bottom-1 left-0 right-0 h-1.5 bg-secondary-container rounded-full opacity-70"
+                                        ></span
+                                    ></span>
+                                </h1>
+                                <!-- Hero Subtitle -->
+                                <p
+                                    class="font-body-lg text-body-lg text-text-secondary max-w-2xl leading-relaxed"
+                                >
+                                    Engineered for civil engineers, municipal
+                                    contractors, and provincial project managers
+                                    across Laguna. PRAS computes empirical risk
+                                    probabilities across 12 calibrated
+                                    dimensions using Relative Importance Index
+                                    (RII) and multivariable regression models.
+                                </p>
+                                <!-- Action CTA Cluster -->
+                                <div
+                                    class="flex flex-wrap items-center gap-space-md pt-space-sm"
+                                >
+                                    <a
+                                        class="inline-flex items-center justify-center gap-space-xs h-12 px-space-lg rounded-full font-label-md text-label-md text-on-primary bg-gradient-to-r from-primary-container via-primary to-primary-light hover:from-primary-dark hover:to-primary shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
+                                        data-path="register"
+                                        href="#"
+                                    >
+                                        <span>Create Stakeholder Account</span>
+                                        <span
+                                            class="material-symbols-outlined text-[18px] text-secondary-container"
+                                            >verified_user</span
+                                        >
+                                    </a>
+                                    <a
+                                        class="inline-flex items-center justify-center gap-space-xs h-12 px-space-lg rounded-full font-label-md text-label-md text-primary bg-surface hover:bg-primary-tint shadow-sm hover:shadow transition-all duration-200"
+                                        data-path="sign-in"
+                                        href="#"
+                                    >
+                                        <span>Access System / Sign In</span>
+                                        <span
+                                            class="material-symbols-outlined text-[18px]"
+                                            >arrow_forward</span
+                                        >
+                                    </a>
+                                </div>
+                                <!-- Academic & Gov Trust Seals -->
+                                <div
+                                    class="pt-space-md mt-space-xs flex flex-wrap items-center gap-space-md text-text-secondary"
+                                >
+                                    <div
+                                        class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption bg-surface-container-low px-space-md py-space-xs rounded-full"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-secondary-dark text-[18px]"
+                                            >account_balance</span
+                                        >
+                                        <span>DPWH Region IV-A Calibrated</span>
+                                    </div>
+                                    <div
+                                        class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption bg-surface-container-low px-space-md py-space-xs rounded-full"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-risk-very-low text-[18px]"
+                                            >verified</span
+                                        >
+                                        <span>ISO/IEC 25010 Evaluated</span>
+                                    </div>
+                                    <div
+                                        class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption bg-surface-container-low px-space-md py-space-xs rounded-full"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-primary-light text-[18px]"
+                                            >analytics</span
+                                        >
+                                        <span
+                                            >48 Laguna Housing &amp; Drainage
+                                            Sites</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right Column: High-Fidelity Predictive Gauge Mockup -->
+                            <div class="lg:col-span-5 relative">
+                                <!-- Glassmorphism Container -->
+                                <div
+                                    class="relative bg-surface rounded-lg shadow-xl p-space-lg transition-all duration-300 hover:shadow-2xl"
+                                >
+                                    <!-- Badge Header inside card -->
+                                    <div
+                                        class="flex items-center justify-between pb-space-md mb-space-md bg-surface-container-lowest"
+                                    >
+                                        <div
+                                            class="flex items-center gap-space-xs"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-primary-container text-[20px]"
+                                                >monitor_heart</span
+                                            >
+                                            <span
+                                                class="font-overline text-overline text-text-secondary"
+                                                >PROVINCIAL LIVE FORECAST
+                                                ENGINE</span
+                                            >
+                                        </div>
+                                        <span
+                                            class="font-caption text-caption font-semibold px-space-sm py-0.5 rounded-full bg-risk-moderate-tint text-risk-moderate flex items-center gap-1"
+                                        >
+                                            <span>●</span> Laguna Calibrated
+                                        </span>
+                                    </div>
+                                    <!-- Dual Circular Gauges Grid -->
+                                    <div class="grid grid-cols-2 gap-space-md">
+                                        <!-- SOP 1 Disruption Risk Card -->
+                                        <div
+                                            class="flex flex-col items-center bg-surface-container-low p-space-md rounded-DEFAULT text-center relative group"
+                                        >
+                                            <span
+                                                class="font-overline text-overline text-text-secondary"
+                                                >SOP 1 · DISRUPTION</span
+                                            >
+                                            <!-- SVG Gauge -->
+                                            <div
+                                                class="relative w-28 h-28 my-space-sm flex items-center justify-center"
+                                            >
+                                                <svg
+                                                    class="w-full h-full -rotate-90"
+                                                    viewbox="0 0 100 100"
+                                                >
+                                                    <circle
+                                                        class="text-surface-container-highest"
+                                                        cx="50"
+                                                        cy="50"
+                                                        fill="none"
+                                                        r="42"
+                                                        stroke="currentColor"
+                                                        stroke-width="9"
+                                                    ></circle>
+                                                    <!-- 42.8% of 263.89 circumference = stroke-dashoffset approx 151 -->
+                                                    <circle
+                                                        class="text-risk-moderate transition-all duration-1000"
+                                                        cx="50"
+                                                        cy="50"
+                                                        fill="none"
+                                                        r="42"
+                                                        stroke="currentColor"
+                                                        stroke-dasharray="263.89"
+                                                        stroke-dashoffset="150.9"
+                                                        stroke-linecap="round"
+                                                        stroke-width="9"
+                                                    ></circle>
+                                                </svg>
+                                                <div
+                                                    class="absolute inset-0 flex flex-col items-center justify-center"
+                                                >
+                                                    <span
+                                                        class="font-headline-md text-headline-md text-text-primary font-bold"
+                                                        >42.8<span
+                                                            class="font-caption text-caption"
+                                                            >%</span
+                                                        ></span
+                                                    >
+                                                    <span
+                                                        class="font-caption text-caption text-text-secondary font-medium"
+                                                        >Variance</span
+                                                    >
+                                                </div>
+                                            </div>
+                                            <span
+                                                class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-risk-moderate-tint text-risk-moderate font-caption text-caption font-semibold"
+                                            >
+                                                <span>●</span> Moderate Risk
+                                            </span>
+                                            <p
+                                                class="font-caption text-caption text-text-secondary mt-space-xs"
+                                            >
+                                                Weather &amp; Manpower slippage
+                                                likelihood
+                                            </p>
+                                        </div>
+                                        <!-- SOP 2 Cost Overrun Risk Card -->
+                                        <div
+                                            class="flex flex-col items-center bg-surface-container-low p-space-md rounded-DEFAULT text-center relative group"
+                                        >
+                                            <span
+                                                class="font-overline text-overline text-text-secondary"
+                                                >SOP 2 · ESCALATION</span
+                                            >
+                                            <!-- SVG Gauge -->
+                                            <div
+                                                class="relative w-28 h-28 my-space-sm flex items-center justify-center"
+                                            >
+                                                <svg
+                                                    class="w-full h-full -rotate-90"
+                                                    viewbox="0 0 100 100"
+                                                >
+                                                    <circle
+                                                        class="text-surface-container-highest"
+                                                        cx="50"
+                                                        cy="50"
+                                                        fill="none"
+                                                        r="42"
+                                                        stroke="currentColor"
+                                                        stroke-width="9"
+                                                    ></circle>
+                                                    <!-- 56.4% of 263.89 circumference = stroke-dashoffset approx 115 -->
+                                                    <circle
+                                                        class="text-risk-moderate transition-all duration-1000"
+                                                        cx="50"
+                                                        cy="50"
+                                                        fill="none"
+                                                        r="42"
+                                                        stroke="currentColor"
+                                                        stroke-dasharray="263.89"
+                                                        stroke-dashoffset="115"
+                                                        stroke-linecap="round"
+                                                        stroke-width="9"
+                                                    ></circle>
+                                                </svg>
+                                                <div
+                                                    class="absolute inset-0 flex flex-col items-center justify-center"
+                                                >
+                                                    <span
+                                                        class="font-headline-md text-headline-md text-text-primary font-bold"
+                                                        >56.4<span
+                                                            class="font-caption text-caption"
+                                                            >%</span
+                                                        ></span
+                                                    >
+                                                    <span
+                                                        class="font-caption text-caption text-text-secondary font-medium"
+                                                        >Budget Risk</span
+                                                    >
+                                                </div>
+                                            </div>
+                                            <span
+                                                class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-risk-moderate-tint text-risk-moderate font-caption text-caption font-semibold"
+                                            >
+                                                <span>●</span> Moderate Risk
+                                            </span>
+                                            <p
+                                                class="font-caption text-caption text-text-secondary mt-space-xs"
+                                            >
+                                                Laguna aggregate price surge
+                                                index
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- Five-Tier Provincial Calibration Index -->
+                                    <div class="mt-space-md pt-space-sm">
+                                        <div
+                                            class="flex items-center justify-between mb-space-xs"
+                                        >
+                                            <span
+                                                class="font-overline text-overline text-text-secondary"
+                                                >5-TIER EMPIRICAL
+                                                THRESHOLDS</span
+                                            >
+                                            <span
+                                                class="font-caption text-caption text-text-muted"
+                                                >RII Reg. Scale</span
+                                            >
+                                        </div>
+                                        <div
+                                            class="grid grid-cols-5 gap-1.5 h-3 rounded-full overflow-hidden p-0.5 bg-surface-container-high"
+                                        >
+                                            <div
+                                                class="bg-risk-very-low rounded-full h-full"
+                                                title="Very Low (&lt;20%)"
+                                            ></div>
+                                            <div
+                                                class="bg-risk-low rounded-full h-full"
+                                                title="Low (20-40%)"
+                                            ></div>
+                                            <div
+                                                class="bg-risk-moderate rounded-full h-full ring-2 ring-surface"
+                                                title="Moderate (40-60%)"
+                                            ></div>
+                                            <div
+                                                class="bg-risk-high rounded-full h-full opacity-60"
+                                                title="High (60-80%)"
+                                            ></div>
+                                            <div
+                                                class="bg-risk-very-high rounded-full h-full opacity-60"
+                                                title="Very High (&gt;80%)"
+                                            ></div>
+                                        </div>
+                                        <div
+                                            class="flex justify-between items-center text-[10px] text-text-muted mt-1 px-1 font-caption"
+                                        >
+                                            <span>0.0 V.Low</span>
+                                            <span>Low</span>
+                                            <span
+                                                class="text-risk-moderate font-bold"
+                                                >Mod</span
+                                            >
+                                            <span>High</span>
+                                            <span>1.0 V.High</span>
+                                        </div>
+                                    </div>
+                                    <!-- Mini Predictive Footnote -->
+                                    <div
+                                        class="mt-space-md p-space-sm bg-surface-container-highest/60 rounded-DEFAULT flex items-center justify-between"
+                                    >
+                                        <div
+                                            class="flex items-center gap-space-xs"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-primary text-[18px]"
+                                                >table_chart</span
+                                            >
+                                            <span
+                                                class="font-caption text-caption text-on-surface-variant font-medium"
+                                                >San Pedro Flood Mitigation
+                                                Phase II</span
+                                            >
+                                        </div>
+                                        <span
+                                            class="font-overline text-overline text-primary font-bold"
+                                            >PROJ #24-089</span
+                                        >
+                                    </div>
+                                </div>
+                                <!-- Decorative Floating Statistical Pill -->
+                                <div
+                                    class="absolute -bottom-6 -left-6 bg-surface shadow-lg p-space-md rounded-DEFAULT hidden sm:flex items-center gap-space-md"
+                                >
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-accent-tint flex items-center justify-center text-primary-container"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[20px]"
+                                            >psychology</span
+                                        >
+                                    </div>
+                                    <div>
+                                        <div
+                                            class="font-caption text-caption text-text-muted"
+                                        >
+                                            Multivariable Fit (R²)
+                                        </div>
+                                        <div
+                                            class="font-headline-sm text-headline-sm font-bold text-text-primary"
+                                        >
+                                            0.887
+                                            <span
+                                                class="font-caption text-caption text-risk-very-low font-normal"
+                                                >p &lt; 0.001</span
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- CORE ARCHITECTURE & CAPABILITIES -->
+                <section
+                    class="max-w-7xl mx-auto px-margin py-space-xl lg:py-24 w-full"
+                >
+                    <div class="text-center max-w-3xl mx-auto mb-space-xl">
+                        <div
+                            class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high text-primary font-overline text-overline mb-space-xs"
+                        >
+                            CORE ARCHITECTURE
+                        </div>
+                        <h2
+                            class="font-headline-lg text-headline-lg text-text-primary font-bold"
+                        >
+                            Two Standard Operating Procedures. One Predictive
+                            Engine.
+                        </h2>
+                        <p
+                            class="font-body-md text-body-md text-text-secondary mt-space-xs"
+                        >
+                            Standardized data entry calibrated against DPWH
+                            Region IV-A benchmarks and validated across 48
+                            infrastructure sites in Laguna.
+                        </p>
+                    </div>
+                    <!-- 3-Column Bento Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+                        <!-- Card 1: SOP 1 Disruption -->
+                        <div
+                            class="flex flex-col bg-surface rounded-lg p-space-lg shadow-sm hover:shadow-md transition-all duration-300"
+                        >
+                            <div
+                                class="w-12 h-12 rounded-full bg-primary-tint flex items-center justify-center text-primary mb-space-md"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[24px]"
+                                    >event_busy</span
+                                >
+                            </div>
+                            <span
+                                class="font-overline text-overline text-secondary-dark"
+                                >SOP 1 PROTOCOL</span
+                            >
+                            <h3
+                                class="font-headline-sm text-headline-sm text-text-primary mt-space-xs mb-space-sm"
+                            >
+                                Project Disruption Forecasting
+                            </h3>
+                            <p
+                                class="font-body-md text-body-md text-text-secondary mb-space-md"
+                            >
+                                Monitors critical schedule variance across 6
+                                empirically indexed disruption clusters using
+                                Likert 1-5 normalization.
+                            </p>
+                            <!-- Category Clusters List -->
+                            <div class="space-y-space-xs flex-1 mb-space-md">
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[16px]"
+                                        >assignment_turned_in</span
+                                    >
+                                    <span>Project Management Practices</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[16px]"
+                                        >groups</span
+                                    >
+                                    <span
+                                        >Labor &amp; Manpower Reliability</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[16px]"
+                                        >inventory_2</span
+                                    >
+                                    <span
+                                        >Material Supply &amp; Procurement
+                                        Lead</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[16px]"
+                                        >account_balance_wallet</span
+                                    >
+                                    <span
+                                        >Contractor Financial Constraints</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[16px]"
+                                        >cyclone</span
+                                    >
+                                    <span
+                                        >Environmental &amp; Monsoon
+                                        Exposure</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-primary text-[16px]"
+                                        >gavel</span
+                                    >
+                                    <span
+                                        >Political &amp; Regulatory
+                                        Friction</span
+                                    >
+                                </div>
+                            </div>
+                            <div
+                                class="pt-space-sm bg-surface-container-lowest flex items-center justify-between text-text-muted font-caption text-caption"
+                            >
+                                <span>Early Warning Trigger</span>
+                                <span class="text-risk-high font-semibold"
+                                    >&gt;40% schedule float burn</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Card 2: SOP 2 Escalation & Overrun -->
+                        <div
+                            class="flex flex-col bg-surface rounded-lg p-space-lg shadow-sm hover:shadow-md transition-all duration-300"
+                        >
+                            <div
+                                class="w-12 h-12 rounded-full bg-secondary-tint flex items-center justify-center text-secondary-dark mb-space-md"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[24px]"
+                                    >trending_up</span
+                                >
+                            </div>
+                            <span
+                                class="font-overline text-overline text-secondary-dark"
+                                >SOP 2 PROTOCOL</span
+                            >
+                            <h3
+                                class="font-headline-sm text-headline-sm text-text-primary mt-space-xs mb-space-sm"
+                            >
+                                Budget Escalation &amp; Overrun
+                            </h3>
+                            <p
+                                class="font-body-md text-body-md text-text-secondary mb-space-md"
+                            >
+                                Quantifies expenditure shifts and price variance
+                                across Laguna's primary industrial and raw
+                                supply distribution corridors.
+                            </p>
+                            <!-- Category Clusters List -->
+                            <div class="space-y-space-xs flex-1 mb-space-md">
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary-dark text-[16px]"
+                                        >price_change</span
+                                    >
+                                    <span
+                                        >Material Price Volatility
+                                        (Aggregate/Steel)</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary-dark text-[16px]"
+                                        >architecture</span
+                                    >
+                                    <span
+                                        >Design Variations &amp; Plan
+                                        Inconsistencies</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary-dark text-[16px]"
+                                        >engineering</span
+                                    >
+                                    <span>Specialist Labor Rate Surges</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary-dark text-[16px]"
+                                        >local_shipping</span
+                                    >
+                                    <span
+                                        >Heavy Machinery Rental &amp;
+                                        Hauling</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary-dark text-[16px]"
+                                        >tune</span
+                                    >
+                                    <span
+                                        >Unforeseen Field Scope
+                                        Adjustments</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption p-space-xs rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary-dark text-[16px]"
+                                        >receipt_long</span
+                                    >
+                                    <span
+                                        >Right-of-Way &amp; Municipal Permit
+                                        Shifts</span
+                                    >
+                                </div>
+                            </div>
+                            <div
+                                class="pt-space-sm bg-surface-container-lowest flex items-center justify-between text-text-muted font-caption text-caption"
+                            >
+                                <span>Target Tolerance Range</span>
+                                <span class="text-risk-very-low font-semibold"
+                                    >±5.0% Contingency Max</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Card 3: Automated Prescriptive Mitigations -->
+                        <div
+                            class="flex flex-col bg-surface rounded-lg p-space-lg shadow-sm hover:shadow-md transition-all duration-300"
+                        >
+                            <div
+                                class="w-12 h-12 rounded-full bg-accent-tint flex items-center justify-center text-primary mb-space-md"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[24px]"
+                                    >verified_user</span
+                                >
+                            </div>
+                            <span
+                                class="font-overline text-overline text-secondary-dark"
+                                >PRESCRIPTIVE ENGINE</span
+                            >
+                            <h3
+                                class="font-headline-sm text-headline-sm text-text-primary mt-space-xs mb-space-sm"
+                            >
+                                Automated Prescriptive Actions
+                            </h3>
+                            <p
+                                class="font-body-md text-body-md text-text-secondary mb-space-md"
+                            >
+                                Contextual civil engineering recommendations
+                                mapped directly to Philippine Contractor
+                                Accreditation Board (PCAB) standards.
+                            </p>
+                            <!-- Feature Points -->
+                            <div class="space-y-space-md flex-1 mb-space-md">
+                                <div
+                                    class="p-space-md rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <div
+                                        class="flex items-center gap-space-xs font-label-md text-label-md text-text-primary font-semibold"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-primary text-[18px]"
+                                            >build_circle</span
+                                        >
+                                        <span
+                                            >Pre-emptive Material
+                                            Stockpiling</span
+                                        >
+                                    </div>
+                                    <p
+                                        class="font-caption text-caption text-text-secondary mt-1"
+                                    >
+                                        Automated trigger to forward-procure
+                                        cementitious volumes 45 days prior to
+                                        peak monsoon rainfalls.
+                                    </p>
+                                </div>
+                                <div
+                                    class="p-space-md rounded-DEFAULT bg-surface-container-low"
+                                >
+                                    <div
+                                        class="flex items-center gap-space-xs font-label-md text-label-md text-text-primary font-semibold"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-primary text-[18px]"
+                                            >speed</span
+                                        >
+                                        <span
+                                            >Fast-Track Variation
+                                            Approvals</span
+                                        >
+                                    </div>
+                                    <p
+                                        class="font-caption text-caption text-text-secondary mt-1"
+                                    >
+                                        Standardized LGU variance templates
+                                        cutting municipal review bottlenecks by
+                                        an empirical 38%.
+                                    </p>
+                                </div>
+                            </div>
+                            <div
+                                class="pt-space-sm bg-surface-container-lowest flex items-center justify-between text-text-muted font-caption text-caption"
+                            >
+                                <span>Framework Alignment</span>
+                                <span class="text-primary font-semibold"
+                                    >DPWH Standard Spec 2013</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- INTERACTIVE BENCHMARK TEASER / LIVE RISK SIMULATOR -->
+                <section
+                    class="w-full bg-surface-container-low py-space-xl lg:py-24"
+                >
+                    <div class="max-w-7xl mx-auto px-margin">
+                        <div
+                            class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center"
+                        >
+                            <!-- Left: Context & Inputs -->
+                            <div
+                                class="lg:col-span-5 flex flex-col gap-space-md"
+                            >
+                                <div
+                                    class="inline-flex items-center gap-space-xs self-start px-space-md py-space-xs rounded-full bg-surface text-primary shadow-sm"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-secondary-dark"
+                                        >tune</span
+                                    >
+                                    <span
+                                        class="font-overline text-overline text-primary"
+                                        >INTERACTIVE SIMULATION</span
+                                    >
+                                </div>
+                                <h2
+                                    class="font-headline-lg text-headline-lg text-text-primary font-bold"
+                                >
+                                    Test Your Project Baseline Against Laguna
+                                    Empirical Data.
+                                </h2>
+                                <p
+                                    class="font-body-md text-body-md text-text-secondary"
+                                >
+                                    Select municipal parameters to generate
+                                    real-time predictive indices based on
+                                    surveyed local drainage and housing
+                                    projects.
+                                </p>
+                                <!-- Interactive Simulator Controls -->
+                                <div
+                                    class="bg-surface rounded-lg p-space-lg shadow-sm flex flex-col gap-space-md mt-space-xs"
+                                >
+                                    <div>
+                                        <label
+                                            class="block font-overline text-overline text-text-secondary mb-space-xs"
+                                            >MUNICIPAL JURISDICTION</label
+                                        >
+                                        <select
+                                            class="w-full h-11 px-space-md rounded-DEFAULT bg-surface-container-low text-text-primary font-body-md outline-none focus:ring-2 focus:ring-tertiary-container transition-all"
+                                            id="simMunicipality"
+                                        >
+                                            <option selected="" value="calamba">
+                                                Calamba City (Urban Industrial
+                                                Corridor)
+                                            </option>
+                                            <option value="sanpedro">
+                                                San Pedro (High-Density River
+                                                Basin)
+                                            </option>
+                                            <option value="santarosa">
+                                                Santa Rosa (Commercial Expansion
+                                                Hub)
+                                            </option>
+                                            <option value="binan">
+                                                Biñan (Flood-Prone Lowland
+                                                Sector)
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="block font-overline text-overline text-text-secondary mb-space-xs"
+                                            >INFRASTRUCTURE CATEGORY</label
+                                        >
+                                        <select
+                                            class="w-full h-11 px-space-md rounded-DEFAULT bg-surface-container-low text-text-primary font-body-md outline-none focus:ring-2 focus:ring-tertiary-container transition-all"
+                                            id="simCategory"
+                                        >
+                                            <option
+                                                selected=""
+                                                value="drainage"
+                                            >
+                                                Floodway / Drainage Canal System
+                                            </option>
+                                            <option value="housing">
+                                                Socialized / Medium-Density
+                                                Housing
+                                            </option>
+                                            <option value="bypass">
+                                                Municipal Access Road &amp;
+                                                Culvert
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <div
+                                            class="flex justify-between items-center mb-space-xs"
+                                        >
+                                            <label
+                                                class="font-overline text-overline text-text-secondary"
+                                                >ESTIMATED CAPITAL OUTLAY</label
+                                            >
+                                            <span
+                                                class="font-caption text-caption text-primary font-bold"
+                                                id="budgetLabel"
+                                                >₱18,500,000</span
+                                            >
+                                        </div>
+                                        <input
+                                            class="w-full accent-primary-container cursor-pointer"
+                                            id="simBudget"
+                                            max="80"
+                                            min="5"
+                                            type="range"
+                                            value="18"
+                                        />
+                                        <div
+                                            class="flex justify-between text-[11px] text-text-muted mt-1 font-caption"
+                                        >
+                                            <span>₱5M Small Works</span>
+                                            <span>₱40M Mid-Scale</span>
+                                            <span>₱80M+ Major Works</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right: Live Simulated Output Board -->
+                            <div class="lg:col-span-7">
+                                <div
+                                    class="bg-surface rounded-lg p-space-xl shadow-lg relative overflow-hidden"
+                                >
+                                    <div
+                                        class="flex items-center justify-between pb-space-md mb-space-md bg-surface-container-lowest"
+                                    >
+                                        <div
+                                            class="flex items-center gap-space-xs"
+                                        >
+                                            <div
+                                                class="w-3 h-3 rounded-full bg-secondary-dark animate-ping"
+                                            ></div>
+                                            <span
+                                                class="font-overline text-overline text-text-primary font-bold"
+                                                >PROJECTION OUTPUT ENGINE</span
+                                            >
+                                        </div>
+                                        <span
+                                            class="font-caption text-caption text-text-secondary"
+                                            >Updated: Laguna Q3 Benchmarks</span
+                                        >
+                                    </div>
+                                    <!-- Predicted Metrics Big Split -->
+                                    <div
+                                        class="grid grid-cols-1 sm:grid-cols-2 gap-space-lg mb-space-lg"
+                                    >
+                                        <!-- Metric 1: Schedule Variance -->
+                                        <div
+                                            class="bg-surface-container-low rounded-DEFAULT p-space-lg flex flex-col justify-between"
+                                        >
+                                            <div>
+                                                <span
+                                                    class="font-overline text-overline text-text-secondary"
+                                                    >PREDICTED TIMELINE
+                                                    SLIPPAGE</span
+                                                >
+                                                <div
+                                                    class="flex items-baseline gap-space-xs mt-space-xs"
+                                                >
+                                                    <span
+                                                        class="font-stat-number text-stat-number text-text-primary font-bold"
+                                                        id="projDays"
+                                                        >28.4</span
+                                                    >
+                                                    <span
+                                                        class="font-body-md text-body-md text-text-secondary"
+                                                        >Days</span
+                                                    >
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="mt-space-md flex items-center justify-between"
+                                            >
+                                                <span
+                                                    class="font-caption text-caption text-text-muted"
+                                                    >Float Impact</span
+                                                >
+                                                <span
+                                                    class="px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold bg-risk-moderate-tint text-risk-moderate"
+                                                    id="disruptionRiskChip"
+                                                >
+                                                    ● Moderate (RII: 0.741)
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <!-- Metric 2: Financial Variance -->
+                                        <div
+                                            class="bg-surface-container-low rounded-DEFAULT p-space-lg flex flex-col justify-between"
+                                        >
+                                            <div>
+                                                <span
+                                                    class="font-overline text-overline text-text-secondary"
+                                                    >PROJECTED COST
+                                                    ESCALATION</span
+                                                >
+                                                <div
+                                                    class="flex items-baseline gap-space-xs mt-space-xs"
+                                                >
+                                                    <span
+                                                        class="font-stat-number text-stat-number text-text-primary font-bold"
+                                                        id="projCost"
+                                                        >+12.8</span
+                                                    >
+                                                    <span
+                                                        class="font-body-md text-body-md text-text-secondary"
+                                                        >% Overrun</span
+                                                    >
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="mt-space-md flex items-center justify-between"
+                                            >
+                                                <span
+                                                    class="font-caption text-caption text-text-muted"
+                                                    >Estimated Delta</span
+                                                >
+                                                <span
+                                                    class="font-caption text-caption font-bold text-text-primary"
+                                                    id="projPesos"
+                                                >
+                                                    +₱2,368,000
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Empirical Influencing Factors Matrix -->
+                                    <div class="space-y-space-sm">
+                                        <span
+                                            class="font-overline text-overline text-text-secondary block"
+                                            >KEY REGRESSION COEFFICIENT
+                                            DRIVERS</span
+                                        >
+                                        <!-- Factor 1 -->
+                                        <div>
+                                            <div
+                                                class="flex justify-between font-caption text-caption text-text-primary mb-1"
+                                            >
+                                                <span
+                                                    >Materials Hauling &amp;
+                                                    Sourcing Delay (Laguna
+                                                    Corridors)</span
+                                                >
+                                                <span
+                                                    class="font-bold text-primary"
+                                                    >RII: 0.845 (Rank 1)</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden"
+                                            >
+                                                <div
+                                                    class="bg-primary h-full rounded-full w-[84.5%]"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                        <!-- Factor 2 -->
+                                        <div>
+                                            <div
+                                                class="flex justify-between font-caption text-caption text-text-primary mb-1"
+                                            >
+                                                <span
+                                                    >Subsurface Water Table /
+                                                    Extreme Rainfall
+                                                    Vulnerability</span
+                                                >
+                                                <span
+                                                    class="font-bold text-risk-high"
+                                                    >RII: 0.789 (Rank 2)</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden"
+                                            >
+                                                <div
+                                                    class="bg-risk-high h-full rounded-full w-[78.9%]"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                        <!-- Factor 3 -->
+                                        <div>
+                                            <div
+                                                class="flex justify-between font-caption text-caption text-text-primary mb-1"
+                                            >
+                                                <span
+                                                    >Utility Relocation &amp;
+                                                    Municipal Right-of-Way
+                                                    Formalities</span
+                                                >
+                                                <span
+                                                    class="font-bold text-text-secondary"
+                                                    >RII: 0.692 (Rank 3)</span
+                                                >
+                                            </div>
+                                            <div
+                                                class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden"
+                                            >
+                                                <div
+                                                    class="bg-secondary-dark h-full rounded-full w-[69.2%]"
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Deep Report CTA inside card -->
+                                    <div
+                                        class="mt-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-lowest"
+                                    >
+                                        <span
+                                            class="font-caption text-caption text-text-secondary"
+                                        >
+                                            Need the comprehensive 12-page
+                                            statistical risk dossier?
+                                        </span>
+                                        <a
+                                            class="inline-flex items-center gap-space-xs font-label-md text-label-md text-primary font-semibold hover:text-primary-dark transition-colors"
+                                            data-path="register"
+                                            href="#"
+                                        >
+                                            <span
+                                                >Access Full Empirical
+                                                Report</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[16px]"
+                                                >open_in_new</span
+                                            >
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- STATISTICAL RIGOR & RESEARCH FOUNDATION -->
+                <section
+                    class="max-w-7xl mx-auto px-margin py-space-xl lg:py-24 w-full"
+                >
+                    <div class="text-center max-w-3xl mx-auto mb-space-xl">
+                        <div
+                            class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high text-primary font-overline text-overline mb-space-xs"
+                        >
+                            EMPIRICAL METHODOLOGY
+                        </div>
+                        <h2
+                            class="font-headline-lg text-headline-lg text-text-primary font-bold"
+                        >
+                            Rooted in Proven Civil Engineering Research
+                        </h2>
+                        <p
+                            class="font-body-md text-body-md text-text-secondary mt-space-xs"
+                        >
+                            Developed in strict compliance with the ISO/IEC
+                            25010 Software Product Quality standard and
+                            field-validated across DPWH Region IV-A contractor
+                            ecosystems.
+                        </p>
+                    </div>
+                    <!-- Stat Counter Cards -->
+                    <div
+                        class="grid grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl"
+                    >
+                        <div
+                            class="bg-surface p-space-lg rounded-lg shadow-sm text-center flex flex-col justify-center"
+                        >
+                            <span
+                                class="font-stat-number text-stat-number text-primary font-bold"
+                                >48+</span
+                            >
+                            <span
+                                class="font-label-md text-label-md text-text-primary font-semibold mt-space-xs"
+                                >Monitored Sites</span
+                            >
+                            <span
+                                class="font-caption text-caption text-text-secondary"
+                                >Active Laguna Works</span
+                            >
+                        </div>
+                        <div
+                            class="bg-surface p-space-lg rounded-lg shadow-sm text-center flex flex-col justify-center"
+                        >
+                            <span
+                                class="font-stat-number text-stat-number text-secondary-dark font-bold"
+                                >0.845</span
+                            >
+                            <span
+                                class="font-label-md text-label-md text-text-primary font-semibold mt-space-xs"
+                                >Supply Lead RII</span
+                            >
+                            <span
+                                class="font-caption text-caption text-text-secondary"
+                                >Peak Delay Factor</span
+                            >
+                        </div>
+                        <div
+                            class="bg-surface p-space-lg rounded-lg shadow-sm text-center flex flex-col justify-center"
+                        >
+                            <span
+                                class="font-stat-number text-stat-number text-risk-very-low font-bold"
+                                >94.2%</span
+                            >
+                            <span
+                                class="font-label-md text-label-md text-text-primary font-semibold mt-space-xs"
+                                >Cronbach Alpha (α)</span
+                            >
+                            <span
+                                class="font-caption text-caption text-text-secondary"
+                                >Survey Consistency</span
+                            >
+                        </div>
+                        <div
+                            class="bg-surface p-space-lg rounded-lg shadow-sm text-center flex flex-col justify-center"
+                        >
+                            <span
+                                class="font-stat-number text-stat-number text-primary-light font-bold"
+                                >0.718</span
+                            >
+                            <span
+                                class="font-label-md text-label-md text-text-primary font-semibold mt-space-xs"
+                                >Pearson r Correlation</span
+                            >
+                            <span
+                                class="font-caption text-caption text-text-secondary"
+                                >Float Burn vs Budget</span
+                            >
+                        </div>
+                    </div>
+                    <!-- Split Research Showcase: Field Study & Formulaic RII Engine -->
+                    <div
+                        class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center bg-surface rounded-lg p-space-lg lg:p-space-xl shadow-sm"
+                    >
+                        <div class="lg:col-span-6 flex flex-col gap-space-md">
+                            <span
+                                class="font-overline text-overline text-secondary-dark"
+                                >MATHEMATICAL GROUNDING</span
+                            >
+                            <h3
+                                class="font-headline-md text-headline-md text-text-primary font-bold"
+                            >
+                                Relative Importance Index (RII) Formulation
+                            </h3>
+                            <p
+                                class="font-body-md text-body-md text-text-secondary leading-relaxed"
+                            >
+                                PRAS implements classical civil engineering
+                                ranking models to evaluate stakeholder
+                                perceptions across 5-point ordinal scales:
+                            </p>
+                            <!-- Math Block -->
+                            <div
+                                class="bg-surface-container-low p-space-md rounded-DEFAULT font-mono text-sm text-text-primary"
+                            >
+                                <div class="font-bold text-primary mb-1">
+                                    RII = ∑ W / (A × N)
+                                </div>
+                                <p
+                                    class="font-caption text-caption text-text-secondary font-sans leading-normal"
+                                >
+                                    Where <strong>W</strong> is the weight
+                                    assigned by respondents (1 to 5),
+                                    <strong>A</strong> is the highest weight
+                                    (5), and <strong>N</strong> is the aggregate
+                                    sample size of certified engineers.
+                                </p>
+                            </div>
+                            <p
+                                class="font-body-md text-body-md text-text-secondary leading-relaxed"
+                            >
+                                Combined with multivariable regression models,
+                                PRAS translates abstract perceptions into
+                                quantified cost-overrun percentages and duration
+                                delays.
+                            </p>
+                            <div
+                                class="flex items-center gap-space-sm pt-space-xs"
+                            >
+                                <a
+                                    class="font-label-md text-label-md text-primary font-semibold inline-flex items-center gap-1 hover:underline"
+                                    data-path="research"
+                                    href="#"
+                                >
+                                    <span>Read Academic Paper &amp; DOI</span>
+                                    <span
+                                        class="material-symbols-outlined text-[16px]"
+                                        >arrow_forward</span
+                                    >
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Research Photo Mockup -->
+                        <div class="lg:col-span-6 relative">
+                            <div
+                                class="overflow-hidden rounded-lg shadow-md aspect-video bg-surface-container-high relative"
+                            >
+                                <img
+                                    class="w-full h-full object-cover"
+                                    data-alt="Civil engineering site supervisors wearing safety helmets and reflective vests reviewing blueprints on an active infrastructure construction site in Laguna Philippines with drainage culverts and heavy machinery in natural daylight"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdDngJN_83phHKiw1fX4Cmz-PqU7DdKitkBt7elq1nOkfUifQpYespRlZ6su8U0Fqlcrk-cslWpRw918zOy5o7zD35xKTwUHQJ3ppNRcGWqkqX_poRAu4xcQ42WdOVHNV5Fuudr6YGjPlXZHOHAVMVe8Vm_xX6iKXJUw_Ord8UjXyHeyNrcA-9P_Wyd3Z3QD4tMkZtoL92kWumppLuSLke0HJ_nii-I7xRyLqt1fGf4NQgPg_tgjOs"
+                                />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-transparent to-transparent flex items-end p-space-lg"
+                                >
+                                    <div class="text-on-primary">
+                                        <span
+                                            class="font-overline text-overline text-secondary-container"
+                                            >FIELD VALIDATION PHASE II</span
+                                        >
+                                        <p
+                                            class="font-body-md text-body-md font-medium text-surface"
+                                        >
+                                            NU Laguna Engineering Faculty
+                                            verifying drainage basin metrics on
+                                            site.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- STAKEHOLDER ROLES & TESTIMONIAL MATRIX -->
+                <section
+                    class="w-full bg-surface-container-low py-space-xl lg:py-24"
+                >
+                    <div class="max-w-7xl mx-auto px-margin">
+                        <div class="text-center max-w-3xl mx-auto mb-space-xl">
+                            <div
+                                class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface text-primary font-overline text-overline mb-space-xs shadow-sm"
+                            >
+                                AUDIENCE PROFILES
+                            </div>
+                            <h2
+                                class="font-headline-lg text-headline-lg text-text-primary font-bold"
+                            >
+                                Built for the Key Decision-Makers of Laguna
+                                Infrastructure
+                            </h2>
+                            <p
+                                class="font-body-md text-body-md text-text-secondary mt-space-xs"
+                            >
+                                Tailored interfaces and analytical granularities
+                                engineered specifically for statutory bodies,
+                                builders, and supervisory consultants.
+                            </p>
+                        </div>
+                        <!-- 3 Personas Cards -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl"
+                        >
+                            <!-- Persona 1 -->
+                            <div
+                                class="bg-surface rounded-lg p-space-lg shadow-sm flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-primary-tint flex items-center justify-center text-primary mb-space-md"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[24px]"
+                                            >account_balance</span
+                                        >
+                                    </div>
+                                    <span
+                                        class="font-overline text-overline text-text-muted"
+                                        >PUBLIC SECTOR</span
+                                    >
+                                    <h3
+                                        class="font-headline-sm text-headline-sm text-text-primary mt-1 mb-space-xs"
+                                    >
+                                        Municipal Civil Engineers
+                                    </h3>
+                                    <p
+                                        class="font-body-md text-body-md text-text-secondary"
+                                    >
+                                        Conduct objective LGU pre-procurement
+                                        audits, verify contractor bid
+                                        contingency allowances, and protect
+                                        public funds against schedule drift.
+                                    </p>
+                                </div>
+                                <div
+                                    class="pt-space-md mt-space-md bg-surface-container-lowest"
+                                >
+                                    <span
+                                        class="font-caption text-caption text-primary font-semibold"
+                                        >Key Output: Compliance
+                                        Certificates</span
+                                    >
+                                </div>
+                            </div>
+                            <!-- Persona 2 -->
+                            <div
+                                class="bg-surface rounded-lg p-space-lg shadow-sm flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-secondary-tint flex items-center justify-center text-secondary-dark mb-space-md"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[24px]"
+                                            >domain</span
+                                        >
+                                    </div>
+                                    <span
+                                        class="font-overline text-overline text-text-muted"
+                                        >CONTRACTORS</span
+                                    >
+                                    <h3
+                                        class="font-headline-sm text-headline-sm text-text-primary mt-1 mb-space-xs"
+                                    >
+                                        PCAB AAA / AA Builders
+                                    </h3>
+                                    <p
+                                        class="font-body-md text-body-md text-text-secondary"
+                                    >
+                                        Validate bidding margins, forecast
+                                        supply bottlenecks along the SLEX
+                                        corridor, and defend critical path
+                                        variations under DPWH guidelines.
+                                    </p>
+                                </div>
+                                <div
+                                    class="pt-space-md mt-space-md bg-surface-container-lowest"
+                                >
+                                    <span
+                                        class="font-caption text-caption text-secondary-dark font-semibold"
+                                        >Key Output: Disruption Proof
+                                        Packs</span
+                                    >
+                                </div>
+                            </div>
+                            <!-- Persona 3 -->
+                            <div
+                                class="bg-surface rounded-lg p-space-lg shadow-sm flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-accent-tint flex items-center justify-center text-primary mb-space-md"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[24px]"
+                                            >manage_accounts</span
+                                        >
+                                    </div>
+                                    <span
+                                        class="font-overline text-overline text-text-muted"
+                                        >INDEPENDENT OVERSIGHT</span
+                                    >
+                                    <h3
+                                        class="font-headline-sm text-headline-sm text-text-primary mt-1 mb-space-xs"
+                                    >
+                                        Project Consultants
+                                    </h3>
+                                    <p
+                                        class="font-body-md text-body-md text-text-secondary"
+                                    >
+                                        Deliver third-party empirical oversight
+                                        for socialized housing complexes,
+                                        tracking subcontractor performance
+                                        against calibrated province norms.
+                                    </p>
+                                </div>
+                                <div
+                                    class="pt-space-md mt-space-md bg-surface-container-lowest"
+                                >
+                                    <span
+                                        class="font-caption text-caption text-primary font-semibold"
+                                        >Key Output: Monthly RII Risk
+                                        Dashboards</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial Quote Banner -->
+                        <div
+                            class="bg-surface rounded-lg p-space-lg lg:p-space-xl shadow-sm relative overflow-hidden"
+                        >
+                            <div
+                                class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center"
+                            >
+                                <div
+                                    class="lg:col-span-8 flex flex-col gap-space-sm"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-secondary-dark text-[36px]"
+                                        >format_quote</span
+                                    >
+                                    <p
+                                        class="font-body-lg text-body-lg text-text-primary italic leading-relaxed"
+                                    >
+                                        "PRAS bridged the critical information
+                                        gap between municipal approvals and real
+                                        ground hazards in San Pedro. By
+                                        identifying the material haulage
+                                        bottleneck before pouring commenced, our
+                                        team saved an estimated ₱1.4M in idle
+                                        machinery costs."
+                                    </p>
+                                    <div
+                                        class="flex items-center gap-space-sm mt-space-xs"
+                                    >
+                                        <div
+                                            class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold"
+                                        >
+                                            E
+                                        </div>
+                                        <div>
+                                            <div
+                                                class="font-label-md text-label-md text-text-primary font-semibold"
+                                            >
+                                                Engr. Rafael Mendoza, PE, ASEAN
+                                                Eng.
+                                            </div>
+                                            <div
+                                                class="font-caption text-caption text-text-secondary"
+                                            >
+                                                Senior Infrastructure Consultant
+                                                · Laguna 1st District
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="lg:col-span-4 flex flex-col items-center justify-center p-space-md bg-surface-container-low rounded-DEFAULT text-center"
+                                >
+                                    <span
+                                        class="font-overline text-overline text-text-secondary"
+                                        >MEASURED SAVINGS IMPACT</span
+                                    >
+                                    <span
+                                        class="font-stat-number text-stat-number text-risk-very-low font-bold mt-1"
+                                        >14.2%</span
+                                    >
+                                    <span
+                                        class="font-caption text-caption text-text-secondary"
+                                        >Average Project Variance Reduction
+                                        across 16 Trial Deployments</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- FINAL CONVERSION HERO BANNER -->
+                <section
+                    class="max-w-7xl mx-auto px-margin py-space-xl lg:py-20 w-full"
+                >
+                    <div
+                        class="relative bg-gradient-to-br from-primary-dark via-primary-container to-primary rounded-xl p-space-xl lg:p-24 overflow-hidden shadow-2xl text-on-primary"
+                    >
+                        <!-- Radial Golden Glow Backdrop -->
+                        <div
+                            class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"
+                        ></div>
+                        <div
+                            class="absolute -bottom-32 -left-32 w-[400px] h-[400px] bg-accent-tint/10 rounded-full blur-3xl pointer-events-none"
+                        ></div>
+                        <div
+                            class="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center gap-space-md"
+                        >
+                            <!-- Overline Tag -->
+                            <span
+                                class="px-space-md py-space-xs rounded-full bg-surface/10 text-secondary-container font-overline text-overline tracking-wider backdrop-blur-md"
+                            >
+                                ENTERPRISE &amp; MUNICIPAL REGISTRATION
+                            </span>
+                            <!-- Main Headline -->
+                            <h2
+                                class="font-display text-display text-on-primary font-bold lg:text-[40px] lg:leading-[48px]"
+                            >
+                                Ready to Benchmark Your Laguna Civil Works
+                                Project?
+                            </h2>
+                            <!-- Supporting Subtext -->
+                            <p
+                                class="font-body-lg text-body-lg text-primary-fixed leading-relaxed max-w-2xl"
+                            >
+                                Join accredited civil engineers, public works
+                                inspectors, and project managers using
+                                data-driven risk intelligence to safeguard
+                                timeline and capital.
+                            </p>
+                            <!-- CTA Buttons Group -->
+                            <div
+                                class="flex flex-wrap items-center justify-center gap-space-md pt-space-sm"
+                            >
+                                <a
+                                    class="inline-flex items-center justify-center gap-space-xs h-12 px-space-lg rounded-full font-label-md text-label-md text-on-secondary-fixed bg-gradient-to-r from-secondary-fixed to-secondary-container hover:from-secondary-fixed-dim hover:to-secondary-fixed shadow-md transition-all duration-200 transform hover:-translate-y-0.5 font-semibold"
+                                    data-path="register"
+                                    href="#"
+                                >
+                                    <span>Create Free Account</span>
+                                    <span
+                                        class="material-symbols-outlined text-[18px]"
+                                        >how_to_reg</span
+                                    >
+                                </a>
+                                <a
+                                    class="inline-flex items-center justify-center gap-space-xs h-12 px-space-lg rounded-full font-label-md text-label-md text-on-primary bg-surface/10 hover:bg-surface/20 backdrop-blur-md shadow-sm transition-all duration-200"
+                                    data-path="sign-in"
+                                    href="#"
+                                >
+                                    <span>Stakeholder Sign In</span>
+                                    <span
+                                        class="material-symbols-outlined text-[18px]"
+                                        >login</span
+                                    >
+                                </a>
+                            </div>
+                            <!-- Trust Note -->
+                            <div
+                                class="flex items-center gap-space-xs text-primary-fixed/80 font-caption text-caption mt-space-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px]"
+                                    >lock</span
+                                >
+                                <span
+                                    >Role-Based Access for Verified Municipal
+                                    Engineers &amp; Licensed Contractors</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Interactive Simulator Client-Side Script -->
+                <script>
+                    (function initSimulator() {
+                        const muni = document.getElementById("simMunicipality");
+                        const cat = document.getElementById("simCategory");
+                        const budget = document.getElementById("simBudget");
+                        const budgetLabel =
+                            document.getElementById("budgetLabel");
+                        const projDays = document.getElementById("projDays");
+                        const projCost = document.getElementById("projCost");
+                        const projPesos = document.getElementById("projPesos");
+                        const disruptionRiskChip =
+                            document.getElementById("disruptionRiskChip");
+
+                        if (!muni || !cat || !budget) return;
+
+                        const multipliers = {
+                            calamba: {
+                                delay: 1.15,
+                                cost: 1.05,
+                                label: "Calamba Industrial",
+                            },
+                            sanpedro: {
+                                delay: 1.35,
+                                cost: 1.22,
+                                label: "San Pedro Flood Basin",
+                            },
+                            santarosa: {
+                                delay: 1.08,
+                                cost: 1.12,
+                                label: "Santa Rosa Urban",
+                            },
+                            binan: {
+                                delay: 1.28,
+                                cost: 1.18,
+                                label: "Biñan Lowland",
+                            },
+                        };
+
+                        const catWeights = {
+                            drainage: { baseDelay: 22, baseOverrun: 11.2 },
+                            housing: { baseDelay: 17, baseOverrun: 9.4 },
+                            bypass: { baseDelay: 26, baseOverrun: 13.8 },
+                        };
+
+                        function updateCalculation() {
+                            const bVal = parseFloat(budget.value); // Millions
+                            budgetLabel.innerText =
+                                "₱" + (bVal * 1000000).toLocaleString("en-US");
+
+                            const mFactor =
+                                multipliers[muni.value] || multipliers.calamba;
+                            const cWeight =
+                                catWeights[cat.value] || catWeights.drainage;
+
+                            // Dynamic formula
+                            const calcDays = (
+                                cWeight.baseDelay *
+                                mFactor.delay *
+                                (1 + bVal / 180)
+                            ).toFixed(1);
+                            const calcOverrunPct = (
+                                cWeight.baseOverrun *
+                                mFactor.cost *
+                                (1 + bVal / 250)
+                            ).toFixed(1);
+                            const pesoTotal =
+                                bVal * 1000000 * (calcOverrunPct / 100);
+
+                            projDays.innerText = calcDays;
+                            projCost.innerText = "+" + calcOverrunPct;
+                            projPesos.innerText =
+                                "+₱" +
+                                Math.round(pesoTotal).toLocaleString("en-US");
+
+                            // Dynamic Chip Styling
+                            if (calcOverrunPct > 15) {
+                                disruptionRiskChip.className =
+                                    "px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold bg-risk-high-tint text-risk-high";
+                                disruptionRiskChip.innerText =
+                                    "● High (RII: 0.812)";
+                            } else if (calcOverrunPct > 10) {
+                                disruptionRiskChip.className =
+                                    "px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold bg-risk-moderate-tint text-risk-moderate";
+                                disruptionRiskChip.innerText =
+                                    "● Moderate (RII: 0.741)";
+                            } else {
+                                disruptionRiskChip.className =
+                                    "px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold bg-risk-low-tint text-risk-low";
+                                disruptionRiskChip.innerText =
+                                    "● Low (RII: 0.428)";
+                            }
+                        }
+
+                        muni.addEventListener("change", updateCalculation);
+                        cat.addEventListener("change", updateCalculation);
+                        budget.addEventListener("input", updateCalculation);
+                    })();
+                </script>
+            </div>
+        </main>
+        <footer
+            class="w-full bg-surface-container-low shadow-[0_-1px_8px_rgba(23,69,121,0.04)] mt-space-xl"
+        >
+            <div class="max-w-7xl mx-auto px-margin py-space-xl">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl mb-space-xl"
+                >
+                    <div class="lg:col-span-2 flex flex-col gap-space-sm">
+                        <div class="flex items-center gap-space-sm">
+                            <div
+                                class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm font-bold"
+                            >
+                                P
+                            </div>
+                            <span
+                                class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold"
+                                >PRAS Laguna</span
+                            >
+                        </div>
+                        <p
+                            class="font-body-md text-body-md text-text-secondary max-w-sm mt-space-xs"
+                        >
+                            Predictive Risk Assessment System for Project
+                            Disruptions and Cost Overruns. Empowering LGUs,
+                            infrastructure authorities, and developers across
+                            Laguna Province with statistical relative importance
+                            indexing and regression foresight.
+                        </p>
+                        <div class="flex items-center gap-space-sm mt-space-sm">
+                            <span
+                                class="font-overline text-overline px-space-sm py-space-xs rounded-full bg-surface-container-highest text-primary font-semibold"
+                                >DPWH Reg. IV-A Compliant</span
+                            ><span
+                                class="font-overline text-overline px-space-sm py-space-xs rounded-full bg-surface-container-highest text-secondary-dark font-semibold"
+                                >ISO/IEC 25010</span
+                            >
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-space-sm">
+                        <span
+                            class="font-overline text-overline text-text-muted uppercase tracking-wider"
+                            >Regional Governance</span
+                        >
+                        <div class="flex flex-col gap-space-xs mt-space-xs">
+                            <a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="lgu-partners"
+                                href="#"
+                                >LGU Partners</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="dpwh-guidelines"
+                                href="#"
+                                >DPWH Region IV-A Guidelines</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="provincial-oversight"
+                                href="#"
+                                >Provincial Oversight Desk</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="disruption-benchmarks"
+                                href="#"
+                                >Disruption Matrices</a
+                            >
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-space-sm">
+                        <span
+                            class="font-overline text-overline text-text-muted uppercase tracking-wider"
+                            >Standards &amp; Ethics</span
+                        >
+                        <div class="flex flex-col gap-space-xs mt-space-xs">
+                            <a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="iso-standards"
+                                href="#"
+                                >ISO/IEC 25010 Standards</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="ethics-consent"
+                                href="#"
+                                >Ethics &amp; Consent Protocol</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="data-integrity"
+                                href="#"
+                                >Data Governance &amp; RII</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="security-whitepaper"
+                                href="#"
+                                >Institutional Security</a
+                            >
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-space-sm">
+                        <span
+                            class="font-overline text-overline text-text-muted uppercase tracking-wider"
+                            >Academic Research</span
+                        >
+                        <div class="flex flex-col gap-space-xs mt-space-xs">
+                            <a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="research-citation"
+                                href="#"
+                                >Research Citation &amp; DOI</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="nu-engineering-collab"
+                                href="#"
+                                >NU Laguna Engineering Dept.</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="methodology-paper"
+                                href="#"
+                                >Published Findings (2024)</a
+                            ><a
+                                class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+                                data-path="open-data-access"
+                                href="#"
+                                >Open Data Access</a
+                            >
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-text-muted font-caption text-caption"
+                >
+                    <p>
+                        © 2024 PRAS Laguna Province Project. All rights
+                        reserved. Developed in technical collaboration with
+                        National University Laguna College of Engineering.
+                    </p>
+                    <div class="flex items-center gap-space-md">
+                        <span
+                            class="inline-flex items-center gap-space-xs text-risk-very-low"
+                            ><span
+                                class="inline-block w-2 h-2 rounded-full bg-risk-very-low"
+                            ></span
+                            >Provincial Risk Registry v2.4 Active</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
