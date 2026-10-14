@@ -1,0 +1,68 @@
+name: Discord Commit Notifications
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send each commit to Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          event_path = os.environ["GITHUB_EVENT_PATH"]
+
+          with open(event_path, encoding="utf-8") as f:
+              event = json.load(f)
+
+          commits = event.get("commits", [])
+
+          for commit in commits:
+              message = commit.get("message", "").splitlines()[0]
+              url = commit.get("url", "")
+              author = commit.get("author", {}).get(
+                  "name", "Unknown"
+              )
+              short_sha = commit.get("id", "")[:7]
+
+              content = (
+                  f"**New Commit**\n"
+                  f"**Repository:** `{os.environ['REPO']}`\n"
+                  f"**Branch:** `{os.environ['BRANCH']}`\n"
+                  f"**Pushed by:** {os.environ['ACTOR']}\n"
+                  f"**Author:** {author}\n"
+                  f"**Commit:** `{short_sha}`\n"
+                  f"**Message:** {message[:500]}\n"
+                  f"**Link:** {url}"
+              )
+
+              payload = json.dumps({
+                  "content": content[:1900],
+                  "allowed_mentions": {"parse": []}
+              }).encode("utf-8")
+
+              req = urllib.request.Request(
+                  os.environ["DISCORD_WEBHOOK"],
+                  data=payload,
+                  headers={
+                      "Content-Type": "application/json"
+                  },
+                  method="POST"
+              )
+
+              with urllib.request.urlopen(req, timeout=15) as res:
+                  print(f"Sent {short_sha}: HTTP {res.status}")
+          PY
