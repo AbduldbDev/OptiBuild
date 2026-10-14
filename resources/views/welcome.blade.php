@@ -523,7 +523,7 @@
         <div
             class="max-w-7xl mx-auto px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm text-text-muted font-caption text-caption">
             <img src="{{ asset('assets/images/logo.png') }}" alt="OptiBuild" class="h-10 w-auto" />
-            <p>© 2026 OptiBuild. All rights reserved.</p>
+            <p>© 2026 OptiBuild. All rights reserved..</p>
         </div>
     </footer>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
