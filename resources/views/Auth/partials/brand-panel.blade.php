@@ -20,41 +20,59 @@
         class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-tertiary-fixed-dim/20 blur-3xl pointer-events-none">
     </div>
     <div class="relative z-10 flex flex-col gap-space-md">
-       
+
         <div
             class="inline-flex items-center gap-space-xs self-start px-space-sm py-space-xs rounded-full bg-secondary-dark/30 text-secondary-fixed text-caption font-overline">
             <span class="material-symbols-outlined text-[14px]">verified</span>
-            <span>RII • Laguna Calibrated</span>
+            <span>RII-Weighted • Built for Laguna Province</span>
         </div>
     </div>
     <div class="relative z-10 my-space-lg flex flex-col gap-space-lg">
         <div>
             <h1 class="font-headline-lg text-headline-lg text-surface tracking-tight leading-tight">
-                Predict risks before they become delays.
+                Predict project delays and cost overruns before they happen.
             </h1>
             <p class="mt-space-sm font-body-md text-body-md text-surface-container-high leading-relaxed">
-                Empirical decision-support tool for civil engineers, municipal LGUs, and general contractors
-                monitoring socialized housing and horizontal works in Laguna Province.
+                A predictive risk assessment system for civil engineers, contractors, and project managers
+                overseeing housing and infrastructure projects in Laguna Province. Enter your project
+                conditions and get a clear 0–100% risk score with recommended actions.
             </p>
         </div>
-      
+
+        <div class="grid grid-cols-3 gap-space-sm">
+            <div class="flex flex-col gap-1 p-space-sm rounded-DEFAULT bg-surface-container-highest/10">
+                <span class="material-symbols-outlined text-secondary-fixed text-[20px]">event_busy</span>
+                <p class="font-body-md text-body-md text-surface text-xs font-semibold leading-snug">Disruption risk</p>
+                <p class="text-[11px] text-surface-container-high/80 leading-snug">5 categories, from scheduling to permits</p>
+            </div>
+            <div class="flex flex-col gap-1 p-space-sm rounded-DEFAULT bg-surface-container-highest/10">
+                <span class="material-symbols-outlined text-secondary-fixed text-[20px]">payments</span>
+                <p class="font-body-md text-body-md text-surface text-xs font-semibold leading-snug">Cost overrun risk</p>
+                <p class="text-[11px] text-surface-container-high/80 leading-snug">6 categories, from material prices to scope changes</p>
+            </div>
+            <div class="flex flex-col gap-1 p-space-sm rounded-DEFAULT bg-surface-container-highest/10">
+                <span class="material-symbols-outlined text-secondary-fixed text-[20px]">speed</span>
+                <p class="font-body-md text-body-md text-surface text-xs font-semibold leading-snug">5 risk levels</p>
+                <p class="text-[11px] text-surface-container-high/80 leading-snug">Very Low to Very High, each with guidance</p>
+            </div>
+        </div>
+
         <div class="flex items-start gap-space-sm p-space-sm rounded-DEFAULT bg-surface-container-highest/10">
             <span
-                class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">format_quote</span>
-            <p class="font-body-md text-body-md text-surface-container-high text-xs italic">
-                “Empirical multi-criteria risk modeling tailored directly for public infrastructure benchmarks and
-                provincial regulatory audits.”
+                class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">analytics</span>
+            <p class="font-body-md text-body-md text-surface-container-high text-xs">
+                Weighted scoring, Relative Importance Index (RII), and regression-based prediction combine into
+                one overall project risk index, so you know where to act first.
             </p>
         </div>
     </div>
     <div class="relative z-10 pt-space-md">
         <div class="flex items-center gap-space-xs text-surface-container-high font-caption text-caption">
-            <span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">account_balance</span>
-            <span>National University Laguna </span>
+            <span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">shield</span>
+            <span>Predictive Risk Assessment System (PRAS)</span>
         </div>
         <p class="text-[11px] text-surface-container-high/80 mt-1 leading-snug">
-            In compliance with Republic Act 10173 (Data Privacy Act of 2012) and institutional academic research
-            review boards.
+            Your project data is handled in compliance with Republic Act 10173 (Data Privacy Act of 2012).
         </p>
     </div>
 </div>

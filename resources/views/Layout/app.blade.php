@@ -32,8 +32,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/8a364c3095.js" crossorigin="anonymous"></script>
 
-    
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
@@ -41,10 +41,12 @@
 
 <body>
     @include('Layout.sidebar')
+    <x-alert.notification />
+
     <div class="pl-(--sidebar-w) transition-[padding] duration-200 ease-out">
         @include('Layout.navbar')
         <main class="relative pt-16 bg-bg-app min-h-screen">
-            <div class="mx-auto p-space-xl">
+            <div class="mx-auto p-space-md md:p-space-xl">
                 @yield('content')
             </div>
         </main>

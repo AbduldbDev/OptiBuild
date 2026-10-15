@@ -26,7 +26,7 @@
                hover:ring-2 hover:ring-primary/30 transition-all focus:outline-none">
 
                 @if (Auth::check() && Auth::user()->avatar)
-                    <img src="{{ asset('storage/' . Auth::user()->avatar) }}" alt="Profile"
+                    <img src="{{ asset(Auth::user()->avatar) }}" alt="Profile"
                         class="w-full h-full rounded-full object-cover" />
                 @else
                     @php

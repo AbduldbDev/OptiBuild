@@ -5,11 +5,9 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ForgotPasswordController;
-
+use App\Http\Controllers\UsersController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
-
-
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('ShowLogin');
 Route::post('/login', [LoginController::class, 'login'])->name('login');
@@ -28,12 +26,16 @@ Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink
 Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
 Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])->name('password.update');
 
-
-Route::middleware(['auth', 'UserType:user'])->group(function () {
+Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-
-
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
-
+    Route::prefix('/users')->name('users.')->controller(UsersController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/new', 'create')->name('create');
+        Route::get('/{id}/edit', 'edit')->name('edit');
+        Route::post('/store', 'store')->name('store');
+        Route::put('/update/{id}', 'update')->name('update');
+        Route::delete('/delete/{id}', 'delete')->name('delete');
+    });
 });

@@ -6,16 +6,75 @@
     class="fixed left-0 top-0 h-screen w-70 bg-bg-sidebar border-r border-border z-50 flex flex-col justify-between overflow-y-auto overflow-x-hidden transition-[width,transform] duration-200 ease-out">
     <div class="flex flex-col">
         <div class="sidebar-logo p-2 border-b border-border/60 overflow-hidden flex items-center">
-           
+
             <img alt="OptiBuild Logo" class="logo-full h-12 w-auto max-w-none object-contain"
                 src="{{ asset('assets/images/logo.png') }}" />
-           
+
             <img alt="OptiBuild" class="logo-mini hidden h-12 w-12 object-contain mx-auto"
                 src="{{ asset('assets/images/logo-icon.png') }}" />
         </div>
 
-    
-        <nav id="sidebar-nav" class="px-space-md py-space-md flex flex-col gap-1" aria-label="Main navigation"></nav>
+        @php
+            $activeClasses =
+                'bg-primary-tint text-primary-container font-semibold shadow-sm font-label-md text-label-md';
+            $idleClasses =
+                'text-text-secondary hover:bg-surface-container hover:text-on-surface font-label-md text-label-md';
+
+            $links = [
+                [
+                    'path' => '/dashboard',
+                    'label' => 'Dashboard',
+                    'icon' => 'dashboard',
+                    'info' => null,
+                    'allowed_types' => ['user'],
+                ],
+                [
+                    'path' => '/users',
+                    'label' => 'User Management',
+                    'icon' => 'group',
+                    'allowed_types' => ['user'],
+                ],
+            ];
+
+            $userType = Auth::user()?->user_type;
+
+            $accessibleLinks = collect($links)->filter(
+                fn($link) => in_array($userType, $link['allowed_types'] ?? [], true),
+            );
+        @endphp
+
+        <nav id="sidebar-nav" class="px-space-md py-space-md flex flex-col gap-1" aria-label="Main navigation">
+            @foreach ($accessibleLinks as $link)
+                @php
+                    $path = trim($link['path'], '/');
+
+                    $isActive = request()->is($path) || request()->is($path . '/*');
+
+                    $href = url($link['path']);
+                @endphp
+
+                <a href="{{ $href }}" data-path="{{ $link['path'] }}" title="{{ $link['label'] }}"
+                    @if ($isActive) aria-current="page" @endif
+                    class="sidebar-link h-12 px-4 rounded-full flex items-center justify-between transition-all {{ $isActive ? $activeClasses : $idleClasses }}">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[20px] shrink-0">
+                            {{ $link['icon'] }}
+                        </span>
+
+                        <span class="sidebar-label whitespace-nowrap">
+                            {{ $link['label'] }}
+                        </span>
+                    </div>
+
+                    @if (!empty($link['info']))
+                        <span class="sidebar-label material-symbols-outlined text-[16px] text-text-muted"
+                            title="{{ $link['info'] }}">
+                            info
+                        </span>
+                    @endif
+                </a>
+            @endforeach
+        </nav>
     </div>
 
     <div class="p-space-md border-t border-border bg-surface">
@@ -25,7 +84,7 @@
                 class="w-10 h-10 rounded-full bg-primary-tint text-primary flex items-center justify-center font-label-md text-label-md font-semibold shrink-0 overflow-hidden">
 
                 @if (Auth::check() && Auth::user()->avatar)
-                    <img src="{{ asset('storage/' . Auth::user()->avatar) }}" alt="{{ Auth::user()->name }}"
+                    <img src="{{ asset(Auth::user()->avatar) }}" alt="{{ Auth::user()->name }}"
                         class="w-full h-full object-cover" />
                 @else
                     @php

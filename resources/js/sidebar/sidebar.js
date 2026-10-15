@@ -45,36 +45,6 @@ function currentPath() {
     return first || "dashboard";
 }
 
-function renderNav() {
-    const nav = document.getElementById("sidebar-nav");
-    if (!nav) return;
-
-    const active = currentPath();
-
-    nav.innerHTML = sidebarLinks
-        .map((link) => {
-            const isActive = link.path === active;
-            const href = link.url || `/${link.path}`;
-            return `
-<a href="${escapeHtml(href)}"
-   data-path="${escapeHtml(link.path)}"
-   title="${escapeHtml(link.label)}"
-   ${isActive ? 'aria-current="page"' : ""}
-   class="sidebar-link h-12 px-4 rounded-full flex items-center justify-between transition-all ${isActive ? ACTIVE_CLASSES : IDLE_CLASSES}">
-    <div class="flex items-center gap-3">
-        <span class="material-symbols-outlined text-[20px] shrink-0">${escapeHtml(link.icon)}</span>
-        <span class="sidebar-label whitespace-nowrap">${escapeHtml(link.label)}</span>
-    </div>
-    ${
-        link.info
-            ? `<span class="sidebar-label material-symbols-outlined text-[16px] text-text-muted" title="${escapeHtml(link.info)}">info</span>`
-            : ""
-    }
-</a>`;
-        })
-        .join("");
-}
-
 function syncAria() {
     const expanded = desktop.matches
         ? !root.classList.contains("sidebar-collapsed")
@@ -112,7 +82,6 @@ function closeMobile() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    renderNav();
     applyLayout();
 
     document
