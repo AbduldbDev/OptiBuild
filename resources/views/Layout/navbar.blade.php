@@ -56,7 +56,7 @@
                     </div>
                 @endauth
 
-                <a role="menuitem"
+                <a href={{ route('settings.profile') }} role="menuitem"
                     class="flex items-center gap-3 px-4 py-3 text-sm text-text-primary
                    hover:bg-surface-container-low transition-colors">
 
@@ -85,41 +85,4 @@
         </div>
     </div>
 </header>
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const toggle = document.getElementById("profile-menu-toggle");
-        const menu = document.getElementById("profile-menu");
-
-        if (!toggle || !menu) return;
-
-        function closeMenu() {
-            menu.classList.add("hidden");
-            toggle.setAttribute("aria-expanded", "false");
-        }
-
-        function toggleMenu() {
-            const isHidden = menu.classList.contains("hidden");
-
-            menu.classList.toggle("hidden");
-            toggle.setAttribute("aria-expanded", String(isHidden));
-        }
-
-        toggle.addEventListener("click", (event) => {
-            event.stopPropagation();
-            toggleMenu();
-        });
-
-        document.addEventListener("click", (event) => {
-            if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-                closeMenu();
-            }
-        });
-
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                closeMenu();
-                toggle.focus();
-            }
-        });
-    });
-</script>
+<script src="{{ asset('/js/layout/navbar.js') }}"></script>

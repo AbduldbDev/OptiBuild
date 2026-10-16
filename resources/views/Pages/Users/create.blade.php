@@ -26,12 +26,12 @@
         <div class="flex flex-col gap-space-sm">
             <x-breadcrumb :items="[['label' => 'User Management', 'url' => url('/users')], ['label' => 'Add User Account']]" />
 
-            <x-page-title url="/users" title="Add Account"
+            <x-page-title url="/users" title="Add Account" back="true"
                 subtitle="Create a new user account and assign their access level and role." />
         </div>
 
         <form method="POST" action="{{ route('users.store') }}" enctype="multipart/form-data"
-            onsubmit="const button = this.querySelector('#submit-button'); if (button.disabled) return false; button.disabled = true; button.classList.remove('from-primary', 'to-primary-light', 'hover:from-primary-dark', 'hover:to-primary'); button.classList.add('bg-gray-400', 'cursor-not-allowed', 'opacity-60'); button.innerHTML = '<i class=\'fa-solid fa-spinner fa-spin mr-2\'></i> Creating Account...';"
+            onsubmit="const b = this.querySelector('button[type=submit]'); if (b.disabled) return false; b.disabled = true;"
             class="relative overflow-hidden bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-lg">
             @csrf
 
@@ -60,7 +60,6 @@
 
             <hr class="relative border-border/60">
 
-
             <section class="relative grid grid-cols-1 sm:grid-cols-2 gap-space-md">
                 <x-form.input name="name" label="Full Name" required autocomplete="name"
                     placeholder="e.g. Juan Dela Cruz" wrapper-class="sm:col-span-2" />
@@ -80,14 +79,8 @@
 
 
             <div class="relative flex flex-col-reverse sm:flex-row sm:justify-end gap-space-sm pt-space-sm">
-                <a href="{{ route('users.index') }}"
-                    class="h-10 sm:h-11 px-space-lg inline-flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high text-text-secondary font-label-md text-[13px] transition-colors">
-                    Cancel
-                </a>
-                <button type="submit" id="submit-button"
-                    class="h-10 sm:h-11 px-space-lg inline-flex items-center justify-center rounded-full bg-linear-to-r from-primary to-primary-light text-on-primary font-label-md text-[13px] shadow-md hover:from-primary-dark hover:to-primary transition-all disabled:cursor-not-allowed">
-                    Create Account
-                </button>
+                <x-ui.button-cancel text="Cancel" />
+                <x-ui.button-blue icon="fa-solid fa-user" text="Create Account" loading-text="Creating Account..." />
             </div>
         </form>
     </div>

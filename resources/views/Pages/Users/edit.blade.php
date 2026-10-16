@@ -32,12 +32,12 @@
         <div class="flex flex-col gap-space-sm">
             <x-breadcrumb :items="[['label' => 'User Management', 'url' => url('/users')], ['label' => 'Update User Account']]" />
 
-            <x-page-title url="/users" title="Update Account"
+            <x-page-title url="/users" title="Update Account" back="true"
                 subtitle="Modify the user's information and update their access level and role." />
         </div>
 
         <form method="POST" action="{{ route('users.update', $details->id) }}" enctype="multipart/form-data"
-            onsubmit="const button = this.querySelector('#submit-button'); if (button.disabled) return false; button.disabled = true; button.classList.remove('from-primary', 'to-primary-light', 'hover:from-primary-dark', 'hover:to-primary'); button.classList.add('bg-gray-400', 'cursor-not-allowed', 'opacity-60'); button.innerHTML = '<i class=\'fa-solid fa-spinner fa-spin mr-2\'></i> Updating Account...';"
+            onsubmit="const b = this.querySelector('button[type=submit]'); if (b.disabled) return false; b.disabled = true;"
             class="relative overflow-hidden bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-lg">
             @csrf
             @method('PUT')
@@ -91,14 +91,8 @@
 
 
             <div class="relative flex flex-col-reverse sm:flex-row sm:justify-end gap-space-sm pt-space-sm">
-                <a href="{{ route('users.index') }}"
-                    class="h-10 sm:h-11 px-space-lg inline-flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high text-text-secondary font-label-md text-[13px] transition-colors">
-                    Cancel
-                </a>
-                <button type="submit" id="submit-button"
-                    class="h-10 sm:h-11 px-space-lg inline-flex items-center justify-center rounded-full bg-linear-to-r from-primary to-primary-light text-on-primary font-label-md text-[13px] shadow-md hover:from-primary-dark hover:to-primary transition-all disabled:cursor-not-allowed">
-                    Update Account
-                </button>
+                <x-ui.button-cancel text="Cancel" />
+                <x-ui.button-blue icon="fa-solid fa-user" text="Update Account" loading-text="Updating Account..." />
             </div>
         </form>
     </div>

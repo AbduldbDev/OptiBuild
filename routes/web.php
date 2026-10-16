@@ -6,6 +6,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\ProfileSettingsController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
 
@@ -37,5 +38,14 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
         Route::post('/store', 'store')->name('store');
         Route::put('/update/{id}', 'update')->name('update');
         Route::delete('/delete/{id}', 'delete')->name('delete');
+    });
+});
+
+
+Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
+
+    Route::prefix('/settings')->name('settings.')->controller(ProfileSettingsController::class)->group(function () {
+        Route::get('/profile', 'profile')->name('profile');
+        Route::put('/password', 'UpdatePassword')->name('update-password');
     });
 });
