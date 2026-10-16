@@ -26,8 +26,8 @@ class Update extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'user_type' => ['required', Rule::in(['admin', 'user'])],
-            'functional_role' => ['required', Rule::in(['stakeholder', 'evaluator', 'municipal'])],
-            'designation' => ['required', Rule::in(['civil_eng', 'contractor', 'proj_mgr', 'site_eng', 'lgu_official'])],
+            'functional_role' => ['required', Rule::in(['Project Stakeholder', 'Technical Evaluator / Auditor', 'Municipal Engineering Office (LGU)'])],
+            'designation' => ['required', Rule::in(['Civil Engineer', 'Licensed Contractor / PCAB', 'Project Manager', 'Site / QA Engineer', 'Municipal Planning Officer'])],
             'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
         ];
     }

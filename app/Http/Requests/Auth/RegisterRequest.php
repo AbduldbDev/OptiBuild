@@ -17,8 +17,8 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'functional_role' => ['required', Rule::in(['stakeholder', 'evaluator', 'municipal', 'research'])],
-            'designation' => ['required', Rule::in(['civil_eng', 'contractor', 'proj_mgr', 'site_eng', 'lgu_official'])],
+            'functional_role' => ['required', Rule::in(['Project Stakeholder', 'Technical Evaluator / Auditor', 'Municipal Engineering Office (LGU)'])],
+            'designation' => ['required', Rule::in(['Civil Engineer', 'Licensed Contractor / PCAB', 'Project Manager', 'Site / QA Engineer', 'Municipal Planning Officer'])],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'consent' => ['required', 'accepted'],
         ];

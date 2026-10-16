@@ -13,12 +13,18 @@
             'municipal' => 'Municipal Engineering Office (LGU)',
         ];
 
+        $functionalRoles = [
+            'Project Stakeholder' => 'Project Stakeholder',
+            'Technical Evaluator / Auditor' => 'Technical Evaluator / Auditor',
+            'Municipal Engineering Office (LGU)' => 'Municipal Engineering Office (LGU)',
+        ];
+
         $designations = [
-            'civil_eng' => 'Civil Engineer',
-            'contractor' => 'Licensed Contractor / PCAB',
-            'proj_mgr' => 'Project Manager',
-            'site_eng' => 'Site / QA Engineer',
-            'lgu_official' => 'Municipal Planning Officer',
+            'Civil Engineer' => 'Civil Engineer',
+            'Licensed Contractor / PCAB' => 'Licensed Contractor / PCAB',
+            'Project Manager' => 'Project Manager',
+            'Site / QA Engineer' => 'Site / QA Engineer',
+            'Municipal Planning Officer' => 'Municipal Planning Officer',
         ];
     @endphp
 

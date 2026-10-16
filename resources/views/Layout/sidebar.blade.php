@@ -26,13 +26,13 @@
                     'label' => 'Dashboard',
                     'icon' => 'dashboard',
                     'info' => null,
-                    'allowed_types' => ['user'],
+                    'allowed_types' => ['admin', 'user'],
                 ],
                 [
                     'path' => '/users',
                     'label' => 'User Management',
                     'icon' => 'group',
-                    'allowed_types' => ['user'],
+                    'allowed_types' => ['admin', 'user'],
                 ],
             ];
 
@@ -107,14 +107,13 @@
                         $user = Auth::user();
 
                         $honorific = match ($user->designation) {
-                            'civil_eng', 'site_eng' => 'Engr.',
-                            'lgu_official' => 'Hon.',
-                            'proj_mgr' => 'PM',
+                            'Civil Engineer', 'Site / QA Engineer' => 'Engr.',
+                            'Municipal Planning Officer' => 'Hon.',
+                            'Project Manager' => 'PM',
                             default => match ($user->functional_role) {
-                                'municipal' => 'Hon.',
-                                'evaluator' => 'Evaluator',
-                                'research' => 'Researcher',
-                                default => '',
+                                'Municipal Engineering Office (LGU)' => 'Hon.',
+                                'Technical Evaluator / Auditor' => 'Evaluator',
+                                default => 'Mr.',
                             },
                         };
                     @endphp

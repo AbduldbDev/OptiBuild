@@ -83,11 +83,13 @@
                                             <select
                                                 class="w-full h-10 pl-3 pr-9 appearance-none rounded-lg bg-surface-container-lowest border border-border text-text-primary font-body-md text-[13px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                                 id="reg-role" name="functional_role">
-                                                <option value="stakeholder" @selected(old('functional_role') === 'stakeholder')>Project Stakeholder
+                                                <option value="Project Stakeholder" @selected(old('functional_role') === 'Project Stakeholder')>Project
+                                                    Stakeholder
                                                 </option>
-                                                <option value="evaluator" @selected(old('functional_role') === 'evaluator')>Technical Evaluator /
-                                                    Auditor</option>
-                                                <option value="municipal" @selected(old('functional_role') === 'municipal')>Municipal Engineering
+                                                <option value="Technical Evaluator / Auditor" @selected(old('functional_role') === 'Technical Evaluator / Auditor')>
+                                                    Technical Evaluator / Auditor</option>
+                                                <option value="Municipal Engineering Office (LGU)"
+                                                    @selected(old('functional_role') === 'Municipal Engineering Office (LGU)')>Municipal Engineering
                                                     Office (LGU)</option>
 
                                             </select>
@@ -102,15 +104,17 @@
                                             <select
                                                 class="w-full h-10 pl-3 pr-9 appearance-none rounded-lg bg-surface-container-lowest border border-border text-text-primary font-body-md text-[13px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                                 id="reg-designation" name="designation">
-                                                <option value="civil_eng" @selected(old('designation') === 'civil_eng')>Civil Engineer
+                                                <option value="Civil Engineer" @selected(old('designation') === 'Civil Engineer')>Civil Engineer
                                                 </option>
-                                                <option value="contractor" @selected(old('designation') === 'contractor')>Licensed Contractor
-                                                    / PCAB</option>
-                                                <option value="proj_mgr" @selected(old('designation') === 'proj_mgr')>Project Manager
+                                                <option value="Licensed Contractor / PCAB" @selected(old('designation') === 'Licensed Contractor / PCAB')>
+                                                    Licensed Contractor / PCAB</option>
+                                                <option value="Project Manager" @selected(old('designation') === 'Project Manager')>Project Manager
                                                 </option>
-                                                <option value="site_eng" @selected(old('designation') === 'site_eng')>Site / QA Engineer
+                                                <option value="Site / QA Engineer" @selected(old('designation') === 'Site / QA Engineer')>Site / QA
+                                                    Engineer
                                                 </option>
-                                                <option value="lgu_official" @selected(old('designation') === 'lgu_official')>Municipal Planning
+                                                <option value="Municipal Planning Officer" @selected(old('designation') === 'Municipal Planning Officer')>
+                                                    Municipal Planning
                                                     Officer</option>
                                             </select>
                                             <span

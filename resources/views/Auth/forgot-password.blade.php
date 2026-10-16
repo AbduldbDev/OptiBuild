@@ -5,7 +5,8 @@
         class="w-full min-h-screen pt-20 lg:pt-16 flex flex-col justify-center items-center px-3 sm:px-margin-mobile py-space-md lg:py-space-xl">
         <div class="flex flex-col w-full">
             <div class="w-full max-w-6xl mx-auto my-auto">
-                <div class="w-full grid grid-cols-1 lg:grid-cols-12 rounded-lg overflow-hidden shadow-xl border border-border bg-surface">
+                <div
+                    class="w-full grid grid-cols-1 lg:grid-cols-12 rounded-lg overflow-hidden shadow-xl border border-border bg-surface">
 
                     @include('Auth.partials.brand-panel')
 
@@ -75,7 +76,8 @@
 
                                 <p class="text-center font-body-md text-xs sm:text-[13px] text-text-secondary">
                                     Remembered it?
-                                    <a href="{{ url('/login') }}" class="text-primary-light font-medium hover:underline">Sign in</a>
+                                    <a href="{{ url('/login') }}"
+                                        class="text-primary-light font-medium hover:underline">Sign in</a>
                                 </p>
                             </form>
                         </div>
