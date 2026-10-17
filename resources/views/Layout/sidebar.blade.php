@@ -24,14 +24,20 @@
                 [
                     'path' => '/dashboard',
                     'label' => 'Dashboard',
-                    'icon' => 'dashboard',
+                    'icon' => 'fa-solid fa-chart-line',
                     'info' => null,
                     'allowed_types' => ['admin', 'user'],
                 ],
                 [
                     'path' => '/users',
                     'label' => 'User Management',
-                    'icon' => 'group',
+                    'icon' => 'fa-solid fa-users',
+                    'allowed_types' => ['admin', 'user'],
+                ],
+                [
+                    'path' => '/contractor',
+                    'label' => 'Contractors',
+                    'icon' => 'fa-solid fa-building',
                     'allowed_types' => ['admin', 'user'],
                 ],
             ];
@@ -57,9 +63,7 @@
                     @if ($isActive) aria-current="page" @endif
                     class="sidebar-link h-12 px-4 rounded-full flex items-center justify-between transition-all {{ $isActive ? $activeClasses : $idleClasses }}">
                     <div class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-[20px] shrink-0">
-                            {{ $link['icon'] }}
-                        </span>
+                        <i class="{{ $link['icon'] }} text-[18px] w-5 text-center shrink-0" aria-hidden="true"></i>
 
                         <span class="sidebar-label whitespace-nowrap">
                             {{ $link['label'] }}
@@ -67,10 +71,8 @@
                     </div>
 
                     @if (!empty($link['info']))
-                        <span class="sidebar-label material-symbols-outlined text-[16px] text-text-muted"
-                            title="{{ $link['info'] }}">
-                            info
-                        </span>
+                        <i class="sidebar-label fa-solid fa-circle-info text-[14px] text-text-muted"
+                            title="{{ $link['info'] }}" aria-hidden="true"></i>
                     @endif
                 </a>
             @endforeach
@@ -133,7 +135,7 @@
             <button type="submit"
                 class="sidebar-link h-10 w-full rounded-full border border-border flex items-center justify-center gap-2 text-text-secondary hover:bg-risk-very-high-tint hover:text-risk-very-high hover:border-risk-very-high transition-colors font-label-md text-label-md"
                 data-path="login" href="#" title="Sign out">
-                <span class="material-symbols-outlined text-[18px]">logout</span>
+                <i class="fa-solid fa-right-from-bracket text-[16px]" aria-hidden="true"></i>
                 <span class="sidebar-label">Sign out</span>
             </button>
         </form>

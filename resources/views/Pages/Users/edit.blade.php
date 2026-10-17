@@ -42,31 +42,20 @@
             @csrf
             @method('PUT')
 
-            @if ($errors->any() && !$errors->hasAny(['name', 'email', 'user_type', 'avatar', 'functional_role', 'designation']))
-                <div class="relative p-space-sm rounded-sm bg-error-container text-on-error-container font-caption text-xs">
-                    {{ $errors->first() }}
-                </div>
-            @endif
-
             <section class="relative flex flex-col sm:flex-row sm:items-center gap-space-md">
                 <div
                     class="shrink-0 w-20 h-20 rounded-full overflow-hidden bg-surface-container flex items-center justify-center border border-border">
-
-                    @if ($details->avatar)
-                        <img src="{{ asset($details->avatar) }}" alt="Avatar preview" class="w-full h-full object-cover">
-                    @else
-                        <img src="{{ asset('/assets/images/avatar.jpg') }}" alt="Avatar preview"
-                            class="w-full h-full object-cover">
-                    @endif
+                    <img id="image-preview"
+                        src="{{ $details->avatar ? asset($details->avatar) : asset('/assets/images/avatar.jpg') }}"
+                        alt="Avatar preview" class="w-full h-full object-cover">
                 </div>
 
-                <x-form.input name="avatar" type="file" label="Profile Photo" hint="JPG, PNG or WebP. Max 2 MB."
-                    accept="image/png,image/jpeg,image/webp" wrapper-class="flex-1"
+                <x-form.input id="image-input" name="avatar" type="file" label="Profile Photo"
+                    hint="JPG, PNG or WebP. Max 2 MB." accept="image/png,image/jpeg,image/webp" wrapper-class="flex-1"
                     class="py-1.5 file:mr-3 file:border-0 file:bg-transparent file:text-xs file:font-semibold file:text-primary-light" />
             </section>
 
             <hr class="relative border-border/60">
-
 
             <section class="relative grid grid-cols-1 sm:grid-cols-2 gap-space-md">
                 <x-form.input name="name" label="Full Name" required autocomplete="name"
@@ -89,11 +78,11 @@
                     :options="$designations" value="{{ old('designation', $details->designation) }}" />
             </section>
 
-
             <div class="relative flex flex-col-reverse sm:flex-row sm:justify-end gap-space-sm pt-space-sm">
                 <x-ui.button-cancel text="Cancel" />
                 <x-ui.button-blue icon="fa-solid fa-user" text="Update Account" loading-text="Updating Account..." />
             </div>
         </form>
     </div>
+    <script src="{{ asset('/js/form/image-preview.js') }}"></script>
 @endsection
