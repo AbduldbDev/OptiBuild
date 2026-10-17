@@ -22,7 +22,7 @@
         <x-page-title url="/users" title="Profile Settings"
             subtitle="Manage your personal information, account details, and password." />
 
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg items-start">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg items-start ">
             <div
                 class="min-w-0 overflow-hidden bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl">
                 <form method="POST" action="{{ route('users.update', Auth::user()->id) }}" enctype="multipart/form-data"
@@ -31,7 +31,7 @@
                     @method('PUT')
                     <x-ui.panel-title title="Account Information" subtitle="Update your account information." />
 
-                    <section class="relative flex flex-col sm:flex-row sm:items-center gap-space-md">
+                    <section class="relative flex flex-col sm:flex-row sm:items-center gap-space-md mt-3">
                         <div
                             class="shrink-0 w-20 h-20 rounded-full overflow-hidden bg-surface-container flex items-center justify-center border border-border">
                             @if (Auth::user()->avatar)
@@ -85,7 +85,8 @@
 
                 <x-ui.panel-title title="Change Password" subtitle=" Update your password to keep your account secure." />
 
-                <form action="{{ route('settings.update-password') }}" method="POST" class="flex flex-col gap-space-md"
+                <form action="{{ route('settings.update-password') }}" method="POST"
+                    class="mt-3 flex flex-col gap-space-md"
                     onsubmit="const b = this.querySelector('button[type=submit]'); if (b.disabled) return false; b.disabled = true;">
                     @csrf
                     @method('PUT')

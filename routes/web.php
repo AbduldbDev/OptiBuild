@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\ProfileSettingsController;
+use App\Http\Controllers\ContractorController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
 
@@ -34,6 +35,16 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
     Route::prefix('/users')->name('users.')->controller(UsersController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/new', 'create')->name('create');
+        Route::get('/{id}/edit', 'edit')->name('edit');
+        Route::post('/store', 'store')->name('store');
+        Route::put('/update/{id}', 'update')->name('update');
+        Route::delete('/delete/{id}', 'delete')->name('delete');
+    });
+
+    Route::prefix('/contractor')->name('contractor.')->controller(ContractorController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/new', 'create')->name('create');
+        Route::get('/{id}/details', 'show')->name('show');
         Route::get('/{id}/edit', 'edit')->name('edit');
         Route::post('/store', 'store')->name('store');
         Route::put('/update/{id}', 'update')->name('update');

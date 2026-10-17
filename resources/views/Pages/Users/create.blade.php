@@ -35,26 +35,15 @@
             class="relative overflow-hidden bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-lg">
             @csrf
 
-            <div class="absolute -right-12 -top-12 w-64 h-64 bg-primary-tint/50 rounded-full blur-3xl pointer-events-none">
-            </div>
-
-
-            @if ($errors->any() && !$errors->hasAny(['name', 'email', 'user_type', 'avatar', 'functional_role', 'designation']))
-                <div class="relative p-space-sm rounded-sm bg-error-container text-on-error-container font-caption text-xs">
-                    {{ $errors->first() }}
-                </div>
-            @endif
-
-
             <section class="relative flex flex-col sm:flex-row sm:items-center gap-space-md">
                 <div
                     class="shrink-0 w-20 h-20 rounded-full overflow-hidden bg-surface-container flex items-center justify-center border border-border">
-                    <img src="{{ asset('/assets/images/avatar.jpg') }}" alt="Avatar preview"
+                    <img id="image-preview" src="{{ asset('/assets/images/avatar.jpg') }}" alt="Avatar preview"
                         class="w-full h-full object-cover">
                 </div>
 
-                <x-form.input name="avatar" type="file" label="Profile Photo" hint="JPG, PNG or WebP. Max 2 MB."
-                    accept="image/png,image/jpeg,image/webp" wrapper-class="flex-1"
+                <x-form.input id="image-input" name="avatar" type="file" label="Profile Photo"
+                    hint="JPG, PNG or WebP. Max 2 MB." accept="image/png,image/jpeg,image/webp" wrapper-class="flex-1"
                     class="py-1.5 file:mr-3 file:border-0 file:bg-transparent file:text-xs file:font-semibold file:text-primary-light" />
             </section>
 
@@ -84,4 +73,5 @@
             </div>
         </form>
     </div>
+    <script src="{{ asset('/js/form/image-preview.js') }}"></script>
 @endsection
