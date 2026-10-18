@@ -1,14 +1,6 @@
 @extends('Layout.app')
 
 @section('content')
-    @php
-        $contractorClassifications = [
-            'General Engineering' => 'General Engineering',
-            'General Building' => 'General Building',
-            'Specialty Contractor' => 'Specialty Contractor',
-        ];
-    @endphp
-
     <div class="flex flex-col w-full gap-space-lg ">
         <div class="flex flex-col gap-space-sm">
             <x-breadcrumb :items="[
@@ -75,7 +67,7 @@
 
                 <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
                     <x-form.select name="contractor_classification" label="Contractor Classification" required
-                        placeholder="Select a classification" :options="$contractorClassifications"
+                        placeholder="Select a classification" :options="config('Options.contractor.classifications')"
                         value="{{ old('contractor_classification', $details->contractor_classification) }}" />
 
                     <x-form.input name="services_offered" label="Services Offered" required

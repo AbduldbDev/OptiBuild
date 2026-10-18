@@ -12,11 +12,6 @@
             ->filter()
             ->implode(', ');
 
-        $contractorClassifications = [
-            'General Engineering' => 'General Engineering',
-            'General Building' => 'General Building',
-            'Specialty Contractor' => 'Specialty Contractor',
-        ];
     @endphp
 
     <div class="flex flex-col w-full gap-space-lg ">
@@ -105,7 +100,7 @@
 
                 <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
                     <x-form.select name="contractor_classification" label="Contractor Classification" disabled
-                        placeholder="—" :options="$contractorClassifications" value="{{ $details->contractor_classification }}" />
+                        placeholder="—" value="{{ $details->contractor_classification }}" />
 
                     <x-form.input name="services_offered" label="Services Offered" readonly placeholder="—"
                         value="{{ $details->services_offered }}" />

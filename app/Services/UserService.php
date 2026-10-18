@@ -39,8 +39,6 @@ class UserService
         return $user;
     }
 
-
-
     public function update(array $data, int $id)
     {
         $user = User::findOrFail($id);
