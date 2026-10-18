@@ -28,6 +28,7 @@ class UserService
         }
 
         $password = Str::password(9);
+        $data['password'] = $password;
 
         $user = User::create($data);
 
