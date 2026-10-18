@@ -1,27 +1,6 @@
 @extends('Layout.app')
 
 @section('content')
-    @php
-        $userTypes = [
-            'admin' => 'Administrator',
-            'user' => 'User',
-        ];
-
-        $functionalRoles = [
-            'Project Stakeholder' => 'Project Stakeholder',
-            'Technical Evaluator / Auditor' => 'Technical Evaluator / Auditor',
-            'Municipal Engineering Office (LGU)' => 'Municipal Engineering Office (LGU)',
-        ];
-
-        $designations = [
-            'Civil Engineer' => 'Civil Engineer',
-            'Licensed Contractor / PCAB' => 'Licensed Contractor / PCAB',
-            'Project Manager' => 'Project Manager',
-            'Site / QA Engineer' => 'Site / QA Engineer',
-            'Municipal Planning Officer' => 'Municipal Planning Officer',
-        ];
-    @endphp
-
     <div class="flex flex-col w-full gap-space-lg max-w-3xl">
         <div class="flex flex-col gap-space-sm">
             <x-breadcrumb :items="[['label' => 'User Management', 'url' => url('/users')], ['label' => 'Add User Account']]" />
@@ -57,13 +36,13 @@
                     placeholder="e.g. engr.johndoe@laguna.gov.ph" wrapper-class="sm:col-span-2" />
 
                 <x-form.select name="user_type" label="User Type" required placeholder="Select a user type"
-                    :options="$userTypes" hint="Controls what this account can access." wrapper-class="sm:col-span-2" />
+                    :options="config('Options.user.types')" hint="Controls what this account can access." wrapper-class="sm:col-span-2" />
 
                 <x-form.select name="functional_role" label="Functional Role" required
-                    placeholder="Select a functional role" :options="$functionalRoles" />
+                    placeholder="Select a functional role" :options="config('Options.user.functional_roles')" />
 
                 <x-form.select name="designation" label="Designation" required placeholder="Select a designation"
-                    :options="$designations" />
+                    :options="config('Options.user.designations')" />
             </section>
 
 

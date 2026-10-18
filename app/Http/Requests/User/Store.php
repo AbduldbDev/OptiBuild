@@ -26,9 +26,9 @@ class Store extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'user_type' => ['required', Rule::in(['admin', 'user'])],
-            'functional_role' => ['required', Rule::in(['Project Stakeholder', 'Technical Evaluator / Auditor', 'Municipal Engineering Office (LGU)'])],
-            'designation' => ['required', Rule::in(['Civil Engineer', 'Licensed Contractor / PCAB', 'Project Manager', 'Site / QA Engineer', 'Municipal Planning Officer'])],
+            'user_type' => ['required', Rule::in(array_keys(config('Options.user.types')))],
+            'functional_role' => ['required', Rule::in(array_keys(config('Options.user.functional_roles')))],
+            'designation' => ['required', Rule::in(array_keys(config('Options.user.designations')))],
             'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
         ];
     }
