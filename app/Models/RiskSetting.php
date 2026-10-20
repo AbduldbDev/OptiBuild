@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
 
+/**
+ * Append-only settings history. The row with the highest id is the active one.
+ * Each version holds the scalar settings AND the category/indicator weights.
+ */
 class RiskSetting extends Model
 {
     public const CACHE_KEY = 'risk_settings.resolved';
@@ -20,6 +24,7 @@ class RiskSetting extends Model
         'overall_weight_cost',
         'recommendation_threshold',
         'high_threshold',
+        'model_weights',
         'remarks',
     ];
 
@@ -32,7 +37,9 @@ class RiskSetting extends Model
         'overall_weight_cost'       => 'float',
         'recommendation_threshold'  => 'integer',
         'high_threshold'            => 'integer',
+        'model_weights'             => 'array',
     ];
+
 
     public const VALUE_FIELDS = [
         'r_squared_disruption',
@@ -61,6 +68,29 @@ class RiskSetting extends Model
         return static::query()->latest('id')->first();
     }
 
+    public static function buildWeights(?array $source = null): array
+    {
+        $out = [];
+
+        foreach (config('risk.models') as $model => $definition) {
+            foreach ($definition['categories'] as $cat => $c) {
+                $out[$model][$cat] = [
+                    'weight'     => round((float) ($source[$model][$cat]['weight'] ?? $c['weight']), 4),
+                    'indicators' => [],
+                ];
+
+                foreach ($c['indicators'] as $indicator => $default) {
+                    $out[$model][$cat]['indicators'][$indicator] = round(
+                        (float) ($source[$model][$cat]['indicators'][$indicator] ?? $default),
+                        4
+                    );
+                }
+            }
+        }
+
+        return $out;
+    }
+
     public static function defaults(): array
     {
         return [
@@ -72,6 +102,7 @@ class RiskSetting extends Model
             'overall_weight_cost'       => config('risk.overall_weights.cost'),
             'recommendation_threshold'  => config('risk.recommendation_threshold'),
             'high_threshold'            => config('risk.high_threshold'),
+            'model_weights'             => static::buildWeights(),
         ];
     }
 
@@ -97,6 +128,7 @@ class RiskSetting extends Model
                 ],
                 'recommendation_threshold' => (int) $v['recommendation_threshold'],
                 'high_threshold'           => (int) $v['high_threshold'],
+                'model_weights'            => static::buildWeights($row?->model_weights),
             ];
         });
     }

@@ -35,7 +35,7 @@ return new class extends Migration
 
             // Optional reason for the change
             $table->string('remarks')->nullable();
-
+            $table->json('model_weights')->nullable();
             $table->timestamps();
         });
     }

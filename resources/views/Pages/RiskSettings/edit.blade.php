@@ -3,15 +3,19 @@
 @section('content')
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
-            <x-breadcrumb :items="[['label' => 'Settings', 'url' => url('/settings')], ['label' => 'Risk Model Settings']]" />
+            <x-breadcrumb :items="[
+                // ['label' => 'Settings', 'url' => url('/settings')],
+                ['label' => 'Risk Model Settings'],
+            ]" />
 
             <x-page-title url="/settings" title="Risk Model Settings" back="true"
-                subtitle="Update the regression and scoring parameters. Every save creates a new version, and the latest version is always used for new assessments." />
+                subtitle="Update the regression and scoring parameters. Every save creates a new version, and the latest version is always used for new assessments."
+                button-text="Edit category & indicator weights" button-route="risk-settings.weights.edit" />
         </div>
 
         <form method="POST" action="{{ route('risk-settings.update') }}"
             onsubmit="const b = this.querySelector('button[type=submit]'); if (b.disabled) return false; b.disabled = true;"
-            class="relative overflow-hidden bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-md">
+            class="relative overflow-hidden bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-md ">
             @csrf
             @method('PUT')
 
@@ -80,6 +84,7 @@
             </div>
         </form>
 
+        {{-- Version history --}}
         <section
             class="bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-md">
             <h2 class="text-base font-semibold text-primary-light">Version History</h2>

@@ -152,6 +152,8 @@ class RiskAssessmentService
     protected function scoreModel(string $model, array $indicators): array
     {
         $definition = config("risk.models.$model");
+        // Category + indicator weights from the latest settings version (config values are the fallback).
+        $mw = $this->settings()['model_weights'][$model] ?? [];
         $categories = [];
         $pairs      = [];
 
@@ -159,7 +161,10 @@ class RiskAssessmentService
             $subPairs = [];
             $subs     = [];
 
-            foreach ($cat['indicators'] as $indicator => $weight) {
+            $catWeight = $mw[$key]['weight'] ?? $cat['weight'];
+
+            foreach ($cat['indicators'] as $indicator => $defaultWeight) {
+                $weight     = $mw[$key]['indicators'][$indicator] ?? $defaultWeight;
                 $score      = $indicators[$indicator];
                 $subPairs[] = [$score, $weight];
                 $subs[]     = [
@@ -170,11 +175,11 @@ class RiskAssessmentService
             }
 
             $categoryScore = $this->weightedMean($subPairs);
-            $pairs[]       = [$categoryScore, $cat['weight']];
+            $pairs[]       = [$categoryScore, $catWeight];
 
             $categories[$key] = [
                 'label'      => $cat['label'],
-                'weight'     => $cat['weight'],
+                'weight'     => $catWeight,
                 'score'      => round($categoryScore, 2),
                 'level'      => $this->level($categoryScore)['label'],
                 'indicators' => $subs,

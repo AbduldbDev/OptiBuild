@@ -64,6 +64,8 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
 
     Route::get('/risk-settings', [RiskSettingController::class, 'edit'])->name('risk-settings.edit');
     Route::put('/risk-settings', [RiskSettingController::class, 'update'])->name('risk-settings.update');
+    Route::get('/risk-settings/weights', [RiskSettingController::class, 'editWeights'])->name('risk-settings.weights.edit');
+    Route::put('/risk-settings/weights', [RiskSettingController::class, 'updateWeights'])->name('risk-settings.weights.update');
 });
 
 
