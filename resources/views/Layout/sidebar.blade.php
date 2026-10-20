@@ -29,15 +29,22 @@
                     'allowed_types' => ['admin', 'user'],
                 ],
                 [
-                    'path' => '/users',
-                    'label' => 'User Management',
-                    'icon' => 'fa-solid fa-users',
+                    'path' => '/risk-assessment',
+                    'label' => 'Risk Assessment',
+                    'icon' => 'fa-solid fa-shield-halved',
+                    'info' => null,
                     'allowed_types' => ['admin', 'user'],
                 ],
                 [
                     'path' => '/contractor',
                     'label' => 'Contractors',
                     'icon' => 'fa-solid fa-building',
+                    'allowed_types' => ['admin', 'user'],
+                ],
+                [
+                    'path' => '/users',
+                    'label' => 'User Management',
+                    'icon' => 'fa-solid fa-users',
                     'allowed_types' => ['admin', 'user'],
                 ],
             ];

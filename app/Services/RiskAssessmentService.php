@@ -1,0 +1,288 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\RiskAssessment;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+
+/**
+ *   Within-factor normalization : sub risk      = actual / maximum x 100
+ *   Weighted aggregation        : category risk = sum(sub risk x weight)
+ *   Final score                 : model risk    = sum(category risk x weight), normalized to 0-100
+ * 
+ * Two models (disruption = SOP 1, cost overrun = SOP 2) are combined into an overall index.
+ * All weights, caps, R² values and texts come from config/risk.php.
+ */
+class RiskAssessmentService
+{
+    /** Validate-and-store entry point used by the controller. */
+    public function assessAndStore(array $data, ?int $userId = null): RiskAssessment
+    {
+        $result = $this->assess($data);
+
+        return DB::transaction(function () use ($data, $result, $userId) {
+            return RiskAssessment::create([
+                'user_id' => $userId,
+
+                'project_name'           => $data['project_name'],
+                'project_type'           => $data['project_type'],
+                'start_date'             => $data['start_date'],
+                'target_completion_date' => $data['target_completion_date'],
+                'total_budget'           => $data['total_budget'],
+                'project_location'       => $data['project_location'],
+                'contractor_id'          => $data['contractor_id'],
+                'project_manager'        => $data['project_manager'],
+
+                'planned_completion'      => $data['planned_completion'],
+                'actual_completion'       => $data['actual_completion'],
+                'budget_utilized'         => $data['budget_utilized'],
+                'delays_count'            => $data['delays_count'],
+                'design_changes'          => $data['design_changes'],
+                'scope_adjustments'       => $data['scope_adjustments'],
+                'permit_issues'           => $data['permit_issues'],
+                'material_cost_variance'  => $data['material_cost_variance'],
+                'labor_cost_variance'     => $data['labor_cost_variance'] ?? 0,
+                'equipment_cost_variance' => $data['equipment_cost_variance'] ?? 0,
+                'weather_delay_days'      => $data['weather_delay_days'],
+
+                'required_workforce'        => $data['required_workforce'],
+                'available_workforce'       => $data['available_workforce'],
+                'equipment_availability'    => $data['equipment_availability'],
+                'material_delivery_status'  => $data['material_delivery_status'],
+                'subcontractor_performance' => $data['subcontractor_performance'],
+                'cash_flow_status'          => $data['cash_flow_status'],
+
+                'disruption_risk'    => $result['disruption']['score'],
+                'disruption_level'   => $result['disruption']['level'],
+                'cost_overrun_risk'  => $result['cost']['score'],
+                'cost_overrun_level' => $result['cost']['level'],
+                'overall_risk'       => $result['overall']['score'],
+                'overall_level'      => $result['overall']['level'],
+                'disruption_r2'      => $result['disruption']['r_squared'],
+                'cost_r2'            => $result['cost']['r_squared'],
+
+                'disruption_breakdown' => $result['disruption']['categories'],
+                'cost_breakdown'       => $result['cost']['categories'],
+                'recommendations'      => $result['recommendations'],
+                'summary'              => $result['summary'],
+
+                'remarks' => $data['remarks'] ?? null,
+            ]);
+        });
+    }
+
+    // Pure computation: input array in, full result array out.
+    public function assess(array $data): array
+    {
+        $indicators = $this->computeIndicators($data);
+
+        $disruption = $this->scoreModel('disruption', $indicators);
+        $cost       = $this->scoreModel('cost', $indicators);
+
+        $w = config('risk.overall_weights');
+        $overallScore = $this->weightedMean([
+            [$disruption['score'], $w['disruption']],
+            [$cost['score'], $w['cost']],
+        ]);
+        $overall = [
+            'score' => round($overallScore, 2),
+            'level' => $this->level($overallScore)['label'],
+        ];
+
+        return [
+            'indicators'      => $indicators,
+            'disruption'      => $disruption,
+            'cost'            => $cost,
+            'overall'         => $overall,
+            'recommendations' => $this->buildRecommendations($disruption, $cost),
+            'summary'         => config("risk.summaries.{$overall['level']}"),
+        ];
+    }
+
+    // Within-factor normalization (every indicator -> 0..100)
+    protected function computeIndicators(array $d): array
+    {
+        $caps = config('risk.caps');
+
+        $elapsed = $this->elapsedTimePercent($d['start_date'], $d['target_completion_date']);
+
+        $required  = max(1, (float) $d['required_workforce']);
+        $available = (float) $d['available_workforce'];
+
+        return [
+            'schedule_slippage'  => $this->cap(max(0, $d['planned_completion'] - $d['actual_completion']), $caps['schedule_slippage_points']),
+            'timeline_lag'       => $this->cap(max(0, $elapsed - $d['actual_completion']), $caps['timeline_lag_points']),
+            'delays_encountered' => $this->cap($d['delays_count'], $caps['delays_count']),
+            'subcontractor'      => $this->ordinal($d['subcontractor_performance']),
+
+            'workforce_shortage' => $this->clamp(max(0, $required - $available) / $required * 100),
+
+            'delivery_status'       => $this->ordinal($d['material_delivery_status']),
+            'equipment_unavailable' => $this->clamp(100 - (float) $d['equipment_availability']),
+
+            'cash_flow'  => $this->ordinal($d['cash_flow_status']),
+            'budget_gap' => $this->cap(max(0, $d['budget_utilized'] - $d['actual_completion']), $caps['budget_gap_points']),
+
+            'weather_delays' => $this->cap($d['weather_delay_days'], $caps['weather_delay_days']),
+            'permit_issues'  => $this->ordinal($d['permit_issues']),
+
+            'material_variance'  => $this->cap(max(0, $d['material_cost_variance']), $caps['cost_variance_percent']),
+            'labor_variance'     => $this->cap(max(0, $d['labor_cost_variance'] ?? 0), $caps['cost_variance_percent']),
+            'equipment_variance' => $this->cap(max(0, $d['equipment_cost_variance'] ?? 0), $caps['cost_variance_percent']),
+
+            'design_changes'    => $this->ordinal($d['design_changes']),
+            'scope_adjustments' => $this->ordinal($d['scope_adjustments']),
+        ];
+    }
+
+    // Weighted aggregation and final normalization
+    protected function scoreModel(string $model, array $indicators): array
+    {
+        $definition = config("risk.models.$model");
+        $categories = [];
+        $pairs      = [];
+
+        foreach ($definition['categories'] as $key => $cat) {
+            $subPairs = [];
+            $subs     = [];
+
+            foreach ($cat['indicators'] as $indicator => $weight) {
+                $score      = $indicators[$indicator];
+                $subPairs[] = [$score, $weight];
+                $subs[]     = [
+                    'indicator' => $indicator,
+                    'score'     => round($score, 2),
+                    'weight'    => $weight,
+                ];
+            }
+
+            $categoryScore = $this->weightedMean($subPairs);
+            $pairs[]       = [$categoryScore, $cat['weight']];
+
+            $categories[$key] = [
+                'label'      => $cat['label'],
+                'weight'     => $cat['weight'],
+                'score'      => round($categoryScore, 2),
+                'level'      => $this->level($categoryScore)['label'],
+                'indicators' => $subs,
+            ];
+        }
+
+        $score = $this->weightedMean($pairs);
+
+        return [
+            'label'      => $definition['label'],
+            'score'      => round($score, 2),
+            'level'      => $this->level($score)['label'],
+            'r_squared'  => config("risk.r_squared.$model"),
+            'reliability' => $this->reliability(config("risk.r_squared.$model")),
+            'categories' => $categories,
+        ];
+    }
+
+    // Recommendations
+    protected function buildRecommendations(array $disruption, array $cost): array
+    {
+        $threshold = config('risk.recommendation_threshold');
+        $high      = config('risk.high_threshold');
+        $items     = [];
+
+        foreach (['disruption' => $disruption, 'cost' => $cost] as $type => $model) {
+            foreach ($model['categories'] as $key => $cat) {
+                if ($cat['score'] < $threshold) {
+                    continue;
+                }
+                $severity = $cat['score'] >= $high ? 'high' : 'moderate';
+
+                $items[] = [
+                    'type'     => $type === 'disruption' ? 'Project Disruption' : 'Cost Overrun',
+                    'category' => $cat['label'],
+                    'score'    => $cat['score'],
+                    'level'    => $cat['level'],
+                    'severity' => $severity,
+                    'action'   => config("risk.recommendations.$key.$severity"),
+                ];
+            }
+        }
+
+        usort($items, fn($a, $b) => $b['score'] <=> $a['score']);
+
+        return $items;
+    }
+
+    // Helpers
+    protected function weightedMean(array $pairs): float
+    {
+        $sumW = array_sum(array_column($pairs, 1));
+        if ($sumW <= 0) {
+            return 0.0;
+        }
+
+        $sum = 0.0;
+        foreach ($pairs as [$score, $weight]) {
+            $sum += $score * $weight;
+        }
+
+        return $this->clamp($sum / $sumW);
+    }
+
+    protected function level(float $score): array
+    {
+        $levels = config('risk.levels');
+
+        foreach ($levels as $level) {
+            if ($score <= $level['max']) {
+                return $level;
+            }
+        }
+
+        return end($levels);
+    }
+
+    protected function reliability(float $r2): string
+    {
+        $t = config('risk.r_squared_thresholds');
+
+        return match (true) {
+            $r2 >= $t['strong']   => 'Strong fit',
+            $r2 >= $t['moderate'] => 'Moderate fit',
+            default               => 'Weak fit',
+        };
+    }
+
+    /** Time elapsed as a % of the planned duration (0-100+). */
+    protected function elapsedTimePercent($start, $end): float
+    {
+        $start = Carbon::parse($start)->startOfDay();
+        $end   = Carbon::parse($end)->startOfDay();
+        $total = max(1, $start->diffInDays($end));
+
+        return $this->clamp(($start->diffInDays(now()->startOfDay(), false) / $total) * 100);
+    }
+
+    /** value / cap x 100, limited to 0..100. */
+    protected function cap(float|int $value, float|int $cap): float
+    {
+        return $cap > 0 ? $this->clamp($value / $cap * 100) : 0.0;
+    }
+
+    /** Ordinal 1..5 -> 0..100. */
+    protected function ordinal(int|string $value): float
+    {
+        return $this->clamp((((int) $value) - 1) / 4 * 100);
+    }
+
+    protected function clamp(float $value): float
+    {
+        return max(0.0, min(100.0, $value));
+    }
+
+    public function delete(int $id)
+    {
+        $assessment = RiskAssessment::findOrFail($id);
+        $assessment->delete();
+
+        return $assessment;
+    }
+}
