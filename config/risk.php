@@ -15,27 +15,27 @@
 
 return [
 
-    // Regression R² per model (set from your regression output).
-    'r_squared' => [
-        'disruption' => 0.72,
-        'cost'       => 0.68,
-    ],
+    // // Regression R² per model (set from your regression output).
+    // 'r_squared' => [
+    //     'disruption' => 0.72,
+    //     'cost'       => 0.68,
+    // ],
 
-    // Minimum R² considered an acceptable fit (used for the reliability label).
-    'r_squared_thresholds' => [
-        'strong'   => 0.70,
-        'moderate' => 0.50,
-    ],
+    // // Minimum R² considered an acceptable fit (used for the reliability label).
+    // 'r_squared_thresholds' => [
+    //     'strong'   => 0.70,
+    //     'moderate' => 0.50,
+    // ],
 
-    // Weight of each model in the overall project risk index.
-    'overall_weights' => [
-        'disruption' => 0.50,
-        'cost'       => 0.50,
-    ],
+    // // Weight of each model in the overall project risk index.
+    // 'overall_weights' => [
+    //     'disruption' => 0.50,
+    //     'cost'       => 0.50,
+    // ],
 
-    // A category produces a recommendation when its risk is at/above this.
-    'recommendation_threshold' => 41,
-    'high_threshold'           => 61,
+    // // A category produces a recommendation when its risk is at/above this.
+    // 'recommendation_threshold' => 41,
+    // 'high_threshold'           => 61,
 
     // Table 3 - Risk Interpretation Scale
     'levels' => [

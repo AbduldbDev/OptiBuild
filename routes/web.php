@@ -9,6 +9,7 @@ use App\Http\Controllers\UsersController;
 use App\Http\Controllers\ProfileSettingsController;
 use App\Http\Controllers\ContractorController;
 use App\Http\Controllers\RiskAssessmentController;
+use App\Http\Controllers\RiskSettingController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
 
@@ -60,6 +61,9 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
         Route::put('/update/{id}', 'update')->name('update');
         Route::delete('/delete/{id}', 'delete')->name('delete');
     });
+
+    Route::get('/risk-settings', [RiskSettingController::class, 'edit'])->name('risk-settings.edit');
+    Route::put('/risk-settings', [RiskSettingController::class, 'update'])->name('risk-settings.update');
 });
 
 

@@ -60,6 +60,12 @@ return new class extends Migration
             $table->json('recommendations');
             $table->text('summary');
 
+            $table->json('ai_feedback')->nullable()->after('recommendations');
+            $table->string('ai_status')->default('none')->after('ai_feedback');
+            $table->string('ai_model')->nullable()->after('ai_status');
+            $table->timestamp('ai_generated_at')->nullable()->after('ai_model');
+
+
             $table->text('remarks')->nullable();
             $table->timestamps();
         });

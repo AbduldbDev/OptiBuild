@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\RiskAssessment;
+use App\Models\RiskSetting;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -10,12 +11,23 @@ use Illuminate\Support\Facades\DB;
  *   Within-factor normalization : sub risk      = actual / maximum x 100
  *   Weighted aggregation        : category risk = sum(sub risk x weight)
  *   Final score                 : model risk    = sum(category risk x weight), normalized to 0-100
- * 
+ *
  * Two models (disruption = SOP 1, cost overrun = SOP 2) are combined into an overall index.
- * All weights, caps, R² values and texts come from config/risk.php.
+ * R², overall weights and recommendation thresholds come from the risk_settings table
+ * (seeded from config/risk.php). Everything else still comes from config/risk.php.
  */
 class RiskAssessmentService
 {
+    /**
+     * Active settings = the latest RiskSetting version.
+     * Not memoized on the instance, so a newly saved version is picked up immediately
+     * (RiskSetting::resolved() is cached and the cache is cleared on every save).
+     */
+    protected function settings(): array
+    {
+        return RiskSetting::resolved();
+    }
+
     /** Validate-and-store entry point used by the controller. */
     public function assessAndStore(array $data, ?int $userId = null): RiskAssessment
     {
@@ -80,7 +92,7 @@ class RiskAssessmentService
         $disruption = $this->scoreModel('disruption', $indicators);
         $cost       = $this->scoreModel('cost', $indicators);
 
-        $w = config('risk.overall_weights');
+        $w = $this->settings()['overall_weights'];
         $overallScore = $this->weightedMean([
             [$disruption['score'], $w['disruption']],
             [$cost['score'], $w['cost']],
@@ -170,22 +182,24 @@ class RiskAssessmentService
         }
 
         $score = $this->weightedMean($pairs);
+        $r2    = $this->settings()['r_squared'][$model];
 
         return [
-            'label'      => $definition['label'],
-            'score'      => round($score, 2),
-            'level'      => $this->level($score)['label'],
-            'r_squared'  => config("risk.r_squared.$model"),
-            'reliability' => $this->reliability(config("risk.r_squared.$model")),
-            'categories' => $categories,
+            'label'       => $definition['label'],
+            'score'       => round($score, 2),
+            'level'       => $this->level($score)['label'],
+            'r_squared'   => $r2,
+            'reliability' => $this->reliability($r2),
+            'categories'  => $categories,
         ];
     }
 
     // Recommendations
     protected function buildRecommendations(array $disruption, array $cost): array
     {
-        $threshold = config('risk.recommendation_threshold');
-        $high      = config('risk.high_threshold');
+        $s         = $this->settings();
+        $threshold = $s['recommendation_threshold'];
+        $high      = $s['high_threshold'];
         $items     = [];
 
         foreach (['disruption' => $disruption, 'cost' => $cost] as $type => $model) {
@@ -242,7 +256,7 @@ class RiskAssessmentService
 
     protected function reliability(float $r2): string
     {
-        $t = config('risk.r_squared_thresholds');
+        $t = $this->settings()['r_squared_thresholds'];
 
         return match (true) {
             $r2 >= $t['strong']   => 'Strong fit',

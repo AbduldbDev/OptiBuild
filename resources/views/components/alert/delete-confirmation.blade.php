@@ -17,7 +17,7 @@
         data-message="{{ $message }}" data-confirm="{{ $confirmText }}" data-cancel="{{ $cancelText }}"
         title="{{ $label }}" aria-label="{{ $label }}{{ $name ? ' ' . $name : '' }}" aria-haspopup="dialog"
         {{ $attributes->class([
-            'w-8 h-8 inline-flex items-center justify-center rounded-full bg-surface hover:bg-risk-very-high-tint text-risk-very-high shadow-sm transition-colors' => $slot->isEmpty(),
+            'w-8 h-8 inline-flex cursor-pointer  items-center justify-center rounded-full bg-surface hover:bg-risk-very-high-tint text-risk-very-high shadow-sm transition-colors' => $slot->isEmpty(),
         ]) }}>
         @if ($slot->isEmpty())
             <i class="fa-solid fa-trash text-[13px]" aria-hidden="true"></i>
@@ -47,9 +47,9 @@
 
                 <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-space-sm">
                     <button type="button" data-dc-cancel autofocus
-                        class="h-10 px-space-lg rounded-full bg-surface-container hover:bg-surface-container-high text-text-secondary font-label-md text-[13px] transition-colors"></button>
+                        class="h-10 px-space-lg cursor-pointer rounded-full bg-surface-container hover:bg-surface-container-high text-text-secondary font-label-md text-[13px] transition-colors"></button>
                     <button type="button" data-dc-confirm
-                        class="h-10 px-space-lg rounded-full bg-risk-very-high text-white font-label-md text-[13px] shadow-md hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"></button>
+                        class="h-10 px-space-lg cursor-pointer  rounded-full bg-risk-very-high text-white font-label-md text-[13px] shadow-md hover:opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed"></button>
                 </div>
             </div>
         </dialog>
