@@ -38,13 +38,13 @@ return [
     // 'high_threshold'           => 61,
 
     // Table 3 - Risk Interpretation Scale
-    'levels' => [
-        ['max' => 20,  'label' => 'Very Low',  'interpretation' => 'Negligible risk, no intervention required.'],
-        ['max' => 40,  'label' => 'Low',       'interpretation' => 'Minor risk, monitoring required.'],
-        ['max' => 60,  'label' => 'Moderate',  'interpretation' => 'Noticeable risk, mitigation recommended.'],
-        ['max' => 80,  'label' => 'High',      'interpretation' => 'Serious risk, immediate action required.'],
-        ['max' => 100, 'label' => 'Very High', 'interpretation' => 'Critical risk, urgent intervention needed.'],
-    ],
+    // 'levels' => [
+    //     ['max' => 20,  'label' => 'Very Low',  'interpretation' => 'Negligible risk, no intervention required.'],
+    //     ['max' => 40,  'label' => 'Low',       'interpretation' => 'Minor risk, monitoring required.'],
+    //     ['max' => 60,  'label' => 'Moderate',  'interpretation' => 'Noticeable risk, mitigation recommended.'],
+    //     ['max' => 80,  'label' => 'High',      'interpretation' => 'Serious risk, immediate action required.'],
+    //     ['max' => 100, 'label' => 'Very High', 'interpretation' => 'Critical risk, urgent intervention needed.'],
+    // ],
 
     // Caps used to normalize raw numbers to 0-100 (value >= cap => 100% risk).
     'caps' => [

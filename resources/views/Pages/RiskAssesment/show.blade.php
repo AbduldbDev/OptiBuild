@@ -1,13 +1,85 @@
 @extends('Layout.app')
 
 @php
-    $colors = [
-        'Very Low' => ['bar' => 'bg-emerald-500', 'badge' => 'bg-emerald-100 text-emerald-700'],
-        'Low' => ['bar' => 'bg-lime-500', 'badge' => 'bg-lime-100 text-lime-700'],
-        'Moderate' => ['bar' => 'bg-amber-500', 'badge' => 'bg-amber-100 text-amber-700'],
-        'High' => ['bar' => 'bg-orange-500', 'badge' => 'bg-orange-100 text-orange-700'],
-        'Very High' => ['bar' => 'bg-red-600', 'badge' => 'bg-red-100 text-red-700'],
+    $palette = [
+        'emerald' => [
+            'bar' => 'bg-emerald-500',
+            'badge' => 'bg-emerald-100 text-emerald-700',
+            'dot' => 'bg-emerald-500',
+            'soft' => 'bg-emerald-50',
+            'text' => 'text-emerald-700',
+            'ring' => 'ring-emerald-200',
+        ],
+        'lime' => [
+            'bar' => 'bg-lime-500',
+            'badge' => 'bg-lime-100 text-lime-700',
+            'dot' => 'bg-lime-500',
+            'soft' => 'bg-lime-50',
+            'text' => 'text-lime-700',
+            'ring' => 'ring-lime-200',
+        ],
+        'amber' => [
+            'bar' => 'bg-amber-500',
+            'badge' => 'bg-amber-100 text-amber-700',
+            'dot' => 'bg-amber-500',
+            'soft' => 'bg-amber-50',
+            'text' => 'text-amber-700',
+            'ring' => 'ring-amber-200',
+        ],
+        'orange' => [
+            'bar' => 'bg-orange-500',
+            'badge' => 'bg-orange-100 text-orange-700',
+            'dot' => 'bg-orange-500',
+            'soft' => 'bg-orange-50',
+            'text' => 'text-orange-700',
+            'ring' => 'ring-orange-200',
+        ],
+        'red' => [
+            'bar' => 'bg-red-600',
+            'badge' => 'bg-red-100 text-red-700',
+            'dot' => 'bg-red-500',
+            'soft' => 'bg-red-50',
+            'text' => 'text-red-700',
+            'ring' => 'ring-red-200',
+        ],
+        'sky' => [
+            'bar' => 'bg-sky-500',
+            'badge' => 'bg-sky-100 text-sky-700',
+            'dot' => 'bg-sky-500',
+            'soft' => 'bg-sky-50',
+            'text' => 'text-sky-700',
+            'ring' => 'ring-sky-200',
+        ],
+        'gray' => [
+            'bar' => 'bg-gray-400',
+            'badge' => 'bg-gray-100 text-gray-700',
+            'dot' => 'bg-gray-400',
+            'soft' => 'bg-gray-50',
+            'text' => 'text-gray-700',
+            'ring' => 'ring-gray-200',
+        ],
     ];
+
+    $levelColors = \App\Models\RiskLevel::colorMap();
+    $classicColors = [
+        'Very Low' => 'emerald',
+        'Low' => 'lime',
+        'Moderate' => 'amber',
+        'High' => 'orange',
+        'Very High' => 'red',
+    ];
+    $colorFor = fn($label) => $levelColors[$label] ?? ($classicColors[$label] ?? 'gray');
+
+    $usedLevels = collect([$assessment->overall_level, $assessment->disruption_level, $assessment->cost_overrun_level])
+        ->merge(collect($assessment->disruption_breakdown)->pluck('level'))
+        ->merge(collect($assessment->cost_breakdown)->pluck('level'))
+        ->merge(collect($assessment->recommendations)->pluck('level'))
+        ->filter()
+        ->unique();
+
+    $colors = $usedLevels
+        ->mapWithKeys(fn($label) => [$label => $palette[$colorFor($label)] ?? $palette['gray']])
+        ->all();
 
     $scores = [
         [
@@ -72,53 +144,30 @@
 
     $fmt = fn($n) => rtrim(rtrim(number_format($n, 1), '0'), '.');
 
-    $levels = ['Very Low', 'Low', 'Moderate', 'High', 'Very High'];
+    // The scale (lowest band first) comes from the Risk Levels module, not from fixed names.
+    $scale = \App\Models\RiskLevel::resolved();
+    $levels = array_column($scale, 'label');
 
-    $text = trim($assessment->summary ?? '');
-    $level = match (true) {
-        str_starts_with($text, 'The project is in a healthy') => 'Very Low',
-        str_starts_with($text, 'Minor risks') => 'Low',
-        str_starts_with($text, 'Noticeable risks') => 'Moderate',
-        str_starts_with($text, 'Serious risks') => 'High',
-        str_starts_with($text, 'Critical risk exposure') => 'Very High',
-        default => 'Very Low',
-    };
+    // Current level = the one saved with this assessment. If it was renamed or deleted since,
+    // place the saved score on the current scale instead of breaking the page.
+    $level = $assessment->overall_level;
+    if (!in_array($level, $levels, true)) {
+        $level =
+            collect($scale)->first(fn($l) => (float) $assessment->overall_risk <= $l['max'])['label'] ?? end($levels);
+    }
 
     $index = array_search($level, $levels, true);
     $step = $index + 1;
+    $ratio = count($levels) > 1 ? $index / (count($levels) - 1) : 0; // 0 = lowest band, 1 = highest
+    $iconIdx = (int) round($ratio * 4); // picks one of the 5 icons below by position on the scale
 
+    $p = $palette[$colorFor($level)] ?? $palette['gray'];
     $theme = [
-        'Very Low' => [
-            'bar' => 'bg-emerald-500',
-            'soft' => 'bg-emerald-50',
-            'text' => 'text-emerald-700',
-            'ring' => 'ring-emerald-200',
-        ],
-        'Low' => [
-            'bar' => 'bg-lime-500',
-            'soft' => 'bg-lime-50',
-            'text' => 'text-lime-700',
-            'ring' => 'ring-lime-200',
-        ],
-        'Moderate' => [
-            'bar' => 'bg-amber-500',
-            'soft' => 'bg-amber-50',
-            'text' => 'text-amber-700',
-            'ring' => 'ring-amber-200',
-        ],
-        'High' => [
-            'bar' => 'bg-orange-500',
-            'soft' => 'bg-orange-50',
-            'text' => 'text-orange-700',
-            'ring' => 'ring-orange-200',
-        ],
-        'Very High' => [
-            'bar' => 'bg-red-500',
-            'soft' => 'bg-red-50',
-            'text' => 'text-red-700',
-            'ring' => 'ring-red-200',
-        ],
-    ][$level];
+        'bar' => $p['dot'],
+        'soft' => $p['soft'],
+        'text' => $p['text'],
+        'ring' => $p['ring'],
+    ];
 
     $icons = [
         'Very Low' => '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
@@ -132,8 +181,7 @@
             '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
     ];
 
-    $meterColors = ['bg-emerald-500', 'bg-lime-500', 'bg-amber-500', 'bg-orange-500', 'bg-red-500'];
-    $urgent = in_array($level, ['High', 'Very High'], true);
+    $urgent = $ratio >= 0.75;
 @endphp
 
 @section('content')
@@ -156,7 +204,7 @@
                     class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 {{ $theme['soft'] }} {{ $theme['text'] }} {{ $theme['ring'] }}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        {!! $icons[$level] !!}
+                        {!! array_values($icons)[$iconIdx] !!}
                     </svg>
                 </div>
 
@@ -189,13 +237,13 @@
                         <div class="flex gap-1">
                             @foreach ($levels as $i => $name)
                                 <span
-                                    class="h-1.5 flex-1 rounded-full transition-colors {{ $i <= $index ? $meterColors[$index] : 'bg-border/60' }}"></span>
+                                    class="h-1.5 flex-1 rounded-full transition-colors {{ $i <= $index ? $theme['bar'] : 'bg-border/60' }}"></span>
                             @endforeach
                         </div>
 
                         <div class="mt-1 flex justify-between text-[10px] text-muted">
-                            <span>Very Low</span>
-                            <span>Very High</span>
+                            <span>{{ $levels[0] }}</span>
+                            <span>{{ end($levels) }}</span>
                         </div>
                     </div>
                 </div>

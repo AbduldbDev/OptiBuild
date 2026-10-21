@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\RiskAssessment;
+use App\Models\RiskLevel;
 use App\Models\RiskRecommendation;
 use App\Models\RiskSetting;
 use Carbon\Carbon;
@@ -85,6 +86,7 @@ class RiskAssessmentService
         });
     }
 
+    // Pure computation: input array in, full result array out.
     public function assess(array $data): array
     {
         $indicators = $this->computeIndicators($data);
@@ -108,10 +110,11 @@ class RiskAssessmentService
             'cost'            => $cost,
             'overall'         => $overall,
             'recommendations' => $this->buildRecommendations($disruption, $cost),
-            'summary'         => config("risk.summaries.{$overall['level']}"),
+            'summary'         => $this->summaryFor($overall['level']),
         ];
     }
 
+    // Within-factor normalization (every indicator -> 0..100)
     protected function computeIndicators(array $d): array
     {
         $caps = config('risk.caps');
@@ -147,9 +150,11 @@ class RiskAssessmentService
         ];
     }
 
+    // Weighted aggregation and final normalization
     protected function scoreModel(string $model, array $indicators): array
     {
         $definition = config("risk.models.$model");
+        // Category + indicator weights from the latest settings version (config values are the fallback).
         $mw = $this->settings()['model_weights'][$model] ?? [];
         $categories = [];
         $pairs      = [];
@@ -196,12 +201,14 @@ class RiskAssessmentService
         ];
     }
 
+    /** "category.severity" => [texts] from the risk_recommendations table; false = table unavailable. */
     protected array|false|null $recommendationMap = null;
 
     /**
      * Active recommendations for a category + severity, managed in the database.
      * Only if the table can't be read at all do we fall back to the defaults in config/risk.php.
      */
+
     protected function recommendationActions(string $category, string $severity): array
     {
         if ($this->recommendationMap === null) {
@@ -209,13 +216,12 @@ class RiskAssessmentService
         }
 
         if ($this->recommendationMap === false) {
-            $text = config("risk.recommendations.$category.$severity");
-
-            return $text ? [$text] : [];
+            return [];
         }
 
         return $this->recommendationMap["$category.$severity"] ?? [];
     }
+
 
     // Recommendations
     protected function buildRecommendations(array $disruption, array $cost): array
@@ -239,7 +245,9 @@ class RiskAssessmentService
                     'score'    => $cat['score'],
                     'level'    => $cat['level'],
                     'severity' => $severity,
+                    // All active recommendations for this category + severity, as saved in the DB.
                     'actions'  => $actions,
+                    // Single joined text kept so older views / the AI prompt keep working.
                     'action'   => implode(' ', $actions),
                 ];
             }
@@ -248,6 +256,26 @@ class RiskAssessmentService
         usort($items, fn($a, $b) => $b['score'] <=> $a['score']);
 
         return $items;
+    }
+
+    /** Risk levels (lowest band first) from the risk_levels table; config/risk.php if unavailable. */
+    protected ?array $levels = null;
+
+    protected function levels(): array
+    {
+        return $this->levels ??= RiskLevel::resolved();
+    }
+
+    /** Overall summary message for a level label (DB first, config default as fallback). */
+    protected function summaryFor(string $label): ?string
+    {
+        foreach ($this->levels() as $level) {
+            if ($level['label'] === $label) {
+                return $level['summary'] ?: config("risk.summaries.$label");
+            }
+        }
+
+        return config("risk.summaries.$label");
     }
 
     // Helpers
@@ -268,7 +296,7 @@ class RiskAssessmentService
 
     protected function level(float $score): array
     {
-        $levels = config('risk.levels');
+        $levels = $this->levels();
 
         foreach ($levels as $level) {
             if ($score <= $level['max']) {

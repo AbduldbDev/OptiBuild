@@ -35,7 +35,7 @@
         <a href="{{ route($buttonRoute, $buttonParams) }}"
             class="shrink-0 h-10 sm:h-11 px-space-lg inline-flex items-center justify-center gap-space-sm rounded-full bg-linear-to-r from-primary to-primary-light text-on-primary font-label-md text-[13px] shadow-md hover:from-primary-dark hover:to-primary transition-all">
             <span class="material-symbols-outlined text-[18px]">add</span>
-            <span>{{ $buttonText }}</span>
+            <span>{{ Str::title($buttonText) }}</span>
         </a>
     @endif
 </div>
