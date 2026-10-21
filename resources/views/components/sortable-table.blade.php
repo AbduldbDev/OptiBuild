@@ -83,7 +83,7 @@
         <label class="flex items-center gap-2 font-caption text-caption text-text-muted">
             Rows
             <select data-lt-per-page
-                class="h-10 px-3 rounded-sm bg-surface-container-lowest border border-border text-text-primary font-body-md text-[13px] focus:outline-none focus:ring-1 focus:border-primary focus:ring-primary transition-colors">
+                class="h-10 px-3 rounded-lg bg-surface-container-lowest border border-border text-text-primary font-body-md text-[13px] focus:outline-none focus:ring-1 focus:border-primary focus:ring-primary transition-colors">
                 @foreach ($perPageOptions as $opt)
                     <option value="{{ $opt }}" @selected($opt == $perPage)>{{ $opt }}</option>
                 @endforeach

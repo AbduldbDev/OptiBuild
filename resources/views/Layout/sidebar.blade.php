@@ -20,92 +20,126 @@
             $idleClasses =
                 'text-text-secondary hover:bg-surface-container hover:text-on-surface font-label-md text-label-md';
 
-            $links = [
+            $groups = [
                 [
-                    'path' => '/dashboard',
-                    'label' => 'Dashboard',
-                    'icon' => 'fa-solid fa-chart-line',
-                    'info' => null,
-                    'allowed_types' => ['admin', 'user'],
+                    'title' => 'Main',
+                    'links' => [
+                        [
+                            'path' => '/dashboard',
+                            'label' => 'Dashboard',
+                            'icon' => 'fa-solid fa-chart-line',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                        [
+                            'path' => '/risk-assessment',
+                            'label' => 'Risk Assessment',
+                            'icon' => 'fa-solid fa-shield-halved',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                        [
+                            'path' => '/contractor',
+                            'label' => 'Contractors',
+                            'icon' => 'fa-solid fa-building',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                    ],
                 ],
                 [
-                    'path' => '/risk-assessment',
-                    'label' => 'Risk Assessment',
-                    'icon' => 'fa-solid fa-shield-halved',
-                    'info' => null,
-                    'allowed_types' => ['admin', 'user'],
-                ],
-                [
-                    'path' => '/contractor',
-                    'label' => 'Contractors',
-                    'icon' => 'fa-solid fa-building',
-                    'allowed_types' => ['admin', 'user'],
-                ],
-                [
-                    'path' => '/risk-settings',
-                    'label' => 'Risk Settings',
-                    'icon' => 'fa-solid fa-gear',
-                    'allowed_types' => ['admin', 'user'],
-                ],
-                [
-                    'path' => '/risk-recommendations',
-                    'label' => 'Risk Recommendations',
-                    'icon' => 'fa-solid fa-gear',
-                    'allowed_types' => ['admin', 'user'],
-                ],
-                [
-                    'path' => '/risk-levels',
-                    'label' => 'Risk Levels',
-                    'icon' => 'fa-solid fa-gear',
-                    'allowed_types' => ['admin', 'user'],
-                ],
-                [
-                    'path' => '/risk-caps',
-                    'label' => 'Risk Caps',
-                    'icon' => 'fa-solid fa-gear',
-                    'allowed_types' => ['admin', 'user'],
-                ],
-                [
-                    'path' => '/users',
-                    'label' => 'User Management',
-                    'icon' => 'fa-solid fa-users',
-                    'allowed_types' => ['admin', 'user'],
+                    'title' => 'Settings',
+                    'links' => [
+                        [
+                            'path' => '/risk-settings',
+                            'label' => 'Risk Model',
+                            'icon' => 'fa-solid fa-gear',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                        [
+                            'path' => '/risk-recommendations',
+                            'label' => 'Risk Recommendations',
+                            'icon' => 'fa-solid fa-lightbulb',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                        [
+                            'path' => '/risk-levels',
+                            'label' => 'Risk Levels',
+                            'icon' => 'fa-solid fa-layer-group',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                        [
+                            'path' => '/risk-caps',
+                            'label' => 'Risk Caps',
+                            'icon' => 'fa-solid fa-gauge-high',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                        [
+                            'path' => '/users',
+                            'label' => 'User Management',
+                            'icon' => 'fa-solid fa-users',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                    ],
                 ],
             ];
 
             $userType = Auth::user()?->user_type;
-
-            $accessibleLinks = collect($links)->filter(
-                fn($link) => in_array($userType, $link['allowed_types'] ?? [], true),
-            );
+            $accessibleGroups = collect($groups)
+                ->map(function ($group) use ($userType) {
+                    return array_merge($group, [
+                        'links' => collect($group['links'])
+                            ->filter(fn($link) => in_array($userType, $link['allowed_types'] ?? [], true))
+                            ->values(),
+                    ]);
+                })
+                ->filter(fn($group) => $group['links']->isNotEmpty())
+                ->values();
         @endphp
 
-        <nav id="sidebar-nav" class="px-space-md py-space-md flex flex-col gap-1" aria-label="Main navigation">
-            @foreach ($accessibleLinks as $link)
-                @php
-                    $path = trim($link['path'], '/');
+        <nav id="sidebar-nav" class="px-space-md py-space-md flex flex-col gap-space-md" aria-label="Main navigation">
+            @foreach ($accessibleGroups as $group)
+                <div
+                    class="sidebar-group flex flex-col gap-1 {{ $loop->first ? '' : 'border-t border-border/60 pt-space-md' }}">
 
-                    $isActive = request()->is($path) || request()->is($path . '/*');
+                    <p
+                        class="sidebar-label px-4 mb-1 font-caption text-caption uppercase tracking-wider text-text-muted">
+                        {{ $group['title'] }}
+                    </p>
 
-                    $href = url($link['path']);
-                @endphp
+                    @foreach ($group['links'] as $link)
+                        @php
+                            $path = trim($link['path'], '/');
 
-                <a href="{{ $href }}" data-path="{{ $link['path'] }}" title="{{ $link['label'] }}"
-                    @if ($isActive) aria-current="page" @endif
-                    class="sidebar-link h-12 px-4 rounded-full flex items-center justify-between transition-all {{ $isActive ? $activeClasses : $idleClasses }}">
-                    <div class="flex items-center gap-3">
-                        <i class="{{ $link['icon'] }} text-[18px] w-5 text-center shrink-0" aria-hidden="true"></i>
+                            $isActive = request()->is($path) || request()->is($path . '/*');
 
-                        <span class="sidebar-label whitespace-nowrap">
-                            {{ $link['label'] }}
-                        </span>
-                    </div>
+                            $href = url($link['path']);
+                        @endphp
 
-                    @if (!empty($link['info']))
-                        <i class="sidebar-label fa-solid fa-circle-info text-[14px] text-text-muted"
-                            title="{{ $link['info'] }}" aria-hidden="true"></i>
-                    @endif
-                </a>
+                        <a href="{{ $href }}" data-path="{{ $link['path'] }}" title="{{ $link['label'] }}"
+                            @if ($isActive) aria-current="page" @endif
+                            class="sidebar-link h-12 px-4 rounded-full flex items-center justify-between transition-all {{ $isActive ? $activeClasses : $idleClasses }}">
+                            <div class="flex items-center gap-3">
+                                <i class="{{ $link['icon'] }} text-[18px] w-5 text-center shrink-0"
+                                    aria-hidden="true"></i>
+
+                                <span class="sidebar-label whitespace-nowrap">
+                                    {{ $link['label'] }}
+                                </span>
+                            </div>
+
+                            @if (!empty($link['info']))
+                                <i class="sidebar-label fa-solid fa-circle-info text-[14px] text-text-muted"
+                                    title="{{ $link['info'] }}" aria-hidden="true"></i>
+                            @endif
+                        </a>
+                    @endforeach
+                </div>
             @endforeach
         </nav>
     </div>
@@ -164,7 +198,7 @@
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit"
-                class="sidebar-link h-10 w-full rounded-full border border-border flex items-center justify-center gap-2 text-text-secondary hover:bg-risk-very-high-tint hover:text-risk-very-high hover:border-risk-very-high transition-colors font-label-md text-label-md"
+                class="cursor-pointer sidebar-link h-10 w-full rounded-full border border-border flex items-center justify-center gap-2 text-text-secondary hover:bg-risk-very-high-tint hover:text-risk-very-high hover:border-risk-very-high transition-colors font-label-md text-label-md"
                 data-path="login" href="#" title="Sign out">
                 <i class="fa-solid fa-right-from-bracket text-[16px]" aria-hidden="true"></i>
                 <span class="sidebar-label">Sign out</span>

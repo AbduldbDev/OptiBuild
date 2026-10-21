@@ -3,12 +3,7 @@
 @section('content')
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
-            <x-breadcrumb :items="[
-                // ['label' => 'Settings', 'url' => url('/settings')],
-                ['label' => 'Risk Model Settings'],
-            ]" />
-
-            <x-page-title url="/settings" title="Risk Model Settings" back="true"
+            <x-page-title url="/settings" title="Risk Model Settings"
                 subtitle="Update the regression and scoring parameters. Every save creates a new version, and the latest version is always used for new assessments."
                 button-text="Edit category & indicator weights" button-route="risk-settings.weights.edit" />
         </div>

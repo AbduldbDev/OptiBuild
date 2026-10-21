@@ -33,8 +33,10 @@
 
     @if ($buttonText && $buttonRoute)
         <a href="{{ route($buttonRoute, $buttonParams) }}"
-            class="shrink-0 h-10 sm:h-11 px-space-lg inline-flex items-center justify-center gap-space-sm rounded-full bg-linear-to-r from-primary to-primary-light text-on-primary font-label-md text-[13px] shadow-md hover:from-primary-dark hover:to-primary transition-all">
-            <span class="material-symbols-outlined text-[18px]">add</span>
+            class="group flex items-center justify-center shrink-0 h-10 gap-space-sm sm:h-11 px-space-lg rounded-full bg-linear-to-r from-primary-container via-primary-light to-primary-container text-on-primary font-label-md text-label-md shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.99] transition-all w-full sm:w-auto"
+            type="button">
+            <span
+                class="material-symbols-outlined text-[20px] transition-transform group-hover:rotate-90">add_circle</span>
             <span>{{ Str::title($buttonText) }}</span>
         </a>
     @endif

@@ -1,10 +1,14 @@
 (function () {
     const BTN =
-        "min-w-9 h-9 px-3 inline-flex items-center justify-center rounded-sm font-label-md text-[13px] transition-colors";
+        "cursor-pointer h-9 w-9 shrink-0 inline-flex items-center justify-center rounded-full font-label-md text-[13px] transition-all duration-200";
+
     const BTN_IDLE =
-        "bg-surface-container hover:bg-surface-container-high text-text-secondary";
-    const BTN_ACTIVE = "bg-primary text-on-primary";
-    const BTN_OFF = "opacity-40 pointer-events-none";
+        "cursor-pointer bg-surface-container text-text-secondary shadow-sm hover:bg-surface-container-high hover:text-text-primary hover:shadow-md";
+
+    const BTN_ACTIVE =
+        "cursor-pointer  bg-primary text-on-primary shadow-md shadow-primary/25 ring-1 ring-primary/20";
+
+    const BTN_OFF = "opacity-40 pointer-events-none shadow-none";
 
     function compare(a, b) {
         const na = Number(a),
@@ -91,7 +95,7 @@
             if (pages <= 1) return;
 
             pager.append(
-                pageButton("Prev", state.page - 1, {
+                pageButton("<", state.page - 1, {
                     disabled: state.page === 1,
                     aria: "Previous page",
                 }),
@@ -117,17 +121,19 @@
                     gap.className = "px-1 text-text-muted";
                     pager.append(gap);
                 }
+
                 pager.append(
                     pageButton(String(p), p, {
                         active: p === state.page,
                         aria: "Page " + p,
                     }),
                 );
+
                 last = p;
             });
 
             pager.append(
-                pageButton("Next", state.page + 1, {
+                pageButton(">", state.page + 1, {
                     disabled: state.page === pages,
                     aria: "Next page",
                 }),
