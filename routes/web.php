@@ -10,6 +10,7 @@ use App\Http\Controllers\ProfileSettingsController;
 use App\Http\Controllers\ContractorController;
 use App\Http\Controllers\RiskAssessmentController;
 use App\Http\Controllers\RiskSettingController;
+use App\Http\Controllers\RiskRecommendationController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
 
@@ -66,6 +67,16 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
     Route::put('/risk-settings', [RiskSettingController::class, 'update'])->name('risk-settings.update');
     Route::get('/risk-settings/weights', [RiskSettingController::class, 'editWeights'])->name('risk-settings.weights.edit');
     Route::put('/risk-settings/weights', [RiskSettingController::class, 'updateWeights'])->name('risk-settings.weights.update');
+
+    Route::prefix('/risk-recommendations')->name('risk-recommendations.')->controller(RiskRecommendationController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/new', 'create')->name('create');
+        Route::get('/{id}/details', 'show')->name('show');
+        Route::get('/{id}/edit', 'edit')->name('edit');
+        Route::post('/store', 'store')->name('store');
+        Route::put('/update/{id}', 'update')->name('update');
+        Route::delete('/delete/{id}', 'delete')->name('delete');
+    });
 });
 
 

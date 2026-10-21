@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\RiskAssessment;
+use App\Models\RiskRecommendation;
 use App\Models\RiskSetting;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -84,7 +85,6 @@ class RiskAssessmentService
         });
     }
 
-    // Pure computation: input array in, full result array out.
     public function assess(array $data): array
     {
         $indicators = $this->computeIndicators($data);
@@ -112,7 +112,6 @@ class RiskAssessmentService
         ];
     }
 
-    // Within-factor normalization (every indicator -> 0..100)
     protected function computeIndicators(array $d): array
     {
         $caps = config('risk.caps');
@@ -148,11 +147,9 @@ class RiskAssessmentService
         ];
     }
 
-    // Weighted aggregation and final normalization
     protected function scoreModel(string $model, array $indicators): array
     {
         $definition = config("risk.models.$model");
-        // Category + indicator weights from the latest settings version (config values are the fallback).
         $mw = $this->settings()['model_weights'][$model] ?? [];
         $categories = [];
         $pairs      = [];
@@ -199,6 +196,27 @@ class RiskAssessmentService
         ];
     }
 
+    protected array|false|null $recommendationMap = null;
+
+    /**
+     * Active recommendations for a category + severity, managed in the database.
+     * Only if the table can't be read at all do we fall back to the defaults in config/risk.php.
+     */
+    protected function recommendationActions(string $category, string $severity): array
+    {
+        if ($this->recommendationMap === null) {
+            $this->recommendationMap = RiskRecommendation::activeMap() ?? false;
+        }
+
+        if ($this->recommendationMap === false) {
+            $text = config("risk.recommendations.$category.$severity");
+
+            return $text ? [$text] : [];
+        }
+
+        return $this->recommendationMap["$category.$severity"] ?? [];
+    }
+
     // Recommendations
     protected function buildRecommendations(array $disruption, array $cost): array
     {
@@ -213,6 +231,7 @@ class RiskAssessmentService
                     continue;
                 }
                 $severity = $cat['score'] >= $high ? 'high' : 'moderate';
+                $actions  = $this->recommendationActions($key, $severity);
 
                 $items[] = [
                     'type'     => $type === 'disruption' ? 'Project Disruption' : 'Cost Overrun',
@@ -220,7 +239,8 @@ class RiskAssessmentService
                     'score'    => $cat['score'],
                     'level'    => $cat['level'],
                     'severity' => $severity,
-                    'action'   => config("risk.recommendations.$key.$severity"),
+                    'actions'  => $actions,
+                    'action'   => implode(' ', $actions),
                 ];
             }
         }

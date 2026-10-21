@@ -240,7 +240,21 @@
                         <span class="text-xs text-muted">{{ $rec['type'] }}</span>
                     </div>
                     <h4 class="text-sm font-semibold">{{ $rec['category'] }}</h4>
-                    <p class="text-sm text-muted">{{ $rec['action'] }}</p>
+                    @php
+                        // New assessments store a list; older ones only have a single 'action' text.
+                        $actions = $rec['actions'] ?? array_filter([$rec['action'] ?? null]);
+                    @endphp
+                    @if (count($actions) > 1)
+                        <ul class="list-disc space-y-1 pl-4 text-sm text-muted">
+                            @foreach ($actions as $action)
+                                <li>{{ $action }}</li>
+                            @endforeach
+                        </ul>
+                    @elseif (count($actions) === 1)
+                        <p class="text-sm text-muted">{{ reset($actions) }}</p>
+                    @else
+                        <p class="text-sm text-muted">No recommendation is configured for this category.</p>
+                    @endif
                 </div>
             @empty
                 <p class="text-sm text-muted">No category reached the mitigation threshold. Continue regular monitoring.</p>
@@ -479,7 +493,6 @@
                         </div>
                     @endforeach
                 </dl>
-            </div>
         </section>
     </div>
 @endsection

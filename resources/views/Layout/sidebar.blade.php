@@ -48,6 +48,12 @@
                     'allowed_types' => ['admin', 'user'],
                 ],
                 [
+                    'path' => '/risk-recommendations',
+                    'label' => 'Risk Recommendations',
+                    'icon' => 'fa-solid fa-gear',
+                    'allowed_types' => ['admin', 'user'],
+                ],
+                [
                     'path' => '/users',
                     'label' => 'User Management',
                     'icon' => 'fa-solid fa-users',

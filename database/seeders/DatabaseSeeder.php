@@ -14,5 +14,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RiskSettingSeeder::class);
         $this->call(UserSeeder::class);
+        $this->call(RiskRecommendationSeeder::class);
     }
 }
