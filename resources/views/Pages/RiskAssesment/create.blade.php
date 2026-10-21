@@ -29,12 +29,19 @@
                     <x-form.select name="project_type" label="Project Type" required placeholder="Select project type"
                         :options="config('risk.options.project_type')" />
 
-                    <x-form.input name="project_location" label="Project Location" required
-                        placeholder="City / Municipality, Laguna" />
+                    {{-- Study scope is Laguna only: dropdown of Laguna cities / municipalities --}}
+                    <x-form.select name="project_location" label="Project Location" required
+                        placeholder="Select city / municipality" :options="$municipalities" />
 
-                    <x-form.input name="start_date" type="date" label="Project Start Date" required />
+                    <x-form.input name="start_date" type="date" label="Project Start Date" required
+                        min="{{ config('risk.scope_years.from') }}-01-01" max="{{ config('risk.scope_years.to') }}-12-31" />
 
                     <x-form.input name="target_completion_date" type="date" label="Target Completion Date" required />
+
+                    {{-- Optional: when blank the system uses today's date --}}
+                    <x-form.input name="assessment_date" type="date" label="Assessment Date"
+                        max="{{ now()->toDateString() }}"
+                        hint="The date the progress figures below are as of. Leave blank to use today." />
 
                     <x-form.input name="total_budget" type="number" step="0.01" min="1"
                         label="Total Budget (PHP)" required placeholder="e.g. 25000000" />
@@ -85,12 +92,15 @@
                         hint="Actual vs. estimated material cost. Use a negative value if cheaper."
                         placeholder="e.g. 8.5" />
 
-                    <x-form.input name="labor_cost_variance" type="number" step="0.01" label="Labor Cost Variance (%)"
-                        hint="Optional. Improves the cost model accuracy." placeholder="e.g. 4" />
+                    <x-form.input name="labor_cost_variance" type="number" step="0.01"
+                        label="Labor Cost Variance (%)"
+                        hint="Optional. Leave blank if unknown; blank fields are left out of the score."
+                        placeholder="e.g. 4" />
 
                     <x-form.input name="equipment_cost_variance" type="number" step="0.01"
                         label="Equipment / Logistics Cost Variance (%)"
-                        hint="Optional. Rental, hauling and transport cost variance." placeholder="e.g. 3" />
+                        hint="Optional. Rental, hauling and transport cost variance. Leave blank if unknown."
+                        placeholder="e.g. 3" />
                 </div>
             </section>
 
@@ -123,6 +133,9 @@
                 </div>
             </section>
 
+            {{-- DISRUPTION + COST RISK FACTORS (Table 1 / Table 2), generated from config('risk.factors') --}}
+            @include('Pages.RiskAssesment._factor-fields')
+
             <hr class="border-border/60">
 
             <section class="flex flex-col gap-space-md">
@@ -131,6 +144,21 @@
 
                 <x-form.textarea name="remarks" label="Remarks" placeholder="Enter additional notes (optional)" />
             </section>
+
+            {{-- DATA PRIVACY CONSENT --}}
+            <div class="flex flex-col gap-1">
+                <label class="flex items-start gap-2 text-sm">
+                    <input type="checkbox" name="privacy_consent" value="1" required
+                        class="mt-1 rounded border-border" {{ old('privacy_consent') ? 'checked' : '' }}>
+                    <span>
+                        I agree that the information entered will be used for academic research purposes only
+                        and stored securely.
+                    </span>
+                </label>
+                @error('privacy_consent')
+                    <p class="text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
             <div
                 class="flex flex-col-reverse gap-space-sm border-t border-border/60 pt-space-lg sm:flex-row sm:justify-end">

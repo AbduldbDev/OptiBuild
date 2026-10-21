@@ -18,6 +18,9 @@ use Illuminate\Support\Facades\DB;
  * Two models (disruption = SOP 1, cost overrun = SOP 2) are combined into an overall index.
  * R², overall weights and recommendation thresholds come from the risk_settings table
  * (seeded from config/risk.php). Everything else still comes from config/risk.php.
+ *
+ * Indicators that were left blank (null) are skipped and the remaining weights are
+ * renormalized, so a missing optional input never lowers the score by counting as "0% risk".
  */
 class RiskAssessmentService
 {
@@ -44,6 +47,7 @@ class RiskAssessmentService
                 'project_type'           => $data['project_type'],
                 'start_date'             => $data['start_date'],
                 'target_completion_date' => $data['target_completion_date'],
+                'assessment_date'        => $data['assessment_date'] ?? now()->toDateString(),
                 'total_budget'           => $data['total_budget'],
                 'project_location'       => $data['project_location'],
                 'contractor_id'          => $data['contractor_id'],
@@ -57,8 +61,9 @@ class RiskAssessmentService
                 'scope_adjustments'       => $data['scope_adjustments'],
                 'permit_issues'           => $data['permit_issues'],
                 'material_cost_variance'  => $data['material_cost_variance'],
-                'labor_cost_variance'     => $data['labor_cost_variance'] ?? 0,
-                'equipment_cost_variance' => $data['equipment_cost_variance'] ?? 0,
+                // Blank stays NULL ("not provided"), it is no longer stored as 0.
+                'labor_cost_variance'     => $this->nullIfBlank($data['labor_cost_variance'] ?? null),
+                'equipment_cost_variance' => $this->nullIfBlank($data['equipment_cost_variance'] ?? null),
                 'weather_delay_days'      => $data['weather_delay_days'],
 
                 'required_workforce'        => $data['required_workforce'],
@@ -67,6 +72,9 @@ class RiskAssessmentService
                 'material_delivery_status'  => $data['material_delivery_status'],
                 'subcontractor_performance' => $data['subcontractor_performance'],
                 'cash_flow_status'          => $data['cash_flow_status'],
+
+                // Table 1 / Table 2 indicators rated 1-5 (only the answered ones are kept)
+                'factor_ratings' => $this->cleanFactors($data['factors'] ?? []),
 
                 'disruption_risk'    => $result['disruption']['score'],
                 'disruption_level'   => $result['disruption']['level'],
@@ -82,9 +90,24 @@ class RiskAssessmentService
                 'recommendations'      => $result['recommendations'],
                 'summary'              => $result['summary'],
 
-                'remarks' => $data['remarks'] ?? null,
+                'remarks'            => $data['remarks'] ?? null,
+                'privacy_consent_at' => $data['privacy_consent_at'] ?? null,
             ]);
         });
+    }
+
+    /** Record the actual outcomes of a finished project (used later to validate accuracy / MAD). */
+    public function closeOut(int $id, array $data): RiskAssessment
+    {
+        $assessment = RiskAssessment::findOrFail($id);
+
+        $assessment->update([
+            'actual_delay_days'           => $data['actual_delay_days'],
+            'actual_cost_overrun_percent' => $data['actual_cost_overrun_percent'],
+            'closed_at'                   => now(),
+        ]);
+
+        return $assessment;
     }
 
     // Pure computation: input array in, full result array out.
@@ -115,17 +138,22 @@ class RiskAssessmentService
         ];
     }
 
-    // Within-factor normalization (every indicator -> 0..100)
+    // Within-factor normalization (every indicator -> 0..100, or null when not provided)
     protected function computeIndicators(array $d): array
     {
         $caps = RiskCap::resolved();
 
-        $elapsed = $this->elapsedTimePercent($d['start_date'], $d['target_completion_date']);
+        // Timeline is measured up to the assessment date, so past / completed projects are scored correctly.
+        $elapsed = $this->elapsedTimePercent(
+            $d['start_date'],
+            $d['target_completion_date'],
+            $d['assessment_date'] ?? null,
+        );
 
         $required  = max(1, (float) $d['required_workforce']);
         $available = (float) $d['available_workforce'];
 
-        return [
+        $core = [
             'schedule_slippage'  => $this->cap(max(0, $d['planned_completion'] - $d['actual_completion']), $caps['schedule_slippage_points']),
             'timeline_lag'       => $this->cap(max(0, $elapsed - $d['actual_completion']), $caps['timeline_lag_points']),
             'delays_encountered' => $this->cap($d['delays_count'], $caps['delays_count']),
@@ -143,12 +171,22 @@ class RiskAssessmentService
             'permit_issues'  => $this->ordinal($d['permit_issues']),
 
             'material_variance'  => $this->cap(max(0, $d['material_cost_variance']), $caps['cost_variance_percent']),
-            'labor_variance'     => $this->cap(max(0, $d['labor_cost_variance'] ?? 0), $caps['cost_variance_percent']),
-            'equipment_variance' => $this->cap(max(0, $d['equipment_cost_variance'] ?? 0), $caps['cost_variance_percent']),
+            // Optional: null = not provided -> skipped (not counted as 0% risk)
+            'labor_variance'     => $this->capNullable($d['labor_cost_variance'] ?? null, $caps['cost_variance_percent']),
+            'equipment_variance' => $this->capNullable($d['equipment_cost_variance'] ?? null, $caps['cost_variance_percent']),
 
             'design_changes'    => $this->ordinal($d['design_changes']),
             'scope_adjustments' => $this->ordinal($d['scope_adjustments']),
         ];
+
+        // Table 1 / Table 2 indicators rated 1-5 on the form (config('risk.factors')).
+        $factors = [];
+        foreach (array_keys(config('risk.factors', [])) as $key) {
+            $value = $d['factors'][$key] ?? null;
+            $factors[$key] = ($value === null || $value === '') ? null : $this->ordinal($value);
+        }
+
+        return $core + $factors;
     }
 
     // Weighted aggregation and final normalization
@@ -167,14 +205,34 @@ class RiskAssessmentService
             $catWeight = $mw[$key]['weight'] ?? $cat['weight'];
 
             foreach ($cat['indicators'] as $indicator => $defaultWeight) {
-                $weight     = $mw[$key]['indicators'][$indicator] ?? $defaultWeight;
-                $score      = $indicators[$indicator];
+                $weight = $mw[$key]['indicators'][$indicator] ?? $defaultWeight;
+                $score  = $indicators[$indicator] ?? null;
+
+                if ($score === null) {
+                    // Not provided: listed for transparency, but excluded from the weighted mean.
+                    $subs[] = ['indicator' => $indicator, 'score' => null, 'weight' => $weight];
+                    continue;
+                }
+
                 $subPairs[] = [$score, $weight];
                 $subs[]     = [
                     'indicator' => $indicator,
                     'score'     => round($score, 2),
                     'weight'    => $weight,
                 ];
+            }
+
+            // A category with no answered indicator is excluded from the model score.
+            if (! $subPairs) {
+                $categories[$key] = [
+                    'label'      => $cat['label'],
+                    'weight'     => $catWeight,
+                    'score'      => 0.0,
+                    'level'      => $this->levels()[0]['label'],
+                    'indicators' => $subs,
+                    'no_data'    => true,
+                ];
+                continue;
             }
 
             $categoryScore = $this->weightedMean($subPairs);
@@ -234,7 +292,7 @@ class RiskAssessmentService
 
         foreach (['disruption' => $disruption, 'cost' => $cost] as $type => $model) {
             foreach ($model['categories'] as $key => $cat) {
-                if ($cat['score'] < $threshold) {
+                if (! empty($cat['no_data']) || $cat['score'] < $threshold) {
                     continue;
                 }
                 $severity = $cat['score'] >= $high ? 'high' : 'moderate';
@@ -319,20 +377,31 @@ class RiskAssessmentService
         };
     }
 
-    /** Time elapsed as a % of the planned duration (0-100+). */
-    protected function elapsedTimePercent($start, $end): float
+    /** Time elapsed (up to $asOf, default today) as a % of the planned duration (0-100). */
+    protected function elapsedTimePercent($start, $end, $asOf = null): float
     {
         $start = Carbon::parse($start)->startOfDay();
         $end   = Carbon::parse($end)->startOfDay();
+        $asOf  = $asOf ? Carbon::parse($asOf)->startOfDay() : now()->startOfDay();
         $total = max(1, $start->diffInDays($end));
 
-        return $this->clamp(($start->diffInDays(now()->startOfDay(), false) / $total) * 100);
+        return $this->clamp(($start->diffInDays($asOf, false) / $total) * 100);
     }
 
     /** value / cap x 100, limited to 0..100. */
     protected function cap(float|int $value, float|int $cap): float
     {
         return $cap > 0 ? $this->clamp($value / $cap * 100) : 0.0;
+    }
+
+    /** Same as cap(), but a blank value stays null ("not provided"). */
+    protected function capNullable(mixed $value, float|int $cap): ?float
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        return $this->cap(max(0, (float) $value), $cap);
     }
 
     /** Ordinal 1..5 -> 0..100. */
@@ -344,6 +413,24 @@ class RiskAssessmentService
     protected function clamp(float $value): float
     {
         return max(0.0, min(100.0, $value));
+    }
+
+    protected function nullIfBlank(mixed $value): mixed
+    {
+        return ($value === null || $value === '') ? null : $value;
+    }
+
+    protected function cleanFactors(array $factors): array
+    {
+        $clean = [];
+        foreach (array_keys(config('risk.factors', [])) as $key) {
+            $value = $factors[$key] ?? null;
+            if ($value !== null && $value !== '' && (int) $value >= 1 && (int) $value <= 5) {
+                $clean[$key] = (int) $value;
+            }
+        }
+
+        return $clean;
     }
 
     public function delete(int $id)

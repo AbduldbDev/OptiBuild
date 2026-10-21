@@ -12,12 +12,16 @@ class RiskAssessment extends Model
     protected $casts = [
         'start_date'             => 'date',
         'target_completion_date' => 'date',
+        'assessment_date'        => 'date',
         'total_budget'           => 'decimal:2',
+        'factor_ratings'         => 'array',
         'disruption_breakdown'   => 'array',
         'cost_breakdown'         => 'array',
         'recommendations'        => 'array',
         'ai_feedback'            => 'array',
         'ai_generated_at'        => 'datetime',
+        'privacy_consent_at'     => 'datetime',
+        'closed_at'              => 'datetime',
     ];
 
     public function contractor(): BelongsTo
@@ -28,5 +32,10 @@ class RiskAssessment extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function isClosed(): bool
+    {
+        return $this->closed_at !== null;
     }
 }

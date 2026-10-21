@@ -63,6 +63,7 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
         Route::post('/store', 'store')->name('store');
         Route::put('/update/{id}', 'update')->name('update');
         Route::delete('/delete/{id}', 'delete')->name('delete');
+        Route::patch('/{id}/close-out', [RiskAssessmentController::class, 'closeOut'])->name('close-out');
     });
 
     Route::get('/risk-settings', [RiskSettingController::class, 'edit'])->name('risk-settings.edit');

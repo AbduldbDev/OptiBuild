@@ -130,6 +130,7 @@
     $schedule = [
         'Start Date' => $assessment->start_date->format('M d, Y'),
         'Target Completion' => $assessment->target_completion_date->format('M d, Y'),
+        'Assessed As Of' => $assessment->assessment_date?->format('M d, Y') ?? '—',
         'Total Budget' => '₱' . number_format($assessment->total_budget, 2),
     ];
 
@@ -144,41 +145,47 @@
 
     $fmt = fn($n) => rtrim(rtrim(number_format($n, 1), '0'), '.');
 
-    // The scale (lowest band first) comes from the Risk Levels module, not from fixed names.
-    $scale = \App\Models\RiskLevel::resolved();
-    $levels = array_column($scale, 'label');
+    // Table 1 / Table 2 indicators rated on the form (empty for older assessments).
+    $ratings = $assessment->factor_ratings ?? [];
 
-    // Current level = the one saved with this assessment. If it was renamed or deleted since,
-    // place the saved score on the current scale instead of breaking the page.
-    $level = $assessment->overall_level;
-    if (!in_array($level, $levels, true)) {
-        $level =
-            collect($scale)->first(fn($l) => (float) $assessment->overall_risk <= $l['max'])['label'] ?? end($levels);
-    }
+    // Optional variances are NULL when the user didn't provide them.
+$fmtVar = fn($v) => $v === null ? 'Not provided' : ($v > 0 ? '+' : '') . $fmt((float) $v) . '%';
 
-    $index = array_search($level, $levels, true);
-    $step = $index + 1;
-    $ratio = count($levels) > 1 ? $index / (count($levels) - 1) : 0; // 0 = lowest band, 1 = highest
-    $iconIdx = (int) round($ratio * 4); // picks one of the 5 icons below by position on the scale
+// The scale (lowest band first) comes from the Risk Levels module, not from fixed names.
+$scale = \App\Models\RiskLevel::resolved();
+$levels = array_column($scale, 'label');
 
-    $p = $palette[$colorFor($level)] ?? $palette['gray'];
-    $theme = [
-        'bar' => $p['dot'],
-        'soft' => $p['soft'],
-        'text' => $p['text'],
-        'ring' => $p['ring'],
-    ];
+// Current level = the one saved with this assessment. If it was renamed or deleted since,
+// place the saved score on the current scale instead of breaking the page.
+$level = $assessment->overall_level;
+if (!in_array($level, $levels, true)) {
+    $level =
+        collect($scale)->first(fn($l) => (float) $assessment->overall_risk <= $l['max'])['label'] ?? end($levels);
+}
 
-    $icons = [
-        'Very Low' => '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
-        'Low' =>
-            '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
-        'Moderate' =>
-            '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
-        'High' =>
-            '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
-        'Very High' =>
-            '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+$index = array_search($level, $levels, true);
+$step = $index + 1;
+$ratio = count($levels) > 1 ? $index / (count($levels) - 1) : 0; // 0 = lowest band, 1 = highest
+$iconIdx = (int) round($ratio * 4); // picks one of the 5 icons below by position on the scale
+
+$p = $palette[$colorFor($level)] ?? $palette['gray'];
+$theme = [
+    'bar' => $p['dot'],
+    'soft' => $p['soft'],
+    'text' => $p['text'],
+    'ring' => $p['ring'],
+];
+
+$icons = [
+    'Very Low' => '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    'Low' =>
+        '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    'Moderate' =>
+        '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    'High' =>
+        '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+    'Very High' =>
+        '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
     ];
 
     $urgent = $ratio >= 0.75;
@@ -364,16 +371,23 @@
                     <h3 class="text-sm font-semibold">{{ $title }}</h3>
 
                     @foreach ($categories as $cat)
+                        @php $noData = !empty($cat['no_data']); @endphp
                         <div class="flex flex-col gap-1">
                             <div class="flex items-center justify-between text-sm">
                                 <span>{{ $cat['label'] }}</span>
-                                <span class="font-semibold">{{ number_format($cat['score'], 1) }}% ·
-                                    {{ $cat['level'] }}</span>
+                                @if ($noData)
+                                    <span class="text-xs text-muted">Not assessed</span>
+                                @else
+                                    <span class="font-semibold">{{ number_format($cat['score'], 1) }}% ·
+                                        {{ $cat['level'] }}</span>
+                                @endif
                             </div>
-                            <div class="h-2 w-full overflow-hidden rounded-full bg-surface-container">
-                                <div class="h-full rounded-full {{ $colors[$cat['level']]['bar'] }}"
-                                    style="width: {{ $cat['score'] }}%"></div>
-                            </div>
+                            @unless ($noData)
+                                <div class="h-2 w-full overflow-hidden rounded-full bg-surface-container">
+                                    <div class="h-full rounded-full {{ $colors[$cat['level']]['bar'] }}"
+                                        style="width: {{ $cat['score'] }}%"></div>
+                                </div>
+                            @endunless
                         </div>
                     @endforeach
                 </section>
@@ -426,7 +440,7 @@
             {{-- Schedule & budget --}}
             <div class="flex flex-col gap-3">
                 <h4 class="text-xs font-semibold uppercase tracking-wider text-muted">Schedule &amp; Budget</h4>
-                <dl class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($schedule as $label => $value)
                         <div class="rounded-xl bg-black/3 px-4 py-3">
                             <dt class="text-xs text-muted">{{ $label }}</dt>
@@ -507,7 +521,7 @@
                 </div>
 
                 {{-- Quick stats --}}
-                <dl class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div class="rounded-xl bg-black/3 px-4 py-3">
                         <dt class="text-xs text-muted">Delays Encountered</dt>
                         <dd
@@ -526,6 +540,16 @@
                             {{ $costVariance > 0 ? '+' : '' }}{{ $fmt($costVariance) }}%
                         </dd>
                     </div>
+                    <div class="rounded-xl bg-black/3 px-4 py-3">
+                        <dt class="text-xs text-muted">Labor Cost Variance</dt>
+                        <dd class="mt-0.5 text-lg font-semibold tabular-nums">
+                            {{ $fmtVar($assessment->labor_cost_variance) }}</dd>
+                    </div>
+                    <div class="rounded-xl bg-black/3 px-4 py-3">
+                        <dt class="text-xs text-muted">Equipment Cost Variance</dt>
+                        <dd class="mt-0.5 text-lg font-semibold tabular-nums">
+                            {{ $fmtVar($assessment->equipment_cost_variance) }}</dd>
+                    </div>
                 </dl>
             </div>
 
@@ -541,6 +565,73 @@
                         </div>
                     @endforeach
                 </dl>
+            </div>
+
+            {{-- Factor ratings (Table 1 / Table 2 indicators) --}}
+            @if ($ratings)
+                <div class="flex flex-col gap-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-muted">Risk Factor Ratings</h4>
+                    <dl class="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach (config('risk.factors') as $key => $factor)
+                            @continue(!isset($ratings[$key]))
+                            <div class="flex items-center justify-between gap-3 border-b border-border/50 py-2.5 text-sm">
+                                <dt class="text-muted">{{ $factor['label'] }}</dt>
+                                <dd class="rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-medium">
+                                    {{ config("risk.scales.{$factor['scale']}.{$ratings[$key]}") }}
+                                </dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </div>
+            @endif
+        </section>
+
+        {{-- Project outcome (close-out): actual results, used later to validate prediction accuracy --}}
+        <section
+            class="flex flex-col gap-space-md rounded-[20px] border border-border/60 bg-surface p-space-lg shadow-[0_4px_24px_rgba(23,69,121,0.06)]">
+            <div>
+                <h3 class="text-base font-semibold">Project Outcome</h3>
+                <p class="text-xs text-muted">Record what actually happened once the project is finished.</p>
+            </div>
+
+            @if ($assessment->isClosed())
+                <dl class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div class="rounded-xl bg-black/3 px-4 py-3">
+                        <dt class="text-xs text-muted">Actual Delay (days)</dt>
+                        <dd class="mt-0.5 text-lg font-semibold tabular-nums">{{ $assessment->actual_delay_days }}</dd>
+                    </div>
+                    <div class="rounded-xl bg-black/3 px-4 py-3">
+                        <dt class="text-xs text-muted">Actual Cost Overrun</dt>
+                        <dd class="mt-0.5 text-lg font-semibold tabular-nums">
+                            {{ $fmtVar($assessment->actual_cost_overrun_percent) }}</dd>
+                    </div>
+                    <div class="rounded-xl bg-black/3 px-4 py-3">
+                        <dt class="text-xs text-muted">Recorded On</dt>
+                        <dd class="mt-0.5 text-sm font-semibold">{{ $assessment->closed_at->format('M d, Y') }}</dd>
+                    </div>
+                </dl>
+            @else
+                <form method="POST" action="{{ route('risk-assessment.close-out', $assessment->id) }}"
+                    class="flex flex-col gap-space-md">
+                    @csrf
+                    @method('PATCH')
+
+                    <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
+                        <x-form.input name="actual_delay_days" type="number" min="0" label="Actual Delay (days)"
+                            required placeholder="e.g. 14" />
+
+                        <x-form.input name="actual_cost_overrun_percent" type="number" step="0.01"
+                            label="Actual Cost Overrun (%)" required
+                            hint="Final cost vs. approved budget. Use a negative value if under budget."
+                            placeholder="e.g. 6.5" />
+                    </div>
+
+                    <div class="flex sm:justify-end">
+                        <x-ui.button-blue icon="fa-solid fa-flag-checkered" text="Save Outcome"
+                            loading-text="Saving..." />
+                    </div>
+                </form>
+            @endif
         </section>
     </div>
 @endsection

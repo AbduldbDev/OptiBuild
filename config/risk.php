@@ -3,12 +3,12 @@
 return [
     'options' => [
         'project_type' => [
-            'housing'        => 'Housing',
-            'road'           => 'Road',
-            'bridge'         => 'Bridge',
-            'drainage'       => 'Drainage / Flood Control',
+            'housing'         => 'Housing',
+            'road'            => 'Road',
+            'bridge'          => 'Bridge',
+            'drainage'        => 'Drainage / Flood Control',
             'public_building' => 'Public Building',
-            'other'          => 'Other Infrastructure',
+            'other'           => 'Other Infrastructure',
         ],
         'design_changes' => [
             1 => 'None',
@@ -54,10 +54,139 @@ return [
         ],
     ],
 
+    'laguna_municipalities' => [
+        'Alaminos',
+        'Bay',
+        'Biñan City',
+        'Cabuyao City',
+        'Calamba City',
+        'Calauan',
+        'Cavinti',
+        'Famy',
+        'Kalayaan',
+        'Liliw',
+        'Los Baños',
+        'Luisiana',
+        'Lumban',
+        'Mabitac',
+        'Magdalena',
+        'Majayjay',
+        'Nagcarlan',
+        'Paete',
+        'Pagsanjan',
+        'Pakil',
+        'Pangil',
+        'Pila',
+        'Rizal',
+        'San Pablo City',
+        'San Pedro City',
+        'Santa Cruz',
+        'Santa Maria',
+        'Santa Rosa City',
+        'Siniloan',
+        'Victoria',
+    ],
+
+
+    'scope_years' => ['from' => 2021, 'to' => 2026],
+
+    'scales' => [
+        'quality' => [
+            1 => 'Excellent',
+            2 => 'Good',
+            3 => 'Fair',
+            4 => 'Poor',
+            5 => 'Very poor',
+        ],
+        'severity' => [
+            1 => 'None',
+            2 => 'Minor',
+            3 => 'Moderate',
+            4 => 'Serious',
+            5 => 'Critical',
+        ],
+        'frequency' => [
+            1 => 'Never',
+            2 => 'Rarely',
+            3 => 'Occasionally',
+            4 => 'Frequently',
+            5 => 'Constantly',
+        ],
+        'price_change' => [
+            1 => 'Decreased / no change',
+            2 => 'Up to 5%',
+            3 => '5-10%',
+            4 => '10-20%',
+            5 => 'More than 20%',
+        ],
+        'dependency' => [
+            1 => 'None (all local)',
+            2 => 'Low',
+            3 => 'Moderate',
+            4 => 'High',
+            5 => 'Almost fully imported',
+        ],
+    ],
+
     /*
-    | Models -> categories -> indicators (weights are placeholders, see top).
+    | Indicators from Table 1 (disruption) and Table 2 (cost) that are rated 1-5 on the form.
+    | Each is stored in risk_assessments.factor_ratings (JSON) and scored with ordinal().
+    | 'model' + 'category' say where the indicator is weighted (see 'models' below).
+    */
+    'factors' => [
+        // --- Disruption  ---
+        'planning_accuracy'        => ['label' => 'Planning accuracy',                 'scale' => 'quality',   'model' => 'disruption', 'category' => 'project_management'],
+        'coordination_level'       => ['label' => 'Coordination level',                'scale' => 'quality',   'model' => 'disruption', 'category' => 'project_management'],
+        'monitoring_quality'       => ['label' => 'Monitoring quality',                'scale' => 'quality',   'model' => 'disruption', 'category' => 'project_management'],
+
+        'skill_level'              => ['label' => 'Workforce skill level',             'scale' => 'quality',   'model' => 'disruption', 'category' => 'labor'],
+        'productivity_rate'        => ['label' => 'Labor productivity rate',           'scale' => 'quality',   'model' => 'disruption', 'category' => 'labor'],
+        'labor_turnover'           => ['label' => 'Labor turnover',                    'scale' => 'severity',  'model' => 'disruption', 'category' => 'labor'],
+
+        'supplier_reliability'     => ['label' => 'Supplier reliability',              'scale' => 'quality',   'model' => 'disruption', 'category' => 'material_supply'],
+        'material_availability'    => ['label' => 'Material availability',             'scale' => 'quality',   'model' => 'disruption', 'category' => 'material_supply'],
+        'procurement_efficiency'   => ['label' => 'Procurement efficiency',            'scale' => 'quality',   'model' => 'disruption', 'category' => 'material_supply'],
+
+        'payment_delays'           => ['label' => 'Payment delays',                    'scale' => 'frequency', 'model' => 'disruption', 'category' => 'financial'],
+        'cost_control'             => ['label' => 'Cost control',                      'scale' => 'quality',   'model' => 'disruption', 'category' => 'financial'],
+
+        'site_constraints'         => ['label' => 'Site constraints',                  'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],
+        'community_issues'         => ['label' => 'Community issues',                  'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],
+        'safety_risks'             => ['label' => 'Safety risks / incidents',          'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],
+
+        'lgu_interference'         => ['label' => 'LGU interference',                  'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],
+        'policy_changes'           => ['label' => 'Policy / regulatory changes',       'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],
+
+        // --- Cost overrun ---
+        'steel_cement_price_change' => ['label' => 'Steel / cement price change',      'scale' => 'price_change', 'model' => 'cost', 'category' => 'material_price'],
+        'import_dependency'        => ['label' => 'Import dependency of materials',    'scale' => 'dependency', 'model' => 'cost',       'category' => 'material_price'],
+        'inflation_impact'         => ['label' => 'Inflation impact',                  'scale' => 'severity',  'model' => 'cost',       'category' => 'material_price'],
+
+        'change_orders'            => ['label' => 'Frequency of change orders',        'scale' => 'frequency', 'model' => 'cost',       'category' => 'design_changes'],
+        'design_inconsistencies'   => ['label' => 'Design inconsistencies',            'scale' => 'frequency', 'model' => 'cost',       'category' => 'design_changes'],
+
+        'wage_increases'           => ['label' => 'Wage increases',                    'scale' => 'severity',  'model' => 'cost',       'category' => 'labor_costs'],
+        'overtime'                 => ['label' => 'Overtime',                          'scale' => 'frequency', 'model' => 'cost',       'category' => 'labor_costs'],
+        'subcontracted_labor_cost' => ['label' => 'Subcontracted labor costs',         'scale' => 'severity',  'model' => 'cost',       'category' => 'labor_costs'],
+
+        'equipment_breakdowns'     => ['label' => 'Equipment breakdowns',              'scale' => 'frequency', 'model' => 'cost',       'category' => 'equipment_logistics'],
+        'rental_costs'             => ['label' => 'Equipment rental costs',            'scale' => 'severity',  'model' => 'cost',       'category' => 'equipment_logistics'],
+        'transport_delays'         => ['label' => 'Transport / hauling delays',        'scale' => 'frequency', 'model' => 'cost',       'category' => 'equipment_logistics'],
+
+        'client_driven_changes'    => ['label' => 'Client-driven changes',             'scale' => 'frequency', 'model' => 'cost',       'category' => 'scope_adjustments'],
+
+        'tax_fee_changes'          => ['label' => 'Tax changes',                       'scale' => 'severity',  'model' => 'cost',       'category' => 'political_cost'],
+        'regulatory_fees'          => ['label' => 'Regulatory fees',                   'scale' => 'severity',  'model' => 'cost',       'category' => 'political_cost'],
+        'permit_expenses'          => ['label' => 'Permit-related expenses',           'scale' => 'severity',  'model' => 'cost',       'category' => 'political_cost'],
+    ],
+
+    /*
+    | Models -> categories -> indicators.
+    | WEIGHTS ARE PLACEHOLDERS: replace them with your RII / regression results
+    | (Risk Settings screen or seeder). Per category the weights sum to 1.0.
     | Category risk  = sum(indicator score x weight) / sum(weights)
     | Model risk     = sum(category risk x weight)  / sum(weights)
+    | Indicators left blank on the form are skipped and the remaining weights are renormalized.
     */
     'models' => [
 
@@ -69,47 +198,63 @@ return [
                     'label' => 'Project Management Practices',
                     'weight' => 0.25,
                     'indicators' => [
-                        'schedule_slippage'  => 0.35,
-                        'delays_encountered' => 0.25,
-                        'subcontractor'      => 0.25,
-                        'timeline_lag'       => 0.15,
+                        'schedule_slippage'  => 0.20,
+                        'delays_encountered' => 0.15,
+                        'subcontractor'      => 0.15,
+                        'timeline_lag'       => 0.10,
+                        'planning_accuracy'  => 0.15,
+                        'coordination_level' => 0.10,
+                        'monitoring_quality' => 0.15,
                     ],
                 ],
                 'labor' => [
                     'label' => 'Labor and Manpower Availability',
                     'weight' => 0.20,
                     'indicators' => [
-                        'workforce_shortage' => 1.0,
+                        'workforce_shortage' => 0.40,
+                        'skill_level'        => 0.20,
+                        'productivity_rate'  => 0.25,
+                        'labor_turnover'     => 0.15,
                     ],
                 ],
                 'material_supply' => [
                     'label' => 'Material Supply, Procurement & Equipment',
                     'weight' => 0.20,
                     'indicators' => [
-                        'delivery_status'       => 0.60,
-                        'equipment_unavailable' => 0.40,
+                        'delivery_status'        => 0.25,
+                        'equipment_unavailable'  => 0.15,
+                        'supplier_reliability'   => 0.20,
+                        'material_availability'  => 0.20,
+                        'procurement_efficiency' => 0.20,
                     ],
                 ],
                 'financial' => [
                     'label' => 'Financial Constraints',
                     'weight' => 0.15,
                     'indicators' => [
-                        'cash_flow'  => 0.55,
-                        'budget_gap' => 0.45,
+                        'cash_flow'      => 0.30,
+                        'budget_gap'     => 0.25,
+                        'payment_delays' => 0.25,
+                        'cost_control'   => 0.20,
                     ],
                 ],
                 'environmental' => [
                     'label' => 'Environmental and Social Factors',
                     'weight' => 0.10,
                     'indicators' => [
-                        'weather_delays' => 1.0,
+                        'weather_delays'   => 0.35,
+                        'site_constraints' => 0.20,
+                        'community_issues' => 0.25,
+                        'safety_risks'     => 0.20,
                     ],
                 ],
                 'political' => [
                     'label' => 'Political Interference & External Factors',
                     'weight' => 0.10,
                     'indicators' => [
-                        'permit_issues' => 1.0,
+                        'permit_issues'    => 0.40,
+                        'lgu_interference' => 0.35,
+                        'policy_changes'   => 0.25,
                     ],
                 ],
             ],
@@ -123,46 +268,60 @@ return [
                     'label' => 'Material Price Fluctuations',
                     'weight' => 0.30,
                     'indicators' => [
-                        'material_variance' => 1.0,
+                        'material_variance'         => 0.40,
+                        'steel_cement_price_change' => 0.30,
+                        'import_dependency'         => 0.15,
+                        'inflation_impact'          => 0.15,
                     ],
                 ],
                 'design_changes' => [
                     'label' => 'Design Changes and Variations',
                     'weight' => 0.20,
                     'indicators' => [
-                        'design_changes' => 1.0,
+                        'design_changes'         => 0.40,
+                        'change_orders'          => 0.35,
+                        'design_inconsistencies' => 0.25,
                     ],
                 ],
                 'labor_costs' => [
                     'label' => 'Labor Costs',
                     'weight' => 0.15,
                     'indicators' => [
-                        'labor_variance'     => 0.60,
-                        'workforce_shortage' => 0.40,
+                        'labor_variance'           => 0.35,
+                        'workforce_shortage'       => 0.20,
+                        'wage_increases'           => 0.20,
+                        'overtime'                 => 0.15,
+                        'subcontracted_labor_cost' => 0.10,
                     ],
                 ],
                 'equipment_logistics' => [
                     'label' => 'Equipment and Logistics Costs',
                     'weight' => 0.15,
                     'indicators' => [
-                        'equipment_variance'    => 0.50,
-                        'delivery_status'       => 0.30,
-                        'equipment_unavailable' => 0.20,
+                        'equipment_variance'    => 0.30,
+                        'delivery_status'       => 0.15,
+                        'equipment_unavailable' => 0.10,
+                        'equipment_breakdowns'  => 0.20,
+                        'rental_costs'          => 0.10,
+                        'transport_delays'      => 0.15,
                     ],
                 ],
                 'scope_adjustments' => [
                     'label' => 'Project Scope Adjustments',
                     'weight' => 0.10,
                     'indicators' => [
-                        'scope_adjustments' => 0.60,
-                        'budget_gap'        => 0.40,
+                        'scope_adjustments'     => 0.40,
+                        'client_driven_changes' => 0.35,
+                        'budget_gap'            => 0.25,
                     ],
                 ],
                 'political_cost' => [
                     'label' => 'Political & External Cost Factors',
                     'weight' => 0.10,
                     'indicators' => [
-                        'permit_issues' => 1.0,
+                        'tax_fee_changes'  => 0.35,
+                        'regulatory_fees'  => 0.30,
+                        'permit_expenses'  => 0.35,
                     ],
                 ],
             ],

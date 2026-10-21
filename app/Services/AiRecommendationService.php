@@ -39,8 +39,6 @@ class AiRecommendationService
         // fatal error if the API is slow. Give this step its own allowance beyond the HTTP timeout.
         @set_time_limit((int) config('risk.ai.timeout') + 30);
 
-        $startedAt = microtime(true);
-
         try {
             $feedback = $this->requestFeedback($assessment, $provider);
 
@@ -143,12 +141,13 @@ class AiRecommendationService
         return <<<'PROMPT'
             You are a construction risk advisor for housing and infrastructure projects in Laguna Province, Philippines (CALABARZON).
 
-            You are given the output of a Predictive Risk Assessment System: risk scores (0-100%), risk levels, per-category breakdowns, project inputs, and the system's own rule-based recommendations.
+            You are given the output of a Predictive Risk Assessment System: risk scores (0-100%), risk levels, per-category breakdowns, project inputs, detailed factor ratings (1 = lowest risk, 5 = highest risk, shown as text), and the system's own rule-based recommendations.
 
             Rules:
             - The scores, levels and system recommendations are final. Do NOT recompute, change, or contradict them.
-            - Explain in plain language what is driving the risk, referring to the highest-scoring categories.
+            - Explain in plain language what is driving the risk, referring to the highest-scoring categories and the worst-rated factors.
             - Add practical, project-specific suggestions that go BEYOND the system recommendations (do not just repeat them).
+            - Factors that are missing were not provided; do not assume anything about them.
             - Keep each item to one or two sentences. Do not invent facts that are not in the data.
 
             Reply ONLY with a JSON object in exactly this shape:
@@ -159,11 +158,16 @@ class AiRecommendationService
     /** Only what the model needs. Names of people, firms and exact location are left out on purpose. */
     protected function context(RiskAssessment $a): array
     {
-        $trim = fn(array $categories) => collect($categories)->map(fn($c) => [
-            'category' => $c['label'],
-            'risk_percent' => $c['score'],
-            'level' => $c['level'],
-        ])->values()->all();
+        $trim = fn(array $categories) => collect($categories)
+            ->reject(fn($c) => ! empty($c['no_data']))
+            ->map(fn($c) => [
+                'category' => $c['label'],
+                'risk_percent' => $c['score'],
+                'level' => $c['level'],
+            ])->values()->all();
+
+        // Optional variances are null when the user did not provide them (not "0%").
+        $pct = fn($v) => $v === null ? null : (float) $v;
 
         return [
             'project_type' => config("risk.options.project_type.{$a->project_type}", $a->project_type),
@@ -180,9 +184,9 @@ class AiRecommendationService
                 'budget_utilized_percent'     => (float) $a->budget_utilized,
                 'delays_encountered'          => $a->delays_count,
                 'weather_delay_days'          => $a->weather_delay_days,
-                'material_cost_variance_percent' => (float) $a->material_cost_variance,
-                'labor_cost_variance_percent'    => (float) $a->labor_cost_variance,
-                'equipment_cost_variance_percent' => (float) $a->equipment_cost_variance,
+                'material_cost_variance_percent'  => $pct($a->material_cost_variance),
+                'labor_cost_variance_percent'     => $pct($a->labor_cost_variance),
+                'equipment_cost_variance_percent' => $pct($a->equipment_cost_variance),
                 'workforce_required'          => $a->required_workforce,
                 'workforce_available'         => $a->available_workforce,
                 'equipment_availability_percent' => (float) $a->equipment_availability,
@@ -193,6 +197,8 @@ class AiRecommendationService
                 'subcontractor_performance'   => config("risk.options.subcontractor_performance.{$a->subcontractor_performance}"),
                 'cash_flow'                   => config("risk.options.cash_flow_status.{$a->cash_flow_status}"),
             ],
+            // Table 1 / Table 2 factor ratings, as readable text (only the answered ones).
+            'factor_ratings' => $this->factorRatings($a),
             'system_recommendations' => collect($a->recommendations)->map(fn($r) => [
                 'category' => $r['category'],
                 'severity' => $r['severity'],
@@ -201,9 +207,24 @@ class AiRecommendationService
         ];
     }
 
+    protected function factorRatings(RiskAssessment $a): array
+    {
+        $ratings = $a->factor_ratings ?? [];
+        $out     = [];
+
+        foreach (config('risk.factors', []) as $key => $factor) {
+            if (! isset($ratings[$key])) {
+                continue;
+            }
+
+            $out[$factor['label']] = config("risk.scales.{$factor['scale']}.{$ratings[$key]}", (string) $ratings[$key]);
+        }
+
+        return $out;
+    }
+
     protected function parse(string $text): array
     {
-        // Models occasionally wrap JSON in code fences even in JSON mode.
         $text = trim(preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim($text)));
 
         $data = json_decode($text, true, 512, JSON_THROW_ON_ERROR);
