@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\RiskAssessment;
+use App\Models\RiskCap;
 use App\Models\RiskLevel;
 use App\Models\RiskRecommendation;
 use App\Models\RiskSetting;
@@ -117,7 +118,7 @@ class RiskAssessmentService
     // Within-factor normalization (every indicator -> 0..100)
     protected function computeIndicators(array $d): array
     {
-        $caps = config('risk.caps');
+        $caps = RiskCap::resolved();
 
         $elapsed = $this->elapsedTimePercent($d['start_date'], $d['target_completion_date']);
 

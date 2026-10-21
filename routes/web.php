@@ -12,6 +12,7 @@ use App\Http\Controllers\RiskAssessmentController;
 use App\Http\Controllers\RiskSettingController;
 use App\Http\Controllers\RiskRecommendationController;
 use App\Http\Controllers\RiskLevelController;
+use App\Http\Controllers\RiskCapController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
 
@@ -88,6 +89,16 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
         Route::put('/update/{id}', 'update')->name('update');
         Route::delete('/delete/{id}', 'delete')->name('delete');
     });
+
+    Route::prefix('/risk-caps')->name('risk-caps.')->controller(RiskCapController::class)->group(function () {
+        Route::get('/', [RiskCapController::class, 'index'])->name('index');
+        Route::get('/{id}/edit', [RiskCapController::class, 'edit'])->name('edit');
+        Route::put('/update/{id}', [RiskCapController::class, 'update'])->name('update');
+    });
+
+    // Route::get('/risk-caps', [RiskCapController::class, 'index'])->name('risk-caps.index');
+    // Route::get('/risk-caps/{id}/edit', [RiskCapController::class, 'edit'])->name('risk-caps.edit');
+    // Route::put('/risk-caps/{cap}', [RiskCapController::class, 'update'])->name('risk-caps.update');
 });
 
 

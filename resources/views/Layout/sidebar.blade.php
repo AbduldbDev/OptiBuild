@@ -60,6 +60,12 @@
                     'allowed_types' => ['admin', 'user'],
                 ],
                 [
+                    'path' => '/risk-caps',
+                    'label' => 'Risk Caps',
+                    'icon' => 'fa-solid fa-gear',
+                    'allowed_types' => ['admin', 'user'],
+                ],
+                [
                     'path' => '/users',
                     'label' => 'User Management',
                     'icon' => 'fa-solid fa-users',
