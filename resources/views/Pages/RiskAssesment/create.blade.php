@@ -29,7 +29,6 @@
                     <x-form.select name="project_type" label="Project Type" required placeholder="Select project type"
                         :options="config('risk.options.project_type')" />
 
-                    {{-- Study scope is Laguna only: dropdown of Laguna cities / municipalities --}}
                     <x-form.select name="project_location" label="Project Location" required
                         placeholder="Select city / municipality" :options="$municipalities" />
 
@@ -38,7 +37,6 @@
 
                     <x-form.input name="target_completion_date" type="date" label="Target Completion Date" required />
 
-                    {{-- Optional: when blank the system uses today's date --}}
                     <x-form.input name="assessment_date" type="date" label="Assessment Date"
                         max="{{ now()->toDateString() }}"
                         hint="The date the progress figures below are as of. Leave blank to use today." />
@@ -133,7 +131,7 @@
                 </div>
             </section>
 
-            {{-- DISRUPTION + COST RISK FACTORS (Table 1 / Table 2), generated from config('risk.factors') --}}
+            {{-- DISRUPTION + COST RISK FACTORS --}}
             @include('Pages.RiskAssesment._factor-fields')
 
             <hr class="border-border/60">

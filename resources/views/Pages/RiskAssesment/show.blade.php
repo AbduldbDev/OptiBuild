@@ -148,44 +148,43 @@
     // Table 1 / Table 2 indicators rated on the form (empty for older assessments).
     $ratings = $assessment->factor_ratings ?? [];
 
-    // Optional variances are NULL when the user didn't provide them.
-$fmtVar = fn($v) => $v === null ? 'Not provided' : ($v > 0 ? '+' : '') . $fmt((float) $v) . '%';
+    $fmtVar = fn($v) => $v === null ? 'Not provided' : ($v > 0 ? '+' : '') . $fmt((float) $v) . '%';
 
-// The scale (lowest band first) comes from the Risk Levels module, not from fixed names.
-$scale = \App\Models\RiskLevel::resolved();
-$levels = array_column($scale, 'label');
+    // The scale (lowest band first) comes from the Risk Levels module, not from fixed names.
+    $scale = \App\Models\RiskLevel::resolved();
+    $levels = array_column($scale, 'label');
 
-// Current level = the one saved with this assessment. If it was renamed or deleted since,
-// place the saved score on the current scale instead of breaking the page.
-$level = $assessment->overall_level;
-if (!in_array($level, $levels, true)) {
-    $level =
-        collect($scale)->first(fn($l) => (float) $assessment->overall_risk <= $l['max'])['label'] ?? end($levels);
-}
+    // Current level = the one saved with this assessment. If it was renamed or deleted since,
+    // place the saved score on the current scale instead of breaking the page.
+    $level = $assessment->overall_level;
+    if (!in_array($level, $levels, true)) {
+        $level =
+            collect($scale)->first(fn($l) => (float) $assessment->overall_risk <= $l['max'])['label'] ?? end($levels);
+    }
 
-$index = array_search($level, $levels, true);
-$step = $index + 1;
-$ratio = count($levels) > 1 ? $index / (count($levels) - 1) : 0; // 0 = lowest band, 1 = highest
-$iconIdx = (int) round($ratio * 4); // picks one of the 5 icons below by position on the scale
+    $index = array_search($level, $levels, true);
+    $step = $index + 1;
+    $ratio = count($levels) > 1 ? $index / (count($levels) - 1) : 0; // 0 = lowest band, 1 = highest
+    $iconIdx = (int) round($ratio * 4); // picks one of the 5 icons below by position on the scale
 
-$p = $palette[$colorFor($level)] ?? $palette['gray'];
-$theme = [
-    'bar' => $p['dot'],
-    'soft' => $p['soft'],
-    'text' => $p['text'],
-    'ring' => $p['ring'],
-];
+    $p = $palette[$colorFor($level)] ?? $palette['gray'];
+    $theme = [
+        'bar' => $p['dot'],
+        'soft' => $p['soft'],
+        'text' => $p['text'],
+        'ring' => $p['ring'],
+    ];
 
-$icons = [
-    'Very Low' => '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
-    'Low' =>
-        '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
-    'Moderate' =>
-        '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
-    'High' =>
-        '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
-    'Very High' =>
-        '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+    $icons = [
+        'Very Low' => '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+        'Low' =>
+            '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+        'Moderate' =>
+            '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        'High' =>
+            '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+        'Very High' =>
+            '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
     ];
 
     $urgent = $ratio >= 0.75;

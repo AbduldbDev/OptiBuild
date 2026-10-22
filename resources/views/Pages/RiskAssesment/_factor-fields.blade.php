@@ -1,9 +1,3 @@
-{{--
-    Table 1 / Table 2 indicators, generated from config('risk.factors').
-    Include inside the create form, after "Resource Availability":
-        @include('Pages.RiskAssesment._factor-fields')
-    Field names are flat (factor_<key>) so old() and validation errors work with x-form.select.
---}}
 @php
     $sections = [
         'disruption' => [
