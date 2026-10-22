@@ -26,14 +26,14 @@ class RiskSettingController extends Controller
         return view('Pages.RiskSettings.edit', $data);
     }
 
-    public function update(Request $request)
+    public function update(Store $request)
     {
         try {
             $this->service->update($request->validated());
 
             return redirect()->route('risk-settings.edit')->with('success', 'Risk settings updated. The new version is now active.');
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 

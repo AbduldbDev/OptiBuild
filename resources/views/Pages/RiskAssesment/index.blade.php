@@ -97,8 +97,9 @@
 
                     <td class="px-4 py-4">
                         <span
-                            class="px-3 py-1 rounded-full bg-surface-container text-text-primary font-caption text-caption font-semibold">
-                            {{ Str::title($item->project_type) }}
+                            class="px-3 py-1 rounded-full text-nowrap bg-surface-container text-text-primary font-caption text-caption font-semibold">
+                            {{ Str::title(str_replace('_', ' ', $item->project_type)) }}
+
                         </span>
                     </td>
 
