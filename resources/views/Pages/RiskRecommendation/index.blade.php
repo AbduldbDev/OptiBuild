@@ -20,7 +20,7 @@
         <div class="flex flex-col gap-space-sm">
             <x-page-title title="Recommendations"
                 subtitle="Changes apply to new assessments only. Saved assessments keep their original recommendations. If no active recommendation exists for a severity, no suggested action is shown."
-                button-text="Add recommendation" button-route="risk-recommendations.create" />
+                button-text="Add recommendation" button-route="risk-recommendations.create" :access="['admin']" />
         </div>
 
         <x-sortable-table :columns="$columns" :per-page="10" search-placeholder="Search recommendation…"

@@ -17,7 +17,7 @@
         <div class="flex flex-col gap-space-sm">
             <x-page-title url="/contractor" title="Contractor Management" back="false"
                 subtitle="Manage contractor records, business information and contact details"
-                button-text="Add New Contractor" button-route="contractor.create" />
+                button-text="Add New Contractor" button-route="contractor.create" :access="['admin']" />
         </div>
 
         <x-sortable-table :columns="$columns" :per-page="10" search-placeholder="Search contractor..."
@@ -137,13 +137,13 @@
                                 <i class="fa-solid fa-eye text-[13px]"></i>
                             </a>
 
-
-                            <a href="{{ url('/contractor/' . $item->id . '/edit') }}" title="Edit"
-                                aria-label="Edit {{ $item->name }}"
-                                class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-surface hover:bg-risk-moderate-tint text-risk-moderate shadow-sm transition-colors">
-                                <i class="fa-solid fa-pen-to-square text-[13px]"></i>
-                            </a>
                             @if (Auth::user()->user_type === 'admin')
+                                <a href="{{ url('/contractor/' . $item->id . '/edit') }}" title="Edit"
+                                    aria-label="Edit {{ $item->name }}"
+                                    class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-surface hover:bg-risk-moderate-tint text-risk-moderate shadow-sm transition-colors">
+                                    <i class="fa-solid fa-pen-to-square text-[13px]"></i>
+                                </a>
+
                                 <x-alert.delete-confirmation :action="url('/contractor/delete/' . $item->id)" :name="$item->business_name"
                                     title="Delete contractor?" />
                             @endif

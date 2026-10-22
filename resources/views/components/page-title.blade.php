@@ -6,6 +6,7 @@
     'buttonText' => null,
     'buttonRoute' => null,
     'buttonParams' => [],
+    'access' => [],
 ])
 
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
@@ -32,12 +33,14 @@
 
 
     @if ($buttonText && $buttonRoute)
-        <a href="{{ route($buttonRoute, $buttonParams) }}"
-            class="group flex items-center justify-center shrink-0 h-10 gap-space-sm sm:h-11 px-space-lg rounded-full bg-linear-to-r from-primary-container via-primary-light to-primary-container text-on-primary font-label-md text-label-md shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.99] transition-all w-full sm:w-auto"
-            type="button">
-            <span
-                class="material-symbols-outlined text-[20px] transition-transform group-hover:rotate-90">add_circle</span>
-            <span>{{ Str::title($buttonText) }}</span>
-        </a>
+        @if (Auth::check() && in_array(Auth::user()->user_type, $access))
+            <a href="{{ route($buttonRoute, $buttonParams) }}"
+                class="group flex items-center justify-center shrink-0 h-10 gap-space-sm sm:h-11 px-space-lg rounded-full bg-linear-to-r from-primary-container via-primary-light to-primary-container text-on-primary font-label-md text-label-md shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.99] transition-all w-full sm:w-auto"
+                type="button">
+                <span
+                    class="material-symbols-outlined text-[20px] transition-transform group-hover:rotate-90">add_circle</span>
+                <span>{{ Str::title($buttonText) }}</span>
+            </a>
+        @endif
     @endif
 </div>

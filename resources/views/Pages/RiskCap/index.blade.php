@@ -13,7 +13,8 @@
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
             <x-page-title title="Risk Caps"
-                subtitle="The value at or above which an indicator counts as 100% risk. Lower caps make the system more sensitive." />
+                subtitle="The value at or above which an indicator counts as 100% risk. Lower caps make the system more sensitive."
+                :access="['admin']" />
         </div>
 
         <x-sortable-table :columns="$columns" :per-page="10" search-placeholder="Search parameter…"

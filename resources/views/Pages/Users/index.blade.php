@@ -21,7 +21,7 @@
         <div class="flex flex-col gap-space-sm">
             <x-page-title url="/users" title="User Management" back="false"
                 subtitle="Manage existing user accounts and update their access levels and roles." button-text="Add New User"
-                button-route="users.create" />
+                button-route="users.create" :access="['admin']" />
         </div>
 
         <x-sortable-table :columns="$columns" :per-page="10" search-placeholder="Search users…"

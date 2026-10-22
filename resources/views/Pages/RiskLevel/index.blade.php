@@ -25,7 +25,7 @@
         <div class="flex flex-col gap-space-sm">
             <x-page-title title="Risk Levels"
                 subtitle="The risk interpretation scale. A risk score belongs to the first level whose upper limit it does not exceed."
-                button-text="Add Risk Level" button-route="risk-levels.create" />
+                button-text="Add Risk Level" button-route="risk-levels.create" :access="['admin']" />
         </div>
 
         <x-sortable-table :columns="$columns" :per-page="10" search-placeholder="Search risk level…"

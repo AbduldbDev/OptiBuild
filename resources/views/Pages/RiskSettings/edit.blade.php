@@ -5,7 +5,7 @@
         <div class="flex flex-col gap-space-sm">
             <x-page-title url="/settings" title="Risk Model Settings"
                 subtitle="Update the regression and scoring parameters. Every save creates a new version, and the latest version is always used for new assessments."
-                button-text="Edit category & indicator weights" button-route="risk-settings.weights.edit" />
+                button-text="Edit category & indicator weights" button-route="risk-settings.weights.edit" :access="['admin']" />
         </div>
 
         <form method="POST" action="{{ route('risk-settings.update') }}"
