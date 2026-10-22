@@ -4,6 +4,7 @@ namespace App\Http\Requests\Contractor;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class Store extends FormRequest
 {
@@ -28,6 +29,9 @@ class Store extends FormRequest
             'contractor_classification' => ['required', 'string'],
             'services_offered' => ['required', 'string'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'pcab_license_number' => ['nullable', 'string', 'max:255', Rule::unique('contractors', 'pcab_license_number')],
+            'license_issued_at' => ['nullable', 'date'],
+            'license_expires_at' => ['nullable', 'date', 'after_or_equal:license_issued_at',],
             'contact_person' => ['nullable', 'string', 'max:255'],
             'position' => ['nullable', 'string', 'max:255',],
             'contact_number' => ['nullable', 'string', 'min:10', 'max:12'],

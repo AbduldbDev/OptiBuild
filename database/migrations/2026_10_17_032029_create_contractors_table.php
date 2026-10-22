@@ -18,6 +18,12 @@ return new class extends Migration
             $table->string('contractor_classification');
             $table->string('services_offered');
             $table->string('logo')->nullable();
+
+            $table->string('pcab_license_number')->nullable()->unique();
+            $table->enum('pcab_status', ['active', 'expired', 'suspended',])->default('active');
+            $table->date('license_issued_at')->nullable();
+            $table->date('license_expires_at')->nullable();
+
             $table->string('contact_person')->nullable();
             $table->string('position')->nullable();
             $table->string('contact_number')->nullable();

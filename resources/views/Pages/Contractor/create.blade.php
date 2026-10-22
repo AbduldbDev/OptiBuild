@@ -41,14 +41,15 @@
 
                 <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
                     <x-form.input name="business_name" label="Business Name" required autocomplete="organization"
-                        placeholder="Enter registered business name" wrapper-class="sm:col-span-2" />
+                        maxlength="255" placeholder="Enter registered business name" wrapper-class="sm:col-span-2" />
 
-                    <x-form.textarea name="description" label="Business Description" type="text"
+                    <x-form.textarea name="description" label="Business Description" required
                         placeholder="Brief description of the business" wrapper-class="sm:col-span-2" />
 
-                    <x-form.input name="website" type="url" label="Website" placeholder="https://example.com" />
+                    <x-form.input name="website" type="url" label="Website" maxlength="255"
+                        placeholder="https://example.com" />
 
-                    <x-form.input name="email" type="email" label="Business Email" autocomplete="email"
+                    <x-form.input name="email" type="email" label="Business Email" autocomplete="email" maxlength="255"
                         placeholder="company@example.com" />
                 </div>
             </section>
@@ -71,24 +72,46 @@
 
             <hr class="border-border/60">
 
+            {{-- PCAB LICENSE (all optional) --}}
+            <section class="flex flex-col gap-space-md">
+                <x-ui.panel-title title="PCAB License"
+                    subtitle="Philippine Contractors Accreditation Board license details, if available."
+                    icon="fa-solid fa-id-card" />
+
+                <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
+                    <x-form.input name="pcab_license_number" label="PCAB License Number" maxlength="255"
+                        placeholder="Enter license number" wrapper-class="sm:col-span-2" />
+
+                    <x-form.input name="license_issued_at" type="date" label="License Issued Date" />
+
+                    <x-form.input name="license_expires_at" type="date" label="License Expiry Date"
+                        hint="Must be on or after the issued date." />
+                </div>
+            </section>
+
+            <hr class="border-border/60">
+
             <section class="flex flex-col gap-space-md">
                 <x-ui.panel-title title="Contact Information"
                     subtitle="Provide the primary contact person and communication details."
                     icon="fa-solid fa-address-book" />
 
                 <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
-                    <x-form.input name="contact_person" label="Contact Person" autocomplete="name"
+                    <x-form.input name="contact_person" label="Contact Person" autocomplete="name" maxlength="255"
                         placeholder="Full name of representative" />
 
-                    <x-form.input name="position" label="Position" placeholder="e.g. Owner, Project Manager" />
+                    <x-form.input name="position" label="Position" maxlength="255"
+                        placeholder="e.g. Owner, Project Manager" />
 
+                    {{-- rules: 10-12 characters, so no spaces or dashes --}}
                     <x-form.input name="contact_number" type="tel" label="Contact Number" autocomplete="tel"
-                        placeholder="e.g. 09XX XXX XXXX" />
+                        minlength="10" maxlength="12" hint="10 to 12 digits, no spaces or dashes."
+                        placeholder="e.g. 09123456789" />
 
-                    <x-form.input name="facebook" type="url" label="Facebook Page"
+                    <x-form.input name="facebook" type="url" label="Facebook Page" maxlength="255"
                         placeholder="https://facebook.com/yourpage" />
 
-                    <x-form.input name="instagram" type="url" label="Instagram Profile"
+                    <x-form.input name="instagram" type="url" label="Instagram Profile" maxlength="255"
                         placeholder="https://instagram.com/yourprofile" />
                 </div>
             </section>
@@ -105,12 +128,14 @@
 
                     <x-form.input name="province" label="Province" :value="'Laguna'" />
 
-                    <x-form.input name="city" label="City / Municipality" required
+                    {{-- city is nullable in the rules, so it is no longer marked required here --}}
+                    <x-form.input name="city" label="City / Municipality" maxlength="255"
                         placeholder="Enter city or municipality" />
 
-                    <x-form.input name="barangay" label="Barangay" placeholder="Enter barangay" />
+                    <x-form.input name="barangay" label="Barangay" maxlength="255" placeholder="Enter barangay" />
 
-                    <x-form.input name="street" label="Street / Building / Unit" placeholder="Enter street address" />
+                    <x-form.input name="street" label="Street / Building / Unit" maxlength="255"
+                        placeholder="Enter street address" />
                 </div>
             </section>
 

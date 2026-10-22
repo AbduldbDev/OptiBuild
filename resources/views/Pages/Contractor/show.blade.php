@@ -99,11 +99,31 @@
                     icon="fa-solid fa-helmet-safety" />
 
                 <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
-                    <x-form.select name="contractor_classification" label="Contractor Classification" disabled
-                        placeholder="—" value="{{ $details->contractor_classification }}" />
+                    <x-form.input name="contractor_classification" label="Contractor Classification" readonly
+                        value="{{ $details->contractor_classification }}" />
 
-                    <x-form.input name="services_offered" label="Services Offered" readonly placeholder="—"
+                    <x-form.input name="services_offered" label="Services Offered" readonly
                         value="{{ $details->services_offered }}" />
+                </div>
+            </section>
+
+            <hr class="border-border/60">
+
+            {{-- PCAB LICENSE (all optional) --}}
+            <section class="flex flex-col gap-space-md">
+                <x-ui.panel-title title="PCAB License"
+                    subtitle="Philippine Contractors Accreditation Board license details, if available."
+                    icon="fa-solid fa-id-card" />
+
+                <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
+                    <x-form.input name="pcab_license_number" label="PCAB License Number" placeholder="Enter license number"
+                        wrapper-class="sm:col-span-2" value="{{ $details->pcab_license_number }}" readonly />
+
+                    <x-form.input name="license_issued_at" type="date" label="License Issued Date"
+                        value="{{ $details->license_issued_at }}" readonly />
+
+                    <x-form.input name="license_expires_at" type="date" label="License Expiry Date"
+                        value="{{ $details->license_expires_at }}" readonly />
                 </div>
             </section>
 

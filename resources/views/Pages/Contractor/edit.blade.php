@@ -78,6 +78,28 @@
 
             <hr class="border-border/60">
 
+            {{-- PCAB LICENSE (all optional) --}}
+            <section class="flex flex-col gap-space-md">
+                <x-ui.panel-title title="PCAB License"
+                    subtitle="Philippine Contractors Accreditation Board license details, if available."
+                    icon="fa-solid fa-id-card" />
+
+                <div class="grid grid-cols-1 gap-space-md sm:grid-cols-2">
+                    <x-form.input name="pcab_license_number" label="PCAB License Number" maxlength="255"
+                        placeholder="Enter license number" wrapper-class="sm:col-span-2"
+                        value="{{ old('pcab_license_number', $details->pcab_license_number) }}" />
+
+                    <x-form.input name="license_issued_at" type="date" label="License Issued Date"
+                        value="{{ old('license_issued_at', $details->license_issued_at) }}" />
+
+                    <x-form.input name="license_expires_at" type="date" label="License Expiry Date"
+                        hint="Must be on or after the issued date."
+                        value="{{ old('license_expires_at', $details->license_expires_at) }}" />
+                </div>
+            </section>
+
+            <hr class="border-border/60">
+
             <section class="flex flex-col gap-space-md">
                 <x-ui.panel-title title="Contact Information"
                     subtitle="Provide the primary contact person and communication details."
