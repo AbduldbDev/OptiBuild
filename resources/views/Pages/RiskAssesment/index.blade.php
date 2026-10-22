@@ -65,7 +65,7 @@
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
             <x-page-title title="Risk Assessment" subtitle="History of project disruption and cost overrun risk assessments."
-                button-text="Start New Assessments" button-route="risk-assessment.create" :access="['user']" />
+                button-text="Start New Assessments" button-route="risk-assessment.create" :access="['user', 'admin']" />
         </div>
 
         <x-sortable-table :columns="$columns" :per-page="10" search-placeholder="Search assessment..."
