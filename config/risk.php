@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'scope_years' => ['from' => 2021, 'to' => 2026],
+
     'options' => [
         'project_type' => [
             'housing'         => 'Housing',
@@ -87,9 +89,6 @@ return [
         'Victoria',
     ],
 
-
-    'scope_years' => ['from' => 2021, 'to' => 2026],
-
     'scales' => [
         'quality' => [
             1 => 'Excellent',
@@ -128,11 +127,6 @@ return [
         ],
     ],
 
-    /*
-    | Indicators from Table 1 (disruption) and Table 2 (cost) that are rated 1-5 on the form.
-    | Each is stored in risk_assessments.factor_ratings (JSON) and scored with ordinal().
-    | 'model' + 'category' say where the indicator is weighted (see 'models' below).
-    */
     'factors' => [
         // --- Disruption  ---
         'planning_accuracy'        => ['label' => 'Planning accuracy',                 'scale' => 'quality',   'model' => 'disruption', 'category' => 'project_management'],
@@ -180,13 +174,10 @@ return [
         'permit_expenses'          => ['label' => 'Permit-related expenses',           'scale' => 'severity',  'model' => 'cost',       'category' => 'political_cost'],
     ],
 
-    /*
-    | Models -> categories -> indicators.
-    | WEIGHTS ARE PLACEHOLDERS: replace them with your RII / regression results
-    | (Risk Settings screen or seeder). Per category the weights sum to 1.0.
+    /*.
+    | Per category the weights sum to 1.0
     | Category risk  = sum(indicator score x weight) / sum(weights)
     | Model risk     = sum(category risk x weight)  / sum(weights)
-    | Indicators left blank on the form are skipped and the remaining weights are renormalized.
     */
     'models' => [
 

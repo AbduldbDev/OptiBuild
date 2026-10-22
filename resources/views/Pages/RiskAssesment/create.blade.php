@@ -46,8 +46,8 @@
                     <x-form.input name="total_budget" type="number" step="0.01" min="1"
                         label="Total Budget (PHP)" required placeholder="e.g. 25000000" />
 
-                    <x-form.select name="contractor_id" label="Contractor" required placeholder="Select contractor"
-                        :options="$contractors" />
+                    <x-form.input name="contractor" type="text" label="Contractor" required
+                        placeholder="e.g. Builder group" />
 
                     <x-form.input name="project_manager" label="Project Manager" required
                         placeholder="Full name of project manager" />

@@ -47,7 +47,7 @@ class Store extends FormRequest
             'target_completion_date' => ['required', 'date', 'after:start_date'],
             'assessment_date'        => ['required', 'date', 'after_or_equal:start_date', 'before_or_equal:today'],
             'total_budget'           => ['required', 'numeric', 'min:1'],
-            'contractor_id'          => ['required', 'exists:contractors,id'],
+            'contractor'             => ['required', 'string', 'max:255'],
             'project_manager'        => ['required', 'string', 'max:255'],
 
             // Progress & budget status

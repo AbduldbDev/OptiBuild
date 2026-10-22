@@ -20,7 +20,7 @@ return new class extends Migration
             $table->date('target_completion_date');
             $table->decimal('total_budget', 15, 2);
             $table->string('project_location');
-            $table->foreignId('contractor_id')->nullable()->constrained('contractors')->nullOnDelete();
+            $table->string('contractor');
             $table->string('project_manager');
 
             // Progress & budget status

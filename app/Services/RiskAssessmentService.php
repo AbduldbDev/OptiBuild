@@ -50,7 +50,7 @@ class RiskAssessmentService
                 'assessment_date'        => $data['assessment_date'] ?? now()->toDateString(),
                 'total_budget'           => $data['total_budget'],
                 'project_location'       => $data['project_location'],
-                'contractor_id'          => $data['contractor_id'],
+                'contractor'             => $data['contractor'],
                 'project_manager'        => $data['project_manager'],
 
                 'planned_completion'      => $data['planned_completion'],

@@ -123,7 +123,7 @@
     $overview = [
         'Project Type' => $opt('project_type', $assessment->project_type),
         'Location' => $assessment->project_location ?: '—',
-        'Contractor' => $assessment->contractor?->business_name ?? '—',
+        'Contractor' => $assessment->contractor ?? '—',
         'Project Manager' => $assessment->project_manager ?: '—',
     ];
 
