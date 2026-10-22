@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\RiskAssesment\Store;
 use App\Models\Contractor;
 use App\Models\RiskAssessment;
+use App\Models\RiskLevel;
 use App\Services\RiskAssessmentService;
 use App\Services\AiRecommendationService;
 use Illuminate\Http\Request;
@@ -18,9 +19,16 @@ class RiskAssessmentController extends Controller
 
     public function index()
     {
-        $items = RiskAssessment::with('contractor')->latest()->paginate(10);
+        $items = RiskAssessment::with('contractor')
+            ->latest()
+            ->paginate(10);
 
-        return view('Pages.RiskAssesment.index', compact('items'));
+        $riskColors = RiskLevel::colorMap();
+
+        return view('Pages.RiskAssesment.index', compact(
+            'items',
+            'riskColors'
+        ));
     }
 
     public function create()
