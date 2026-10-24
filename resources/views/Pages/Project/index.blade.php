@@ -75,12 +75,14 @@
                     <td class="px-6 py-4">
                         <div class="flex flex-col">
                             <span
-                                class="font-label-md text-label-md text-text-primary font-bold transition-colors group-hover:text-primary-light">
+                                class="font-label-md text-label-md text-text-primary font-bold group-hover:text-primary-light transition-colors">
                                 {{ $item->name }}
                             </span>
 
-                            <span class="font-caption text-caption text-text-muted mt-0.5 flex items-center gap-1">
-                                <i class="fa-solid fa-location-dot text-[12px]" aria-hidden="true"></i>
+                            <span class="font-caption text-caption text-text-muted mt-0.5 flex items-center -ml-1">
+                                <span class="material-symbols-outlined !text-[16px]">
+                                    pin_drop
+                                </span>
 
                                 {{ $item->location ?: 'Location not specified' }}
                             </span>

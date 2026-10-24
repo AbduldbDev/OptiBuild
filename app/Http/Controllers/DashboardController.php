@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\RiskAssessment;
+use App\Models\RiskLevel;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -19,6 +20,9 @@ class DashboardController extends Controller
 
     public function dashboard()
     {
-        return view('Pages.dashboard');
+        $items = RiskAssessment::where('user_id', Auth::id())->latest()->limit(5)->get();
+        $riskColors = RiskLevel::colorMap();
+
+        return view('Pages.dashboard', compact('items', 'riskColors'));
     }
 }
