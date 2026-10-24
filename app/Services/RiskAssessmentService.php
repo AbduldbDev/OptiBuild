@@ -43,6 +43,7 @@ class RiskAssessmentService
             return RiskAssessment::create([
                 'user_id' => $userId,
 
+                'project_id'           => $data['project_id'],
                 'project_name'           => $data['project_name'],
                 'project_type'           => $data['project_type'],
                 'start_date'             => $data['start_date'],
@@ -73,7 +74,7 @@ class RiskAssessmentService
                 'subcontractor_performance' => $data['subcontractor_performance'],
                 'cash_flow_status'          => $data['cash_flow_status'],
 
-                // Table 1 / Table 2 indicators rated 1-5 (only the answered ones are kept)
+                // indicators rated 1-5 (only the answered ones are kept)
                 'factor_ratings' => $this->cleanFactors($data['factors'] ?? []),
 
                 'disruption_risk'    => $result['disruption']['score'],

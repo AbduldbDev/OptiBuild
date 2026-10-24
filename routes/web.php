@@ -13,6 +13,8 @@ use App\Http\Controllers\RiskSettingController;
 use App\Http\Controllers\RiskRecommendationController;
 use App\Http\Controllers\RiskLevelController;
 use App\Http\Controllers\RiskCapController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SettingController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
 
@@ -47,18 +49,46 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
     });
 
     Route::prefix('/risk-assessment')->name('risk-assessment.')->controller(RiskAssessmentController::class)->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('/new', 'create')->name('create');
+        // Route::get('/', 'index')->name('index');
+        Route::get('/{id}/new', 'create')->name('create');
         Route::get('/{id}/details', 'show')->name('show');
         Route::get('/{id}/edit', 'edit')->name('edit');
-        Route::post('/store', 'store')->name('store');
+        Route::post('/{id}/store', 'store')->name('store');
+        Route::patch('/{id}/restore', 'restore')->name('restore');
         Route::put('/update/{id}', 'update')->name('update');
         Route::delete('/delete/{id}', 'delete')->name('delete');
         Route::patch('/{id}/close-out', [RiskAssessmentController::class, 'closeOut'])->name('close-out');
     });
+
+
+    Route::prefix('/projects')->name('projects.')->controller(ProjectController::class)->group(function () {
+        Route::get('/active', [ProjectController::class, 'index'])->defaults('status', 'active')->name('active');
+        Route::get('/archived', [ProjectController::class, 'index'])->defaults('status', 'archived')->name('archived');
+        Route::get('/deleted', [ProjectController::class, 'index'])->defaults('status', 'deleted')->name('deleted');
+
+        Route::get('/new', [ProjectController::class, 'create'])->name('create');
+        Route::post('/store', [ProjectController::class, 'store'])->name('store');
+
+        Route::get('/{id}/details', [ProjectController::class, 'show'])->whereNumber('id')->name('show');
+    });
+
+    Route::prefix('projects')->name('projects.')->group(function () {
+
+
+
+        Route::get('/{id}/edit', [ProjectController::class, 'edit'])->whereNumber('id')->name('edit');
+        Route::put('/{id}', [ProjectController::class, 'update'])->whereNumber('id')->name('update');
+
+        Route::patch('/{id}/archive', [ProjectController::class, 'archive'])->whereNumber('id')->name('archive');
+        Route::patch('/{id}/unarchive', [ProjectController::class, 'unarchive'])->whereNumber('id')->name('unarchive');
+        Route::delete('/{id}', [ProjectController::class, 'destroy'])->whereNumber('id')->name('destroy');
+        Route::patch('/{id}/restore', [ProjectController::class, 'restore'])->whereNumber('id')->name('restore');
+    });
 });
 
-Route::middleware(['auth', 'UserType:admin'])->group(function () {
+Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
+    Route::get('/configurations', [SettingController::class, 'settings'])->name('settings');
+
     Route::prefix('/users')->name('users.')->controller(UsersController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/new', 'create')->name('create');

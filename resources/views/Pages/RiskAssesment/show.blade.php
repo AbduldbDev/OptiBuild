@@ -194,8 +194,9 @@
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
             <x-breadcrumb :items="[
-                ['label' => 'Risk Assessment', 'url' => url('/risk-assessment')],
-                ['label' => $assessment->project_name],
+                ['label' => 'Projects', 'url' => route('projects.active')],
+                ['label' => $assessment->project_name, 'url' => route('projects.show', $assessment->project_id)],
+                ['label' => 'Assessment Result'],
             ]" />
 
             <x-page-title :title="$assessment->project_name" back="true"
