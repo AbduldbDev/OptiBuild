@@ -125,6 +125,10 @@
     }
 }
 
+table:has(tbody tr[data-table-skeleton]) tbody tr:not([data-table-skeleton]) {
+    display: none;
+}
+
 .ob-float {
     animation: ob-float 6s ease-in-out infinite;
 }

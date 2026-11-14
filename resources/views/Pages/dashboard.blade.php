@@ -155,7 +155,8 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-border/60 font-body-md text-body-md ">
-                            <!-- Row 1 -->
+
+                            <x-table-skeleton :columns="7" :rows="5" />
 
                             @forelse($items as $item)
                                 @php

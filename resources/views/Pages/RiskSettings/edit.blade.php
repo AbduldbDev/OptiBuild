@@ -99,6 +99,8 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <x-table-skeleton :columns="8" :rows="3" />
+
                         @forelse ($history as $row)
                             <tr class="border-b border-border/50 align-top">
                                 <td class="py-2 pr-3 whitespace-nowrap">

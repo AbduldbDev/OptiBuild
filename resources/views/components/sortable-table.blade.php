@@ -5,6 +5,8 @@
     'searchable' => true,
     'searchPlaceholder' => 'Search…',
     'empty' => 'No results found.',
+    'skeleton' => true,
+    'skeletonRows' => 5,
 ])
 
 @php
@@ -64,6 +66,10 @@
             </thead>
 
             <tbody class="divide-y divide-border/60 font-body-md text-body-md">
+                @if ($skeleton)
+                    <x-table-skeleton :columns="$columns->count()" :rows="$skeletonRows" />
+                @endif
+
                 {{ $slot }}
 
                 <tr data-empty class="hidden">

@@ -307,6 +307,8 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-border/40">
+                            <x-table-skeleton :columns="6" :rows="4" />
+
                             @foreach ($assessments as $a)
                                 <tr class="transition hover:bg-black/[0.02]">
                                     <td class="whitespace-nowrap py-2.5 pr-3 tabular-nums">

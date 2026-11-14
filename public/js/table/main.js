@@ -32,8 +32,12 @@
         const info = root.querySelector("[data-lt-info]");
         const pager = root.querySelector("[data-lt-pages]");
 
+        // Skeleton placeholder rows are never data rows: they are excluded
+        // here and removed later by table/skeleton.js.
         const rows = [
-            ...tbody.querySelectorAll(":scope > tr:not([data-empty])"),
+            ...tbody.querySelectorAll(
+                ":scope > tr:not([data-empty]):not([data-table-skeleton])",
+            ),
         ].map((el, i) => {
             const cells = [...el.children];
             const text = cells
@@ -91,6 +95,7 @@
         }
 
         function renderPager(pages) {
+            if (!pager) return;
             pager.replaceChildren();
             if (pages <= 1) return;
 
@@ -198,11 +203,13 @@
             });
 
             // 5. info + pager
-            info.textContent =
-                matches.length === 0
-                    ? "No results"
-                    : `Showing ${start + 1}–${Math.min(start + state.perPage, matches.length)} of ${matches.length}` +
-                      (state.query ? ` (filtered from ${rows.length})` : "");
+            if (info) {
+                info.textContent =
+                    matches.length === 0
+                        ? "No results"
+                        : `Showing ${start + 1}–${Math.min(start + state.perPage, matches.length)} of ${matches.length}` +
+                          (state.query ? ` (filtered from ${rows.length})` : "");
+            }
             renderPager(pages);
         }
 
