@@ -15,6 +15,7 @@ use App\Http\Controllers\RiskLevelController;
 use App\Http\Controllers\RiskCapController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\WeatherController;
 
 Route::get('/', [DashboardController::class, 'index'])->name('landing');
 
@@ -37,6 +38,7 @@ Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])->name
 Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+    Route::get('/weather', [WeatherController::class, 'index'])->name('weather');
 
     Route::prefix('/settings')->name('settings.')->controller(ProfileSettingsController::class)->group(function () {
         Route::get('/profile', 'profile')->name('profile');

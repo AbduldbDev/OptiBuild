@@ -62,6 +62,13 @@
                             'info' => null,
                             'allowed_types' => ['admin', 'user'],
                         ],
+                        [
+                            'path' => '/weather',
+                            'label' => 'Weather',
+                            'icon' => 'fa-solid fa-cloud-sun',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
                     ],
                 ],
                 [
