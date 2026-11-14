@@ -154,3 +154,68 @@ table:has(tbody tr[data-table-skeleton]) tbody tr:not([data-table-skeleton]) {
     background-size: 200% 100%;
     animation: ob-shimmer 3s linear infinite;
 }
+
+/* Loading overlay: pulsing rings around the icon */
+@keyframes ob-ring {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+.ob-ring {
+    animation: ob-ring 1.8s ease-out infinite;
+}
+
+/* Loading overlay: icon wobble */
+@keyframes ob-gauge {
+    0%,
+    100% {
+        transform: rotate(-6deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(6deg) scale(1.08);
+    }
+}
+
+.ob-gauge {
+    animation: ob-gauge 2.4s ease-in-out infinite;
+}
+
+/* Loading overlay: indeterminate progress bar slide */
+@keyframes ob-slide {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+.ob-slide {
+    animation: ob-slide 1.4s ease-in-out infinite;
+}
+
+/* Loading overlay: status text entrance */
+@keyframes ob-text-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ob-text-in {
+    animation: ob-text-in 0.45s ease-out both;
+}

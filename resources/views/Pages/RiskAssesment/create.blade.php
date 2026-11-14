@@ -146,6 +146,7 @@
 
         <form method="POST" action="{{ route('risk-assessment.store', $project->id) }}"
             onsubmit="const b = this.querySelector('button[type=submit]'); if (b?.disabled) return false; if (b) { b.disabled = true; b.classList.add('cursor-not-allowed', 'opacity-70'); }"
+            data-loading-form
             class="relative flex flex-col gap-space-xl overflow-hidden rounded-[20px] border border-border/60 bg-surface p-space-lg shadow-[0_4px_24px_rgba(23,69,121,0.06)] md:p-space-xl">
             @csrf
 
@@ -281,5 +282,8 @@
                     loading-text="Computing Risk..." />
             </div>
         </form>
+
+        {{-- Full-screen loader with rotating status texts while the model runs --}}
+        <x-loading-overlay />
     </div>
 @endsection
