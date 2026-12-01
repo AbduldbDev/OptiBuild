@@ -1,59 +1,254 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OptiBuild
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+**Predictive Risk Assessment System for Construction Projects**
+
+<p>
+<a href="https://laravel.com/"><img src="https://img.shields.io/badge/Laravel-12.70.0-FF2D20?logo=laravel&logoColor=white" alt="Laravel 12.70.0"></a>
+<a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.2+"></a>
+<a href="https://www.mysql.com/"><img src="https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white" alt="MySQL 8.0+"></a>
+<a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3"></a>
+<a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-7.3.7-646CFF?logo=vite&logoColor=white" alt="Vite 7.3.7"></a>
+<a href="https://apexcharts.com/"><img src="https://img.shields.io/badge/ApexCharts-3.54.1-008FFB" alt="ApexCharts 3.54.1"></a>
 </p>
 
-## About Laravel
+OptiBuild is a Laravel web application that evaluates housing and infrastructure projects for **project disruption** and **cost overrun** risk. It converts project status inputs — schedule, budget, workforce, materials, cash flow, environmental and political conditions — into weighted **0–100% risk scores**, places every score on a configurable risk scale, and lists the mitigation actions for the categories that need attention.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The risk model is calibrated for construction projects in **Laguna Province, Philippines**, and is managed through the system's administration modules rather than being hard-coded in the views.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- [Installation guide](docs/Installation.md)
+- [User manual](docs/Users%20Manual.md)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Table of contents
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- [Key features](#key-features)
+- [Roles](#roles)
+- [How risk is calculated](#how-risk-is-calculated)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Default account](#default-account)
+- [Configuration](#configuration)
+- [Documentation](#documentation)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Key features
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Area | What it does |
+| --- | --- |
+| **Accounts** | Email/password registration with 6-digit email OTP verification, password reset, role-based access. |
+| **Projects** | Full project lifecycle: active, archived and deleted tabs, soft delete + restore, edit history log, archive reasons. |
+| **Risk assessment** | Guided form covering progress/budget, resources and 30+ rated risk factors; computes disruption, cost overrun and overall risk with recommendations. |
+| **AI feedback** *(optional)* | Supplementary Gemini analysis of the computed result. It explains the scores and adds suggestions; it never changes them. |
+| **Analytics** | Role-scoped dashboard with up to 11 interactive ApexCharts, period/type/level/location filters, stat cards and a recent-assessments table. |
+| **Contractors** | Contractor directory with PCAB licence status, classification, services and contact details. |
+| **Weather** | Live conditions, hourly and 7-day forecasts based on the device's location. |
+| **Administration** | User management plus system configuration for risk weights, recommendations, levels and caps. |
 
-### Premium Partners
+### Analytics at a glance
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- **Risk distribution** — donut charts for overall, disruption and cost overrun levels.
+- **Assessment trends** — monthly activity and average score trends (switch to quarterly buckets on phones).
+- **Risk factor insights** — the highest-contributing disruption and cost indicators.
+- **Projects, locations & users** — riskiest projects, assessment counts by project type and municipality, and the most active assessors (admin).
+- **Filters** — today / 7 days / 30 days / 3 months / 6 months / this year / custom range, plus project type, risk level and location. Invalid custom ranges are rejected server-side.
 
-## Contributing
+Administrators see system-wide analytics; regular users only see their own assessments. Scoping is enforced on the server, never in the browser.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Roles
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Capability | User | Administrator |
+| --- | :---: | :---: |
+| Register, sign in, manage own password | ✅ | ✅ |
+| Create and manage own projects | ✅ | ✅ |
+| Run and view risk assessments | ✅ | ✅ |
+| View own analytics | ✅ | ✅ |
+| View system-wide analytics | — | ✅ |
+| View contractors | ✅ | ✅ |
+| Add / edit / delete contractors | — | ✅ |
+| Manage user accounts | — | ✅ |
+| Configure the risk model, levels, caps and recommendations | — | ✅ |
 
-## Security Vulnerabilities
+Roles are stored in `users.user_type` (`user` or `admin`) and enforced by the `UserType` middleware on every protected route. Navigation items are also filtered per role.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
+
+## How risk is calculated
+
+The engine combines two independent models defined in [`config/risk.php`](config/risk.php):
+
+1. **Project Disruption Risk (SOP 1)** — project management, labor, material supply, financial, environmental and political categories.
+2. **Cost Overrun Risk (SOP 2)** — material prices, design changes, labor costs, equipment/logistics, scope adjustments and political/external costs.
+
+Scoring steps:
+
+1. **Normalize each indicator to 0–100.** Ratings (1–5) map linearly to 0–100, percentage-based inputs are divided by configured caps (e.g. 30 points of schedule slippage = 100%), workforce shortage and equipment availability become ratios.
+2. **Category score** = weighted mean of the answered indicators in that category.
+3. **Model score** = weighted mean of its category scores.
+4. **Overall score** = weighted mean of the disruption and cost scores (50/50 by default).
+5. **Classification** — each score is matched against the configured risk levels.
+
+Blank inputs are treated as *unknown*: they are excluded and the remaining weights are renormalized, so a missing optional field never lowers the score as if it were zero risk.
+
+Everything is configurable without code changes:
+
+| Setting | Stored in | Admin page |
+| --- | --- | --- |
+| Category / indicator weights, R², overall weights, thresholds | `risk_settings` (append-only versions) | Configurations → Risk Model |
+| Risk level names, ranges, colours, interpretations | `risk_levels` | Configurations → Risk Levels |
+| Input caps used during normalization | `risk_caps` | Configurations → Risk Caps |
+| Mitigation actions per category + severity | `risk_recommendations` | Configurations → Risk Recommendations |
+
+Defaults seeded on a fresh install:
+
+| Score | Level | Colour |
+| --- | --- | --- |
+| ≤ 20 | Very Low | Green |
+| ≤ 40 | Low | Light green |
+| ≤ 60 | Moderate | Yellow |
+| ≤ 80 | High | Orange |
+| ≤ 100 | Very High | Red |
+
+Recommendations are listed for categories at or above the recommendation threshold (41% by default); 61% and above is treated as high severity. Changes apply to assessments created afterwards — saved assessments keep their original scores, levels and recommendations.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 8.2+, Laravel 12 |
+| Database | MySQL / MariaDB |
+| Views | Blade components |
+| Styling | Tailwind CSS 4, custom design tokens (`resources/css/app.css`) |
+| Build tool | Vite 7 |
+| Charts | ApexCharts 3.54 (vendored locally in `public/vendor/apexcharts.min.js`) |
+| Icons / fonts | Font Awesome 6, Google Fonts (Poppins) |
+| Page scripts | Vanilla JS modules in `public/js/` (not bundled by Vite) |
+| Mail | SMTP (Gmail by default) for OTP, password reset and new-account emails |
+| AI (optional) | Google Gemini via HTTPS |
+
+The app is responsive from small phones to wide desktops. Trend charts aggregate to quarters below 640px, chart cards shrink safely inside their grid tracks, and the recent-assessments table scrolls horizontally on narrow screens instead of widening the page.
+
+---
+
+## Project structure
+
+```
+app/
+├── Http/
+│   ├── Controllers/        Thin controllers per module
+│   ├── Middleware/         UserType.php — role gate
+│   └── Requests/           Form Request validation per module
+├── Models/                 Project, RiskAssessment, RiskSetting, RiskLevel,
+│                           RiskCap, RiskRecommendation, Contractor,
+│                           ProjectHistory, User
+├── Services/               Business logic (RiskAssessmentService,
+│                           AnalyticsService, AiRecommendationService, …)
+└── Mail/                   OTP, password reset, new account emails
+
+config/risk.php             Model definition, options, scales, level fallbacks, AI config
+database/
+├── migrations/             Schema
+└── seeders/                Default admin, risk settings, levels, caps, recommendations
+
+public/
+├── js/                     analytics/, table/, weather/, ui helpers
+└── vendor/apexcharts.min.js
+
+resources/
+├── css/app.css             Tailwind theme and design tokens
+└── views/
+    ├── Pages/              Feature screens (Analytics, Project, RiskAssesment, …)
+    ├── Layout/             App shell, sidebar, navbar
+    └── components/         Reusable Blade components
+
+routes/web.php              All web routes (auth + role groups)
+```
+
+---
+
+## Getting started
+
+Quick start on a fresh machine (full details, prerequisites and troubleshooting in the [installation guide](docs/Installation.md)):
+
+```bash
+composer install
+cp .env.example .env            # PowerShell: Copy-Item .env.example .env
+php artisan key:generate
+
+# Create a MySQL database named `optibuild`, then:
+php artisan migrate --seed
+php artisan storage:link
+
+npm install
+npm run build
+
+php artisan serve
+```
+
+Open <http://127.0.0.1:8000>, sign in with the seeded administrator account below, and create your first project.
+
+> During development run `npm run dev` alongside `php artisan serve` for hot reloading. If you see an unstyled page, check for a stale `public/hot` file — it points the browser at the Vite dev server.
+
+### Requirements
+
+- PHP **8.2+** with `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`
+- Composer **2**
+- Node.js **20.19+ / 22.12+** and npm (required by Vite 7)
+- MySQL **8** or MariaDB **10.4+**
+
+---
+
+## Default account
+
+The `UserSeeder` creates one administrator on a fresh install:
+
+| Field | Value |
+| --- | --- |
+| Email | `admin@com` |
+| Password | `password` |
+| Role | Administrator |
+
+**Change this password before deploying anywhere beyond a local development machine.**
+
+Public registration always creates a **user** account. Administrators can create additional accounts (including admins) from **Settings → User Management**; new accounts receive a randomly generated password by email.
+
+---
+
+## Configuration
+
+The most relevant `.env` values:
+
+| Variable | Purpose |
+| --- | --- |
+| `APP_NAME`, `APP_URL` | Application name and base URL |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection (default database name: `optibuild`) |
+| `MAIL_*` | SMTP credentials — required for OTP verification, password reset and new-account emails |
+| `RISK_AI_ENABLED` | Set `true` to enable AI feedback (the example file ships with it disabled); requires `GEMINI_API_KEY` |
+| `RISK_AI_PROVIDER` | `gemini` (default) |
+| `GEMINI_API_KEY` | Gemini API key — AI is reported as unavailable when blank |
+| `GEMINI_MODEL` | Gemini model name (default `gemini-3.1-flash-lite`) |
+
+For local development without a mail server, set `MAIL_MAILER=log` and read OTP codes from `storage/logs/laravel.log`.
+
+The weather page needs no key: it uses the browser's geolocation with Open-Meteo (primary) and MET Norway (fallback). Browsers only expose geolocation on `localhost` or over HTTPS.
+
+---
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Installation guide](docs/Installation.md) | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting |
+| [User manual](docs/Users%20Manual.md) | Registration, projects, risk assessments, analytics, weather, contractors and administration |
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project was developed for academic and internal use. Add a license file before distributing it publicly.
