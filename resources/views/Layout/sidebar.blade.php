@@ -56,6 +56,13 @@
                             ],
                         ],
                         [
+                            'path' => '/analytics',
+                            'label' => 'Analytics',
+                            'icon' => 'fa-solid fa-chart-pie',
+                            'info' => null,
+                            'allowed_types' => ['admin', 'user'],
+                        ],
+                        [
                             'path' => '/contractor',
                             'label' => 'Contractors',
                             'icon' => 'fa-solid fa-building',
