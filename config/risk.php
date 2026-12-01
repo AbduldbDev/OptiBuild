@@ -335,6 +335,22 @@ return [
         ],
     ],
 
+    // Fallbacks used only when the database tables are unavailable (e.g. before
+    // the first migration). The seeded rows are the source of truth at runtime.
+    'r_squared' => ['disruption' => 0.72, 'cost' => 0.68],
+    'r_squared_thresholds' => ['strong' => 0.70, 'moderate' => 0.50],
+    'overall_weights' => ['disruption' => 0.50, 'cost' => 0.50],
+    'recommendation_threshold' => 41,
+    'high_threshold' => 61,
+
+    'levels' => [
+        ['max' => 20, 'label' => 'Very Low', 'interpretation' => 'Negligible risk, no intervention required.'],
+        ['max' => 40, 'label' => 'Low', 'interpretation' => 'Minor risk, monitoring required.'],
+        ['max' => 60, 'label' => 'Moderate', 'interpretation' => 'Noticeable risk, mitigation recommended.'],
+        ['max' => 80, 'label' => 'High', 'interpretation' => 'Serious risk, immediate action required.'],
+        ['max' => 100, 'label' => 'Very High', 'interpretation' => 'Critical risk, urgent intervention needed.'],
+    ],
+
     'summaries' => [
         'Very Low'  => 'The project is in a healthy position. Continue regular monitoring.',
         'Low'       => 'Minor risks were detected. Keep monitoring the indicators listed below.',

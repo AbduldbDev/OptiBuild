@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class AnalyticsService
 {
@@ -237,7 +238,7 @@ class AnalyticsService
     protected function monthlyTrends(Builder $base, Carbon $from, Carbon $to): array
     {
         $rows = (clone $base)
-            ->selectRaw("DATE_FORMAT(COALESCE(assessment_date, created_at), '%Y-%m') as ym,
+            ->selectRaw($this->monthExpression() . " as ym,
                 COUNT(*) as total,
                 AVG(disruption_risk) as disruption,
                 AVG(cost_overrun_risk) as cost,
@@ -581,6 +582,19 @@ class AnalyticsService
     }
 
     // Helpers
+
+    /**
+     * Year-month bucket expression that works on both MySQL/MariaDB and SQLite.
+     * SQLite is used by the automated test suite; production runs on MySQL.
+     */
+    protected function monthExpression(): string
+    {
+        $column = 'COALESCE(assessment_date, created_at)';
+
+        return DB::connection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y-%m', {$column})"
+            : "DATE_FORMAT({$column}, '%Y-%m')";
+    }
 
     /** Assessment count across all time (period filters not applied). */
     protected function allTimeCount(bool $isAdmin): int

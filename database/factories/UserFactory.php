@@ -30,6 +30,11 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'user_type' => 'user',
+            'functional_role' => 'Project Stakeholder',
+            'designation' => 'Civil Engineer',
+            'is_verified' => true,
+            'is_profile_complete' => true,
         ];
     }
 
@@ -40,6 +45,18 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+            'is_verified' => false,
+            'is_profile_complete' => false,
+        ]);
+    }
+
+    /**
+     * An administrator account.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'user_type' => 'admin',
         ]);
     }
 }

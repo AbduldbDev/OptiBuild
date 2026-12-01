@@ -93,7 +93,7 @@ Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
     });
 });
 
-Route::middleware(['auth', 'UserType:user,admin'])->group(function () {
+Route::middleware(['auth', 'UserType:admin'])->group(function () {
     Route::get('/configurations', [SettingController::class, 'settings'])->name('settings');
 
     Route::prefix('/users')->name('users.')->controller(UsersController::class)->group(function () {

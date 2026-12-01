@@ -24,7 +24,7 @@ class LoginService
         if (!$user->is_verified) {
             session(['otp_email' => $user->email]);
 
-            if (!$user->otp || $user->otp_expiry < now()) {
+            if (!$user->otp || !$user->otp_expires_at || $user->otp_expires_at->isPast()) {
                 $otp = (string) random_int(100000, 999999);
 
                 $user->otp = $otp;
@@ -34,7 +34,7 @@ class LoginService
                 Mail::to($user->email)->send(new RegistrationOtpMail($otp));
             }
 
-            return redirect()->route('showOtpVerifyForm');
+            return redirect()->route('showOtpVerifyForm', ['email' => $user->email]);
         }
 
         Auth::login($user, $data['remember'] ?? false);
