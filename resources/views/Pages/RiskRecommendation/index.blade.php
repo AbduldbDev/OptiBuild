@@ -18,6 +18,10 @@
 @section('content')
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
+            <x-breadcrumb :items="[
+                ['label' => 'Settings', 'url' => url('/configurations')],
+                ['label' => 'Risk Recommendations'],
+            ]" />
             <x-page-title title="Recommendations"
                 subtitle="Changes apply to new assessments only. Saved assessments keep their original recommendations. If no active recommendation exists for a severity, no suggested action is shown."
                 button-text="Add recommendation" button-route="risk-recommendations.create" :access="['admin']" />

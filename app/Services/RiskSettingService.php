@@ -49,12 +49,12 @@ class RiskSettingService
 
     public function getWeightsEditData(): array
     {
-        $resolved = RiskSetting::resolved();
+        $weightData = RiskWeight::resolved();
 
         return [
             'models' => config('risk.models'),
-            'weights' => $resolved['model_weights'],
-            'version' => $resolved['version'],
+            'weights' => $weightData['weights'],
+            'version' => $weightData['version'],
         ];
     }
 
@@ -117,8 +117,49 @@ class RiskSettingService
 
         // Check if weights have changed
         $latestWeights = RiskWeight::getLatest();
-
-        if ($latestWeights == $weights) {
+        
+        // Deep comparison with rounded values for floating point precision
+        $weightsChanged = false;
+        
+        foreach ($weights as $model => $categories) {
+            if (!isset($latestWeights[$model])) {
+                $weightsChanged = true;
+                break;
+            }
+            
+            foreach ($categories as $cat => $data) {
+                if (!isset($latestWeights[$model][$cat])) {
+                    $weightsChanged = true;
+                    break 2;
+                }
+                
+                // Check category weight
+                $oldCatWeight = $latestWeights[$model][$cat]['weight'];
+                $newCatWeight = $data['weight'];
+                
+                if (abs($oldCatWeight - $newCatWeight) > 0.00001) {
+                    $weightsChanged = true;
+                    break 2;
+                }
+                
+                // Check indicator weights
+                foreach ($data['indicators'] as $indicator => $weight) {
+                    if (!isset($latestWeights[$model][$cat]['indicators'][$indicator])) {
+                        $weightsChanged = true;
+                        break 3;
+                    }
+                    
+                    $oldWeight = $latestWeights[$model][$cat]['indicators'][$indicator];
+                    
+                    if (abs($oldWeight - $weight) > 0.00001) {
+                        $weightsChanged = true;
+                        break 3;
+                    }
+                }
+            }
+        }
+        
+        if (!$weightsChanged) {
             return 'unchanged';
         }
 

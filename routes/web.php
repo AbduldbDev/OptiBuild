@@ -10,6 +10,7 @@ use App\Http\Controllers\ProfileSettingsController;
 use App\Http\Controllers\ContractorController;
 use App\Http\Controllers\RiskAssessmentController;
 use App\Http\Controllers\RiskSettingController;
+use App\Http\Controllers\RiskWeightController;
 use App\Http\Controllers\RiskRecommendationController;
 use App\Http\Controllers\RiskLevelController;
 use App\Http\Controllers\RiskCapController;
@@ -116,8 +117,11 @@ Route::middleware(['auth', 'UserType:admin'])->group(function () {
     Route::prefix('/risk-settings')->name('risk-settings.')->controller(RiskSettingController::class)->group(function () {
         Route::get('/', [RiskSettingController::class, 'edit'])->name('edit');
         Route::put('/', [RiskSettingController::class, 'update'])->name('update');
-        Route::get('/weights', [RiskSettingController::class, 'editWeights'])->name('weights.edit');
-        Route::put('/weights', [RiskSettingController::class, 'updateWeights'])->name('weights.update');
+    });
+
+    Route::prefix('/risk-weights')->name('risk-weights.')->controller(RiskWeightController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::put('/', 'update')->name('update');
     });
 
     Route::prefix('/risk-recommendations')->name('risk-recommendations.')->controller(RiskRecommendationController::class)->group(function () {

@@ -36,27 +36,4 @@ class RiskSettingController extends Controller
             return redirect()->back()->with('error', $e->getMessage());
         }
     }
-
-    public function editWeights()
-    {
-        return view('Pages.RiskSettings.weights', $this->service->getWeightsEditData());
-    }
-
-    public function updateWeights(Request $request)
-    {
-        try {
-            $result = $this->service->updateWeights(
-                $request->all(),
-                $request->user()?->id
-            );
-
-            if ($result === 'unchanged') {
-                return redirect()->route('risk-settings.weights.edit')->with('info', 'No changes detected. No new version was created.');
-            }
-
-            return redirect()->route('risk-settings.weights.edit')->with('success', 'Model weights updated. The new version is now active.');
-        } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
-        }
-    }
 }

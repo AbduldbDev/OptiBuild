@@ -12,6 +12,10 @@
 @section('content')
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
+            <x-breadcrumb :items="[
+                ['label' => 'Settings', 'url' => url('/configurations')],
+                ['label' => 'Risk Caps'],
+            ]" />
             <x-page-title title="Risk Caps"
                 subtitle="The value at or above which an indicator counts as 100% risk. Lower caps make the system more sensitive."
                 :access="['admin']" />

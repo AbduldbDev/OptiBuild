@@ -3,9 +3,12 @@
 @section('content')
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
-            <x-page-title url="/settings" title="Risk Model Settings"
-                subtitle="Update the regression and scoring parameters. Every save creates a new version, and the latest version is always used for new assessments."
-                button-text="Edit category & indicator weights" button-route="risk-settings.weights.edit" :access="['admin']" />
+            <x-breadcrumb :items="[
+                ['label' => 'Settings', 'url' => url('/configurations')],
+                ['label' => 'R² & Thresholds'],
+            ]" />
+            <x-page-title url="/configurations" title="R² & Thresholds"
+                subtitle="Update the regression R² values and scoring thresholds. Every save creates a new version, and the latest version is always used for new assessments." />
         </div>
 
         <form method="POST" action="{{ route('risk-settings.update') }}"
@@ -78,61 +81,5 @@
                 <x-ui.button-blue icon="fa-solid fa-floppy-disk" text="Save New Version" loading-text="Saving..." />
             </div>
         </form>
-
-        {{-- Version history --}}
-        <section
-            class="bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-md">
-            <h2 class="text-base font-semibold text-primary-light">Version History</h2>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
-                    <thead>
-                        <tr class="border-b border-border text-text-muted">
-                            <th class="py-2 pr-3 font-semibold">Version</th>
-                            <th class="py-2 pr-3 font-semibold">Date</th>
-                            <th class="py-2 pr-3 font-semibold">Updated by</th>
-                            <th class="py-2 pr-3 font-semibold">RII (D / C)</th>
-                            <th class="py-2 pr-3 font-semibold">Strong / Moderate</th>
-                            <th class="py-2 pr-3 font-semibold">Weights (D / C)</th>
-                            <th class="py-2 pr-3 font-semibold">Rec. / High</th>
-                            <th class="py-2 font-semibold">Reason</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <x-table-skeleton :columns="8" :rows="3" />
-
-                        @forelse ($history as $row)
-                            <tr class="border-b border-border/50 align-top">
-                                <td class="py-2 pr-3 whitespace-nowrap">
-                                    #{{ $row->id }}
-                                    @if ($loop->first && $history->onFirstPage())
-                                        <span
-                                            class="ml-1 rounded-full bg-primary-light/10 px-2 py-0.5 text-[10px] font-semibold text-primary-light">Current</span>
-                                    @endif
-                                </td>
-                                <td class="py-2 pr-3 whitespace-nowrap">{{ $row->created_at->format('M d, Y h:i A') }}</td>
-                                <td class="py-2 pr-3">{{ $row->user->name ?? 'System' }}</td>
-                                <td class="py-2 pr-3 whitespace-nowrap">{{ $row->r_squared_disruption }} /
-                                    {{ $row->r_squared_cost }}</td>
-                                <td class="py-2 pr-3 whitespace-nowrap">{{ $row->r_squared_strong }} /
-                                    {{ $row->r_squared_moderate }}</td>
-                                <td class="py-2 pr-3 whitespace-nowrap">{{ $row->overall_weight_disruption }} /
-                                    {{ $row->overall_weight_cost }}</td>
-                                <td class="py-2 pr-3 whitespace-nowrap">{{ $row->recommendation_threshold }} /
-                                    {{ $row->high_threshold }}</td>
-                                <td class="py-2">{{ $row->remarks ?: '-' }}</td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="8" class="py-4 text-center text-text-muted">No versions yet. Run the
-                                    seeder to create the default version.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            {{ $history->links() }}
-        </section>
     </div>
 @endsection

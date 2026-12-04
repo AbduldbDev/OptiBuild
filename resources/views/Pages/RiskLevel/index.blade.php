@@ -23,6 +23,10 @@
 @section('content')
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
+            <x-breadcrumb :items="[
+                ['label' => 'Settings', 'url' => url('/configurations')],
+                ['label' => 'Risk Levels'],
+            ]" />
             <x-page-title title="Risk Levels"
                 subtitle="The risk interpretation scale. A risk score belongs to the first level whose upper limit it does not exceed."
                 button-text="Add Risk Level" button-route="risk-levels.create" :access="['admin']" />

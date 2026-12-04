@@ -4,7 +4,7 @@
     <div class="flex flex-col w-full gap-space-lg">
         <div class="flex flex-col gap-space-sm">
             <x-breadcrumb :items="[
-                ['label' => 'Risk Assessment', 'url' => url('/risk-assessment')],
+                ['label' => 'Settings', 'url' => url('/configurations')],
                 ['label' => 'Recommendations', 'url' => route('risk-recommendations.index')],
                 ['label' => 'Add'],
             ]" />
