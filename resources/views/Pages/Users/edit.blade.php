@@ -47,8 +47,8 @@
                     placeholder="Select a functional role" :options="config('Options.user.functional_roles')"
                     value="{{ old('functional_role', $details->functional_role) }}" />
 
-                <x-form.select name="designation" label="Designation" required placeholder="Select a designation"
-                    :options="config('Options.user.designations')" value="{{ old('designation', $details->designation) }}" />
+                <x-form.select name="category" label="Category" required placeholder="Select a category"
+                    :options="config('Options.user.categories')" value="{{ old('category', $details->category) }}" />
             </section>
 
             <div class="relative flex flex-col-reverse sm:flex-row sm:justify-end gap-space-sm pt-space-sm">

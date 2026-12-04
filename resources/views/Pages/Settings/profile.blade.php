@@ -3,17 +3,15 @@
 @section('content')
     @php
         $functionalRoles = [
-            'Project Stakeholder' => 'Project Stakeholder',
-            'Technical Evaluator / Auditor' => 'Technical Evaluator / Auditor',
-            'Municipal Engineering Office (LGU)' => 'Municipal Engineering Office (LGU)',
+            'Civil Engineer' => 'Civil Engineer',
+            'Contractor' => 'Contractor',
+            'Project Manager' => 'Project Manager',
+            'Site Engineer' => 'Site Engineer',
         ];
 
-        $designations = [
-            'Civil Engineer' => 'Civil Engineer',
-            'Licensed Contractor / PCAB' => 'Licensed Contractor / PCAB',
-            'Project Manager' => 'Project Manager',
-            'Site / QA Engineer' => 'Site / QA Engineer',
-            'Municipal Planning Officer' => 'Municipal Planning Officer',
+        $categories = [
+            'Government' => 'Government',
+            'Private' => 'Private',
         ];
     @endphp
 
@@ -60,16 +58,18 @@
                             placeholder="e.g. engr.johndoe@laguna.gov.ph" wrapper-class="sm:col-span-2"
                             value="{{ old('email', Auth::user()->email) }}" />
 
-                        <x-form.input name="user_type" type="user_type" label="User Type" autocomplete="email" readonly
-                            wrapper-class="sm:col-span-2"
-                            value="{{ old('user_type', ucfirst(Auth::user()->user_type)) }}" />
+                        @if (Auth::user()->user_type === 'admin')
+                            <x-form.select name="user_type" label="User Type" required placeholder="Select a user type"
+                                :options="config('Options.user.types')" hint="Controls what this account can access."
+                                wrapper-class="sm:col-span-2" value="{{ old('user_type', Auth::user()->user_type) }}" />
+                        @endif
 
                         <x-form.select name="functional_role" label="Functional Role" required
                             placeholder="Select a functional role" :options="$functionalRoles"
                             value="{{ old('functional_role', Auth::user()->functional_role) }}" />
 
-                        <x-form.select name="designation" label="Designation" required placeholder="Select a designation"
-                            :options="$designations" value="{{ old('designation', Auth::user()->designation) }}" />
+                        <x-form.select name="category" label="Category" required placeholder="Select a category"
+                            :options="$categories" value="{{ old('category', Auth::user()->category) }}" />
                     </section>
 
 

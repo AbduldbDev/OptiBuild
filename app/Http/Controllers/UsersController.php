@@ -55,7 +55,7 @@ class UsersController extends Controller
         try {
             $this->service->update($request->validated(), $id);
 
-            return redirect()->route('users.index')->with('success', 'User updated successfully.');
+            return redirect()->back()->with('success', 'User updated successfully.');
         } catch (\Throwable $e) {
             return back()->withInput($request->except(['password', 'password_confirmation']))->with('error', 'Unable to update user. Please try again.');
         }

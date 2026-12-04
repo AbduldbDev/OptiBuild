@@ -10,7 +10,7 @@
         ['label' => 'Email'],
         ['label' => 'User Type'],
         ['label' => 'Functional Role'],
-        ['label' => 'Designation'],
+        ['label' => 'Category'],
         ['label' => 'Created At'],
         ['label' => 'Action', 'class' => 'px-6', 'align' => 'right', 'sortable' => false, 'searchable' => false],
     ];
@@ -40,7 +40,7 @@
                         </span>
                     </td>
                     <td class="py-4 px-4">{{ $user->functional_role }}</td>
-                    <td class="py-4 px-4">{{ $user->designation }}</td>
+                    <td class="py-4 px-4">{{ $user->category }}</td>
                     <td class="py-4 px-4" data-sort="{{ $created?->timestamp }}">
                         {{ $created?->format('F d, Y') ?? 'N/A' }}
                     </td>

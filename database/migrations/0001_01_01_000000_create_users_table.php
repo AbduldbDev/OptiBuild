@@ -20,7 +20,7 @@ return new class extends Migration {
             $table->string('user_type')->default('user');
             $table->string('avatar')->nullable();
             $table->string('functional_role');
-            $table->string('designation');
+            $table->string('category');
             $table->rememberToken();
             $table->string('otp')->nullable();
             $table->timestamp('otp_expires_at')->nullable();

@@ -83,15 +83,14 @@
                                             <select
                                                 class="w-full h-10 pl-3 pr-9 appearance-none rounded-lg bg-surface-container-lowest border border-border text-text-primary font-body-md text-[13px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                                                 id="reg-role" name="functional_role">
-                                                <option value="Project Stakeholder" @selected(old('functional_role') === 'Project Stakeholder')>Project
-                                                    Stakeholder
+                                                <option value="Civil Engineer" @selected(old('functional_role') === 'Civil Engineer')>Civil Engineer
                                                 </option>
-                                                <option value="Technical Evaluator / Auditor" @selected(old('functional_role') === 'Technical Evaluator / Auditor')>
-                                                    Technical Evaluator / Auditor</option>
-                                                <option value="Municipal Engineering Office (LGU)"
-                                                    @selected(old('functional_role') === 'Municipal Engineering Office (LGU)')>Municipal Engineering
-                                                    Office (LGU)</option>
-
+                                                <option value="Contractor" @selected(old('functional_role') === 'Contractor')>
+                                                    Contractor</option>
+                                                <option value="Project Manager" @selected(old('functional_role') === 'Project Manager')>Project Manager
+                                                </option>
+                                                <option value="Site Engineer" @selected(old('functional_role') === 'Site Engineer')>Site Engineer
+                                                </option>
                                             </select>
                                             <span
                                                 class="material-symbols-outlined absolute right-3 top-2.5 text-text-muted pointer-events-none text-[18px]">expand_more</span>
@@ -99,23 +98,14 @@
                                     </div>
                                     <div class="flex flex-col gap-space-xs">
                                         <label class="font-label-md text-[13px] text-text-primary"
-                                            for="reg-designation">Designation</label>
+                                            for="reg-category">Category</label>
                                         <div class="relative">
                                             <select
                                                 class="w-full h-10 pl-3 pr-9 appearance-none rounded-lg bg-surface-container-lowest border border-border text-text-primary font-body-md text-[13px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
-                                                id="reg-designation" name="designation">
-                                                <option value="Civil Engineer" @selected(old('designation') === 'Civil Engineer')>Civil Engineer
+                                                id="reg-category" name="category">
+                                                <option value="Government" @selected(old('category') === 'Government')>Government
                                                 </option>
-                                                <option value="Licensed Contractor / PCAB" @selected(old('designation') === 'Licensed Contractor / PCAB')>
-                                                    Licensed Contractor / PCAB</option>
-                                                <option value="Project Manager" @selected(old('designation') === 'Project Manager')>Project Manager
-                                                </option>
-                                                <option value="Site / QA Engineer" @selected(old('designation') === 'Site / QA Engineer')>Site / QA
-                                                    Engineer
-                                                </option>
-                                                <option value="Municipal Planning Officer" @selected(old('designation') === 'Municipal Planning Officer')>
-                                                    Municipal Planning
-                                                    Officer</option>
+                                                <option value="Private" @selected(old('category') === 'Private')>Private</option>
                                             </select>
                                             <span
                                                 class="material-symbols-outlined absolute right-3 top-2.5 text-text-muted pointer-events-none text-[18px]">engineering</span>

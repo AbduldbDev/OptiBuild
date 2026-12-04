@@ -25,9 +25,9 @@ class Update extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'user_type' => ['required', Rule::in(array_keys(config('Options.user.types')))],
+            'user_type' => ['sometimes', Rule::in(array_keys(config('Options.user.types')))],
             'functional_role' => ['required', Rule::in(array_keys(config('Options.user.functional_roles')))],
-            'designation' => ['required', Rule::in(array_keys(config('Options.user.designations')))],
+            'category' => ['required', Rule::in(array_keys(config('Options.user.categories')))],
             'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
         ];
     }

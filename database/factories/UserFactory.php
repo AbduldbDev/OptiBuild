@@ -31,8 +31,8 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
             'user_type' => 'user',
-            'functional_role' => 'Project Stakeholder',
-            'designation' => 'Civil Engineer',
+            'functional_role' => 'Civil Engineer',
+            'category' => 'Government',
             'is_verified' => true,
             'is_profile_complete' => true,
         ];

@@ -14,8 +14,8 @@ it('registers a new unverified user and sends an otp', function () {
     $payload = [
         'name' => 'Maria Santos',
         'email' => 'maria@example.com',
-        'functional_role' => 'Project Stakeholder',
-        'designation' => 'Civil Engineer',
+        'functional_role' => 'Civil Engineer',
+        'category' => 'Government',
         'password' => 'strong-password',
         'password_confirmation' => 'strong-password',
         'consent' => '1',
@@ -40,14 +40,14 @@ it('validates the registration form', function () {
         'name' => '',
         'email' => 'not-an-email',
         'functional_role' => 'Nope',
-        'designation' => 'Nope',
+        'category' => 'Nope',
         'password' => 'short',
         'password_confirmation' => 'different',
     ])->assertSessionHasErrors([
         'name',
         'email',
         'functional_role',
-        'designation',
+        'category',
         'password',
         'consent',
     ]);
@@ -61,8 +61,8 @@ it('rejects a duplicate email', function () {
     $this->post(route('register'), [
         'name' => 'Maria Santos',
         'email' => 'taken@example.com',
-        'functional_role' => 'Project Stakeholder',
-        'designation' => 'Civil Engineer',
+        'functional_role' => 'Civil Engineer',
+        'category' => 'Government',
         'password' => 'strong-password',
         'password_confirmation' => 'strong-password',
         'consent' => '1',

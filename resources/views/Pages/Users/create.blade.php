@@ -41,8 +41,8 @@
                 <x-form.select name="functional_role" label="Functional Role" required
                     placeholder="Select a functional role" :options="config('Options.user.functional_roles')" />
 
-                <x-form.select name="designation" label="Designation" required placeholder="Select a designation"
-                    :options="config('Options.user.designations')" />
+                <x-form.select name="category" label="Category" required placeholder="Select a category"
+                    :options="config('Options.user.categories')" />
             </section>
 
 

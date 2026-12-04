@@ -19,7 +19,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = ['name', 'email', 'password', 'google_id', 'user_type', 'avatar', 'functional_role', 'designation', 'remember_token', 'otp', 'otp_expires_at', 'is_verified', 'is_profile_complete'];
+    protected $fillable = ['name', 'email', 'password', 'google_id', 'user_type', 'avatar', 'functional_role', 'category', 'remember_token', 'otp', 'otp_expires_at', 'is_verified', 'is_profile_complete'];
 
     /**
      * The attributes that should be hidden for serialization.

@@ -10,8 +10,8 @@ function managedUserPayload(array $overrides = []): array
         'name' => 'New Administrator',
         'email' => 'new.admin@example.com',
         'user_type' => 'admin',
-        'functional_role' => 'Municipal Engineering Office (LGU)',
-        'designation' => 'Municipal Planning Officer',
+        'functional_role' => 'Project Manager',
+        'category' => 'Government',
     ], $overrides);
 }
 
@@ -35,7 +35,7 @@ it('creates an account and emails a generated password', function () {
 
     expect($user)->not->toBeNull()
         ->and($user->user_type)->toBe('admin')
-        ->and($user->functional_role)->toBe('Municipal Engineering Office (LGU)')
+        ->and($user->functional_role)->toBe('Project Manager')
         ->and($user->password)->not->toBeEmpty();
 
     Mail::assertSent(NewAccountPassword::class);
@@ -48,14 +48,14 @@ it('validates a new account payload', function () {
             'email' => 'not-an-email',
             'user_type' => 'superuser',
             'functional_role' => 'Nope',
-            'designation' => 'Nope',
+            'category' => 'Nope',
         ])
         ->assertSessionHasErrors([
             'name',
             'email',
             'user_type',
             'functional_role',
-            'designation',
+            'category',
         ]);
 });
 

@@ -270,15 +270,11 @@
                     @php
                         $user = Auth::user();
 
-                        $honorific = match ($user->designation) {
-                            'Civil Engineer', 'Site / QA Engineer' => 'Engr.',
-                            'Municipal Planning Officer' => 'Hon.',
+                        $honorific = match ($user->functional_role) {
+                            'Civil Engineer', 'Site Engineer' => 'Engr.',
                             'Project Manager' => 'PM',
-                            default => match ($user->functional_role) {
-                                'Municipal Engineering Office (LGU)' => 'Hon.',
-                                'Technical Evaluator / Auditor' => 'Evaluator',
-                                default => 'Mr.',
-                            },
+                            'Contractor' => 'Mr./Ms.',
+                            default => 'Mr./Ms.',
                         };
                     @endphp
 
