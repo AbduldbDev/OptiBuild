@@ -37,9 +37,8 @@
                                 </p>
                             </div>
 
-                            <button data-aos="fade-up" data-aos-delay="200"
-                                class="w-full h-10 sm:h-11 flex items-center justify-center gap-space-sm rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-border transition-all shadow-sm group"
-                                type="button">
+                            <a href="{{ route('auth.google') }}" data-aos="fade-up" data-aos-delay="200"
+                                class="w-full h-10 sm:h-11 flex items-center justify-center gap-space-sm rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-border transition-all shadow-sm group">
                                 <svg class="w-4 h-4 sm:w-5 sm:h-5" viewbox="0 0 24 24">
                                     <path
                                         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -57,7 +56,7 @@
                                 <span
                                     class="font-label-md text-[13px] text-text-primary group-hover:text-primary transition-colors">Continue
                                     with Google</span>
-                            </button>
+                            </a>
 
                             <div data-aos="fade-in" data-aos-delay="250" class="relative flex py-space-md items-center">
                                 <div class="grow bg-surface-container-highest h-px"></div>
