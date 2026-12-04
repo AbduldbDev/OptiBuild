@@ -80,12 +80,37 @@ test('level classification follows thresholds', function () {
     expect($method->invoke($service, 100.0))->toBe('High');
 });
 
-test('disruption regression returns null when not enabled', function () {
+test('disruption regression with all ratings equal to 3 returns valid result', function () {
+    // Enable disruption regression with mock coefficients for testing
+    config([
+        'regression.disruption' => [
+            'enabled' => true,
+            'intercept' => 0.5,
+            'coefficients' => [
+                'project_management' => 0.1,
+                'labor' => 0.1,
+                'material_supply' => 0.1,
+                'financial' => 0.1,
+                'environmental' => 0.1,
+                'political' => 0.1,
+            ],
+            'r_squared' => 0.75,
+            'uses_model' => 'disruption',
+        ],
+    ]);
+    
     $service = new RegressionService();
     
-    $ratings = ['planning_accuracy' => 3];
+    $disruptionFactors = array_keys(array_filter(config('risk.factors'), fn($f) => $f['model'] === 'disruption'));
+    
+    $ratings = [];
+    foreach ($disruptionFactors as $factor) {
+        $ratings[$factor] = 3;
+    }
     
     $result = $service->calculateDisruption($ratings);
     
-    expect($result)->toBeNull();
+    expect($result)->not->toBeNull();
+    expect($result['score'])->toBeGreaterThanOrEqual(0)->toBeLessThanOrEqual(100);
+    expect($result['level'])->toBeIn(['Low', 'Moderate', 'High']);
 });

@@ -120,25 +120,20 @@ class RiskAssessmentService
         // Use regression for cost overrun if enabled, otherwise use weighted mean
         $regressionService = app(RegressionService::class);
         
-        try {
-            $costRegression = $regressionService->calculateCostOverrun($rawRatings);
-            $cost = [
-                'label' => 'Cost Overrun Risk',
-                'score' => $costRegression['score'],
-                'level' => $costRegression['level'],
-                'categories' => $this->scoreModel('cost', $indicators)['categories'], // Keep category breakdowns
-                'regression' => [
-                    'y' => $costRegression['y'],
-                    'domain_means' => $costRegression['domain_means'],
-                    'intercept' => $costRegression['details']['intercept'],
-                    'coefficients' => $costRegression['details']['coefficients'],
-                    'r_squared' => $costRegression['details']['r_squared'],
-                ],
-            ];
-        } catch (\Exception $e) {
-            // Fallback to weighted mean if regression fails
-            $cost = $this->scoreModel('cost', $indicators);
-        }
+        $costRegression = $regressionService->calculateCostOverrun($rawRatings);
+        $cost = [
+            'label' => 'Cost Overrun Risk',
+            'score' => $costRegression['score'],
+            'level' => $costRegression['level'],
+            'categories' => $this->scoreModel('cost', $indicators)['categories'], // Keep category breakdowns
+            'regression' => [
+                'y' => $costRegression['y'],
+                'domain_means' => $costRegression['domain_means'],
+                'intercept' => $costRegression['details']['intercept'],
+                'coefficients' => $costRegression['details']['coefficients'],
+                'r_squared' => $costRegression['details']['r_squared'],
+            ],
+        ];
 
         // Check if disruption regression is available
         $disruptionRegression = $regressionService->calculateDisruption($rawRatings);

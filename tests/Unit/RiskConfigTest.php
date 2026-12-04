@@ -139,3 +139,30 @@ it('keeps the fallback levels aligned with the seeded thresholds', function () {
         ->and($levels[4]['label'])->toBe('Very High')
         ->and($levels[4]['max'])->toBe(100);
 });
+
+it('defines a complete 6x6 correlation matrix matching risk model categories', function () {
+    $correlation = config('correlation');
+    
+    expect($correlation)->toHaveKeys(['overall_rho', 'matrix', 'bands'])
+        ->and($correlation['overall_rho'])->toBeFloat()
+        ->and($correlation['matrix'])->toBeArray()->toHaveCount(6)
+        ->and($correlation['bands'])->toBeArray();
+    
+    $disruptionCategories = array_keys(config('risk.models.disruption.categories'));
+    $costCategories = array_keys(config('risk.models.cost.categories'));
+    
+    expect($disruptionCategories)->toHaveCount(6)
+        ->and($costCategories)->toHaveCount(6);
+    
+    // Verify all disruption categories exist in matrix
+    foreach ($disruptionCategories as $dKey) {
+        expect($correlation['matrix'])->toHaveKey($dKey);
+        expect($correlation['matrix'][$dKey])->toHaveCount(6);
+        
+        // Verify all cost categories exist for each disruption category
+        foreach ($costCategories as $cKey) {
+            expect($correlation['matrix'][$dKey])->toHaveKey($cKey);
+            expect($correlation['matrix'][$dKey][$cKey])->toBeFloat();
+        }
+    }
+});

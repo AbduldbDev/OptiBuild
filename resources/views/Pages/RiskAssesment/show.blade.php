@@ -313,6 +313,93 @@
             @endforeach
         </div>
 
+        {{-- SOP 4: Spearman Correlation Card --}}
+        @php
+            $correlation = config('correlation');
+            $disruptionCategories = config('risk.models.disruption.categories');
+            $costCategories = config('risk.models.cost.categories');
+            
+            // Determine interpretation based on actual levels
+            $disruptionLevel = $assessment->disruption_level;
+            $costLevel = $assessment->cost_overrun_level;
+            $levelsMatch = $disruptionLevel === $costLevel;
+            
+            $interpretation = $levelsMatch
+                ? "Both risks are classified as {$disruptionLevel}, consistent with the study's strong positive relationship (rho = 0.85)."
+                : "The levels differ ({$disruptionLevel} disruption vs {$costLevel} cost overrun). The correlation is a tendency, not a rule; review both risks separately.";
+            
+            // Helper to get band label for a rho value
+            $getBand = function($rho) use ($correlation) {
+                foreach ($correlation['bands'] as $band) {
+                    if ($rho >= $band['min']) {
+                        return $band['label'];
+                    }
+                }
+                return 'Weak Positive';
+            };
+        @endphp
+        
+        <section class="flex flex-col gap-space-md rounded-[20px] border border-border/60 bg-surface p-space-lg shadow-[0_4px_24px_rgba(23,69,121,0.06)] md:p-space-xl">
+            <x-ui.panel-title 
+                title="Disruption-Cost Relationship (SOP 4)" 
+                subtitle="Spearman correlation analysis from the validation study (N=390, p<0.001)"
+                icon="fa-solid fa-chart-line" />
+            
+            <div class="space-y-4">
+                <div class="rounded-lg border border-border/60 bg-surface-container/30 p-4">
+                    <p class="text-sm">
+                        <strong>Study finding:</strong> Overall disruption vs overall cost overrun, 
+                        Spearman rho = <span class="font-mono font-semibold">{{ $correlation['overall_rho'] }}</span> 
+                        ({{ $getBand($correlation['overall_rho']) }}, p &lt; 0.001, Significant).
+                    </p>
+                </div>
+                
+                <div class="rounded-lg border border-border/60 bg-surface-container/30 p-4">
+                    <p class="text-sm"><strong>This project:</strong> {{ $interpretation }}</p>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <p class="mb-2 text-xs font-semibold text-muted">Domain-Level Correlations</p>
+                    <table class="w-full text-xs">
+                        <thead>
+                            <tr class="border-b border-border/60">
+                                <th class="p-2 text-left font-semibold">Disruption ↓ / Cost →</th>
+                                @foreach ($costCategories as $key => $cat)
+                                    <th class="p-2 text-center font-semibold">{{ $cat['label'] }}</th>
+                                @endforeach
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($disruptionCategories as $dKey => $dCat)
+                                <tr class="border-b border-border/60">
+                                    <td class="p-2 font-semibold">{{ $dCat['label'] }}</td>
+                                    @foreach ($costCategories as $cKey => $cCat)
+                                        @php
+                                            $rho = $correlation['matrix'][$dKey][$cKey] ?? null;
+                                            $band = $rho !== null ? $getBand($rho) : 'N/A';
+                                            $bgClass = match(true) {
+                                                $rho >= 0.70 => 'bg-emerald-100',
+                                                $rho >= 0.40 => 'bg-amber-100',
+                                                default => 'bg-gray-100',
+                                            };
+                                        @endphp
+                                        <td class="p-2 text-center {{ $bgClass }}">
+                                            @if ($rho !== null)
+                                                <div class="font-mono font-semibold">{{ number_format($rho, 2) }}</div>
+                                                <div class="text-[10px] text-muted">{{ $band }}</div>
+                                            @else
+                                                —
+                                            @endif
+                                        </td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
         <section
             class="flex flex-col gap-space-md rounded-[20px] border border-border/60 bg-surface p-space-lg shadow-[0_4px_24px_rgba(23,69,121,0.06)] md:p-space-xl">
             <x-ui.panel-title title="Recommendations"

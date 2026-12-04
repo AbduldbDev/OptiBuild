@@ -72,7 +72,8 @@ class RegressionService
         }
 
         // Get domain means from raw ratings (1-5 scale)
-        $domainMeans = $this->calculateDomainMeans($rawRatings, 'disruption');
+        $sourceModel = $config['uses_model'] ?? 'disruption';
+        $domainMeans = $this->calculateDomainMeans($rawRatings, $sourceModel);
 
         // Calculate Y using regression equation
         $y = $config['intercept'];

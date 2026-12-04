@@ -105,15 +105,22 @@ Everything is configurable without code changes:
 
 Defaults seeded on a fresh install:
 
-| Score | Level     | Colour      |
-| ----- | --------- | ----------- |
-| ≤ 20  | Very Low  | Green       |
-| ≤ 40  | Low       | Light green |
-| ≤ 60  | Moderate  | Yellow      |
-| ≤ 80  | High      | Orange      |
-| ≤ 100 | Very High | Red         |
+| Score       | Level    | Colour |
+| ----------- | -------- | ------ |
+| < 33.33     | Low      | Green  |
+| 33.33-66.67 | Moderate | Yellow |
+| ≥ 66.67     | High     | Red    |
 
-Recommendations are listed for categories at or above the recommendation threshold (41% by default); 61% and above is treated as high severity. Changes apply to assessments created afterwards — saved assessments keep their original scores, levels and recommendations.
+**SOP 3 (Regression):** Cost overrun risk is calculated using multiple linear regression:
+
+- Y = intercept + Σ(coefficient × domain mean)
+- percent = ((Y - 1) / 4) × 100
+- R² = 0.7856 (explains 78.56% of variance)
+- Uses disruption domain means to predict cost overrun
+
+**SOP 4 (Correlation):** The assessment result page displays a Spearman correlation card showing the relationship between disruption and cost domains (overall rho = 0.85, N=390, p<0.001).
+
+Recommendations are listed for categories at Moderate or High levels. Changes apply to assessments created afterwards — saved assessments keep their original scores, levels and recommendations.
 
 ---
 
