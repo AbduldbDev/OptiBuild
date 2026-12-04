@@ -128,50 +128,86 @@ return [
     ],
 
     'factors' => [
-        // --- Disruption  ---
-        'planning_accuracy'        => ['label' => 'Planning accuracy',                 'scale' => 'quality',   'model' => 'disruption', 'category' => 'project_management'],
-        'coordination_level'       => ['label' => 'Coordination level',                'scale' => 'quality',   'model' => 'disruption', 'category' => 'project_management'],
-        'monitoring_quality'       => ['label' => 'Monitoring quality',                'scale' => 'quality',   'model' => 'disruption', 'category' => 'project_management'],
+        // --- Disruption (SOP 1) - Survey-based factors only ---
+        // Project Management Practices (PMP)
+        'planning_accuracy'        => ['label' => 'Inadequate initial project planning',                            'scale' => 'severity',  'model' => 'disruption', 'category' => 'project_management'],  // PMP1
+        'schedule_realism'         => ['label' => 'Unrealistic project schedules',                                   'scale' => 'severity',  'model' => 'disruption', 'category' => 'project_management'],  // PMP2
+        'monitoring_quality'       => ['label' => 'Irregular site inspections',                                      'scale' => 'severity',  'model' => 'disruption', 'category' => 'project_management'],  // PMP3
+        'coordination_level'       => ['label' => 'Delayed communication among engineers, contractors, and owners',  'scale' => 'severity',  'model' => 'disruption', 'category' => 'project_management'],  // PMP4
 
-        'skill_level'              => ['label' => 'Workforce skill level',             'scale' => 'quality',   'model' => 'disruption', 'category' => 'labor'],
-        'productivity_rate'        => ['label' => 'Labor productivity rate',           'scale' => 'quality',   'model' => 'disruption', 'category' => 'labor'],
-        'labor_turnover'           => ['label' => 'Labor turnover',                    'scale' => 'severity',  'model' => 'disruption', 'category' => 'labor'],
+        // Labor and Manpower Availability (LMA)
+        'workforce_shortage'       => ['label' => 'Insufficient availability of skilled workers',                    'scale' => 'severity',  'model' => 'disruption', 'category' => 'labor'],  // LMA1
+        'recruitment_bottlenecks'  => ['label' => 'Recruitment bottlenecks for technical personnel',                 'scale' => 'severity',  'model' => 'disruption', 'category' => 'labor'],  // LMA2
+        'labor_turnover'           => ['label' => 'Frequent turnover of site personnel',                             'scale' => 'severity',  'model' => 'disruption', 'category' => 'labor'],  // LMA3
+        'productivity_rate'        => ['label' => 'Low labor productivity',                                           'scale' => 'severity',  'model' => 'disruption', 'category' => 'labor'],  // LMA4
 
-        'supplier_reliability'     => ['label' => 'Supplier reliability',              'scale' => 'quality',   'model' => 'disruption', 'category' => 'material_supply'],
-        'material_availability'    => ['label' => 'Material availability',             'scale' => 'quality',   'model' => 'disruption', 'category' => 'material_supply'],
-        'procurement_efficiency'   => ['label' => 'Procurement efficiency',            'scale' => 'quality',   'model' => 'disruption', 'category' => 'material_supply'],
+        // Material Supply and Procurement (MSP)
+        'supplier_delays'          => ['label' => 'Delays in supplier material shipments',                           'scale' => 'severity',  'model' => 'disruption', 'category' => 'material_supply'],  // MSP1
+        'material_shortages'       => ['label' => 'Shortages of required materials',                                 'scale' => 'severity',  'model' => 'disruption', 'category' => 'material_supply'],  // MSP2
+        'inventory_management'     => ['label' => 'Poor site material storage and inventory tracking',               'scale' => 'severity',  'model' => 'disruption', 'category' => 'material_supply'],  // MSP3
 
-        'payment_delays'           => ['label' => 'Payment delays',                    'scale' => 'frequency', 'model' => 'disruption', 'category' => 'financial'],
-        'cost_control'             => ['label' => 'Cost control',                      'scale' => 'quality',   'model' => 'disruption', 'category' => 'financial'],
+        // Financial Constraints (FC)
+        'capital_allocation'       => ['label' => 'Insufficient initial capital allocation',                         'scale' => 'severity',  'model' => 'disruption', 'category' => 'financial'],  // FC1
+        'payment_delays'           => ['label' => 'Delayed payments to contractors or suppliers',                    'scale' => 'severity',  'model' => 'disruption', 'category' => 'financial'],  // FC2
+        'cash_flow'                => ['label' => 'Cash flow constraints',                                            'scale' => 'severity',  'model' => 'disruption', 'category' => 'financial'],  // FC3
+        'cost_estimation'          => ['label' => 'Inaccurate cost estimation',                                       'scale' => 'severity',  'model' => 'disruption', 'category' => 'financial'],  // FC4
+        'financial_constraints'    => ['label' => 'Unexpected financial constraints',                                 'scale' => 'severity',  'model' => 'disruption', 'category' => 'financial'],  // FC5
 
-        'site_constraints'         => ['label' => 'Site constraints',                  'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],
-        'community_issues'         => ['label' => 'Community issues',                  'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],
-        'safety_risks'             => ['label' => 'Safety risks / incidents',          'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],
+        // Environmental and Social Factors (ESF)
+        'weather_delays'           => ['label' => 'Extreme weather events',                                           'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],  // ESF1
+        'site_drainage'            => ['label' => 'Poor site drainage after rainfall',                               'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],  // ESF2
+        'site_constraints'         => ['label' => 'Challenging terrain or soil conditions',                          'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],  // ESF3
+        'community_issues'         => ['label' => 'Community-related concerns',                                       'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],  // ESF4
+        'safety_risks'             => ['label' => 'Safety-related incidents',                                         'scale' => 'severity',  'model' => 'disruption', 'category' => 'environmental'],  // ESF5
 
-        'lgu_interference'         => ['label' => 'LGU interference',                  'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],
-        'policy_changes'           => ['label' => 'Policy / regulatory changes',       'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],
+        // Political and External Factors (PEF)
+        'government_regulations'   => ['label' => 'Government regulations',                                           'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],  // PEF1
+        'policy_changes'           => ['label' => 'Changes in government policies',                                   'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],  // PEF2
+        'political_interference'   => ['label' => 'Political interference',                                           'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],  // PEF3
+        'economic_conditions'      => ['label' => 'External economic conditions',                                     'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],  // PEF4
 
-        // --- Cost overrun ---
-        'steel_cement_price_change' => ['label' => 'Steel / cement price change',      'scale' => 'price_change', 'model' => 'cost', 'category' => 'material_price'],
-        'import_dependency'        => ['label' => 'Import dependency of materials',    'scale' => 'dependency', 'model' => 'cost',       'category' => 'material_price'],
-        'inflation_impact'         => ['label' => 'Inflation impact',                  'scale' => 'severity',  'model' => 'cost',       'category' => 'material_price'],
+        // --- Cost Overrun (SOP 2) - Survey-based factors only ---
+        // Material Price Fluctuations (MPF)
+        'steel_price_fluctuation'  => ['label' => 'Structural steel price fluctuations',                             'scale' => 'severity',  'model' => 'cost', 'category' => 'material_price'],  // MPF1
+        'cement_price_increase'    => ['label' => 'Cement and concrete price increases',                             'scale' => 'severity',  'model' => 'cost', 'category' => 'material_price'],  // MPF2
+        'fuel_price_fluctuation'   => ['label' => 'Fluctuating fuel prices',                                         'scale' => 'severity',  'model' => 'cost', 'category' => 'material_price'],  // MPF3
+        'inflation_impact'         => ['label' => 'Inflation increases material costs',                              'scale' => 'severity',  'model' => 'cost', 'category' => 'material_price'],  // MPF4
+        'supplier_price_changes'   => ['label' => 'Short-term supplier price changes',                               'scale' => 'severity',  'model' => 'cost', 'category' => 'material_price'],  // MPF5
 
-        'change_orders'            => ['label' => 'Frequency of change orders',        'scale' => 'frequency', 'model' => 'cost',       'category' => 'design_changes'],
-        'design_inconsistencies'   => ['label' => 'Design inconsistencies',            'scale' => 'frequency', 'model' => 'cost',       'category' => 'design_changes'],
+        // Design Changes and Variations (DCV)
+        'design_revisions'         => ['label' => 'Frequent design revisions',                                        'scale' => 'severity',  'model' => 'cost', 'category' => 'design_changes'],  // DVC1
+        'change_orders'            => ['label' => 'Change orders',                                                    'scale' => 'severity',  'model' => 'cost', 'category' => 'design_changes'],  // DCV2
+        'incomplete_plans'         => ['label' => 'Incomplete plans require costly revisions',                       'scale' => 'severity',  'model' => 'cost', 'category' => 'design_changes'],  // DCV3
+        'design_errors'            => ['label' => 'Design errors cause rework',                                       'scale' => 'severity',  'model' => 'cost', 'category' => 'design_changes'],  // DCV4
+        'scope_changes'            => ['label' => 'Scope changes increase budget',                                    'scale' => 'severity',  'model' => 'cost', 'category' => 'design_changes'],  // DCV5
 
-        'wage_increases'           => ['label' => 'Wage increases',                    'scale' => 'severity',  'model' => 'cost',       'category' => 'labor_costs'],
-        'overtime'                 => ['label' => 'Overtime',                          'scale' => 'frequency', 'model' => 'cost',       'category' => 'labor_costs'],
-        'subcontracted_labor_cost' => ['label' => 'Subcontracted labor costs',         'scale' => 'severity',  'model' => 'cost',       'category' => 'labor_costs'],
+        // Labor Costs (LC)
+        'wage_increases'           => ['label' => 'Wage increases',                                                   'scale' => 'severity',  'model' => 'cost', 'category' => 'labor_costs'],  // LC1
+        'overtime'                 => ['label' => 'Overtime pay',                                                     'scale' => 'severity',  'model' => 'cost', 'category' => 'labor_costs'],  // LC2
+        'additional_workers'       => ['label' => 'Hiring additional workers',                                        'scale' => 'severity',  'model' => 'cost', 'category' => 'labor_costs'],  // LC3
+        'low_productivity_cost'    => ['label' => 'Low labor productivity increases costs',                           'scale' => 'severity',  'model' => 'cost', 'category' => 'labor_costs'],  // LC4
+        'subcontracted_labor_cost' => ['label' => 'Subcontracting increases expenses',                               'scale' => 'severity',  'model' => 'cost', 'category' => 'labor_costs'],  // LC5
 
-        'equipment_breakdowns'     => ['label' => 'Equipment breakdowns',              'scale' => 'frequency', 'model' => 'cost',       'category' => 'equipment_logistics'],
-        'rental_costs'             => ['label' => 'Equipment rental costs',            'scale' => 'severity',  'model' => 'cost',       'category' => 'equipment_logistics'],
-        'transport_delays'         => ['label' => 'Transport / hauling delays',        'scale' => 'frequency', 'model' => 'cost',       'category' => 'equipment_logistics'],
+        // Equipment and Logistics Costs (ELC)
+        'equipment_breakdowns'     => ['label' => 'Equipment breakdowns',                                             'scale' => 'severity',  'model' => 'cost', 'category' => 'equipment_logistics'],  // ELC1
+        'rental_costs'             => ['label' => 'Equipment rental fees',                                            'scale' => 'severity',  'model' => 'cost', 'category' => 'equipment_logistics'],  // ELC2
+        'transport_delays'         => ['label' => 'Transportation delays',                                            'scale' => 'severity',  'model' => 'cost', 'category' => 'equipment_logistics'],  // ELC3
+        'fuel_costs'               => ['label' => 'Fuel costs affect equipment operation',                            'scale' => 'severity',  'model' => 'cost', 'category' => 'equipment_logistics'],  // ELC4
+        'equipment_maintenance'    => ['label' => 'Poor equipment maintenance',                                       'scale' => 'severity',  'model' => 'cost', 'category' => 'equipment_logistics'],  // ELC5
 
-        'client_driven_changes'    => ['label' => 'Client-driven changes',             'scale' => 'frequency', 'model' => 'cost',       'category' => 'scope_adjustments'],
+        // Project Scope Adjustments (PSA)
+        'client_changes'           => ['label' => 'Client-requested changes',                                         'scale' => 'severity',  'model' => 'cost', 'category' => 'scope_adjustments'],  // PSA1
+        'additional_requirements'  => ['label' => 'Additional project requirements',                                  'scale' => 'severity',  'model' => 'cost', 'category' => 'scope_adjustments'],  // PSA2
+        'project_expansion'        => ['label' => 'Project expansion',                                                'scale' => 'severity',  'model' => 'cost', 'category' => 'scope_adjustments'],  // PSA3
+        'unplanned_work'           => ['label' => 'Unplanned work items',                                             'scale' => 'severity',  'model' => 'cost', 'category' => 'scope_adjustments'],  // PSA4
+        'scope_modifications'      => ['label' => 'Scope modifications delay completion',                             'scale' => 'severity',  'model' => 'cost', 'category' => 'scope_adjustments'],  // PSA5
 
-        'tax_fee_changes'          => ['label' => 'Tax changes',                       'scale' => 'severity',  'model' => 'cost',       'category' => 'political_cost'],
-        'regulatory_fees'          => ['label' => 'Regulatory fees',                   'scale' => 'severity',  'model' => 'cost',       'category' => 'political_cost'],
-        'permit_expenses'          => ['label' => 'Permit-related expenses',           'scale' => 'severity',  'model' => 'cost',       'category' => 'political_cost'],
+        // Political and External Cost Factors (PECF)
+        'new_regulations_cost'     => ['label' => 'New government regulations increase costs',                        'scale' => 'severity',  'model' => 'cost', 'category' => 'political_cost'],  // PECF1
+        'permit_requirements'      => ['label' => 'Additional permit requirements',                                   'scale' => 'severity',  'model' => 'cost', 'category' => 'political_cost'],  // PECF2
+        'tax_changes'              => ['label' => 'Tax changes',                                                      'scale' => 'severity',  'model' => 'cost', 'category' => 'political_cost'],  // PECF3
+        'inflation_cost'           => ['label' => 'Inflation causes cost overruns',                                   'scale' => 'severity',  'model' => 'cost', 'category' => 'political_cost'],  // PECF4
+        'economic_instability'     => ['label' => 'Economic instability affects budgets',                             'scale' => 'severity',  'model' => 'cost', 'category' => 'political_cost'],  // PECF5
     ],
 
     /*.
@@ -181,138 +217,142 @@ return [
     */
     'models' => [
 
-        // SOP 1 - Project disruptions (Table 1)
+        // SOP 1 - Project disruptions - Survey-based indicators only (N=390)
         'disruption' => [
             'label' => 'Project Disruption Risk',
             'categories' => [
                 'project_management' => [
                     'label' => 'Project Management Practices',
-                    'weight' => 0.25,
+                    'weight' => 0.25,  // Category mean: 3.96
                     'indicators' => [
-                        'schedule_slippage'  => 0.20,
-                        'delays_encountered' => 0.15,
-                        'subcontractor'      => 0.15,
-                        'timeline_lag'       => 0.10,
-                        'planning_accuracy'  => 0.15,
-                        'coordination_level' => 0.10,
-                        'monitoring_quality' => 0.15,
+                        'schedule_realism'   => 0.26,  // PMP2: Unrealistic schedules (Mean: 4.04, Rank: 1)
+                        'planning_accuracy'  => 0.26,  // PMP1: Inadequate planning (Mean: 3.99, Rank: 2)
+                        'monitoring_quality' => 0.25,  // PMP3: Irregular inspections (Mean: 3.96, Rank: 3)
+                        'coordination_level' => 0.23,  // PMP4: Delayed communication (Mean: 3.84, Rank: 4)
                     ],
                 ],
                 'labor' => [
                     'label' => 'Labor and Manpower Availability',
-                    'weight' => 0.20,
+                    'weight' => 0.20,  // Category mean: 3.89
                     'indicators' => [
-                        'workforce_shortage' => 0.40,
-                        'skill_level'        => 0.20,
-                        'productivity_rate'  => 0.25,
-                        'labor_turnover'     => 0.15,
+                        'workforce_shortage'      => 0.26,  // LMA1: Insufficient skilled workers (Mean: 3.99, Rank: 1)
+                        'labor_turnover'          => 0.25,  // LMA3: Frequent turnover (Mean: 3.89, Rank: 2)
+                        'productivity_rate'       => 0.25,  // LMA4: Low productivity (Mean: 3.84, Rank: 3)
+                        'recruitment_bottlenecks' => 0.24,  // LMA2: Recruitment bottlenecks (Mean: 3.82, Rank: 4)
                     ],
                 ],
                 'material_supply' => [
                     'label' => 'Material Supply, Procurement & Equipment',
-                    'weight' => 0.20,
+                    'weight' => 0.20,  // Category mean: 4.03 (HIGHEST)
                     'indicators' => [
-                        'delivery_status'        => 0.25,
-                        'equipment_unavailable'  => 0.15,
-                        'supplier_reliability'   => 0.20,
-                        'material_availability'  => 0.20,
-                        'procurement_efficiency' => 0.20,
+                        'inventory_management' => 0.34,  // MSP3: Poor storage/inventory (Mean: 4.07, Rank: 1)
+                        'supplier_delays'      => 0.33,  // MSP1: Supplier delays (Mean: 4.05, Rank: 2)
+                        'material_shortages'   => 0.33,  // MSP2: Material shortages (Mean: 3.97, Rank: 3)
                     ],
                 ],
                 'financial' => [
                     'label' => 'Financial Constraints',
-                    'weight' => 0.15,
+                    'weight' => 0.15,  // Category mean: 3.93
                     'indicators' => [
-                        'cash_flow'      => 0.30,
-                        'budget_gap'     => 0.25,
-                        'payment_delays' => 0.25,
-                        'cost_control'   => 0.20,
+                        'capital_allocation'    => 0.21,  // FC1: Insufficient capital (Mean: 4.08, Rank: 1)
+                        'cost_estimation'       => 0.20,  // FC4: Inaccurate estimation (Mean: 3.94, Rank: 2)
+                        'financial_constraints' => 0.20,  // FC5: Unexpected constraints (Mean: 3.89, Rank: 3)
+                        'cash_flow'             => 0.20,  // FC3: Cash flow constraints (Mean: 3.88, Rank: 4)
+                        'payment_delays'        => 0.19,  // FC2: Delayed payments (Mean: 3.84, Rank: 5)
                     ],
                 ],
                 'environmental' => [
                     'label' => 'Environmental and Social Factors',
-                    'weight' => 0.10,
+                    'weight' => 0.10,  // Category mean: 3.90
                     'indicators' => [
-                        'weather_delays'   => 0.35,
-                        'site_constraints' => 0.20,
-                        'community_issues' => 0.25,
-                        'safety_risks'     => 0.20,
+                        'weather_delays'   => 0.21,  // ESF1: Extreme weather (Mean: 4.01, Rank: 1)
+                        'site_drainage'    => 0.20,  // ESF2: Poor drainage (Mean: 3.89, Rank: 2)
+                        'site_constraints' => 0.20,  // ESF3: Terrain/soil (Mean: 3.88, Rank: 3)
+                        'community_issues' => 0.19,  // ESF4: Community concerns (Mean: 3.85, Rank: 4)
+                        'safety_risks'     => 0.20,  // ESF5: Safety incidents (Mean: 3.85, Rank: 4)
                     ],
                 ],
                 'political' => [
                     'label' => 'Political Interference & External Factors',
-                    'weight' => 0.10,
+                    'weight' => 0.10,  // Category mean: 3.82
                     'indicators' => [
-                        'permit_issues'    => 0.40,
-                        'lgu_interference' => 0.35,
-                        'policy_changes'   => 0.25,
+                        'government_regulations' => 0.26,  // PEF1: Government regulations (Mean: 3.85, Rank: 1)
+                        'policy_changes'         => 0.25,  // PEF2: Policy changes (Mean: 3.84, Rank: 2)
+                        'political_interference' => 0.25,  // PEF3: Political interference (Mean: 3.80, Rank: 3)
+                        'economic_conditions'    => 0.24,  // PEF4: Economic conditions (Mean: 3.78, Rank: 4)
                     ],
                 ],
             ],
         ],
 
-        // SOP 2 - Cost overruns (Table 2)
+        // SOP 2 - Cost overruns - Survey-based indicators only (N=390)
         'cost' => [
             'label' => 'Cost Overrun Risk',
             'categories' => [
                 'material_price' => [
                     'label' => 'Material Price Fluctuations',
-                    'weight' => 0.30,
+                    'weight' => 0.30,  // Category mean: 4.00 (HIGHEST)
                     'indicators' => [
-                        'material_variance'         => 0.40,
-                        'steel_cement_price_change' => 0.30,
-                        'import_dependency'         => 0.15,
-                        'inflation_impact'          => 0.15,
+                        'cement_price_increase'   => 0.21,  // MPF2: Cement/concrete increases (Mean: 4.08, Rank: 1)
+                        'fuel_price_fluctuation'  => 0.20,  // MPF3: Fuel prices (Mean: 4.06, Rank: 2)
+                        'supplier_price_changes'  => 0.20,  // MPF5: Supplier price changes (Mean: 3.99, Rank: 3)
+                        'steel_price_fluctuation' => 0.20,  // MPF1: Steel prices (Mean: 3.98, Rank: 4)
+                        'inflation_impact'        => 0.19,  // MPF4: Inflation (Mean: 3.88, Rank: 5)
                     ],
                 ],
                 'design_changes' => [
                     'label' => 'Design Changes and Variations',
-                    'weight' => 0.20,
+                    'weight' => 0.20,  // Category mean: 3.93
                     'indicators' => [
-                        'design_changes'         => 0.40,
-                        'change_orders'          => 0.35,
-                        'design_inconsistencies' => 0.25,
+                        'design_revisions' => 0.21,  // DVC1: Frequent revisions (Mean: 3.99, Rank: 1)
+                        'change_orders'    => 0.20,  // DCV2: Change orders (Mean: 3.98, Rank: 2)
+                        'incomplete_plans' => 0.20,  // DCV3: Incomplete plans (Mean: 3.94, Rank: 3)
+                        'design_errors'    => 0.20,  // DCV4: Design errors (Mean: 3.88, Rank: 4)
+                        'scope_changes'    => 0.19,  // DCV5: Scope changes (Mean: 3.84, Rank: 5)
                     ],
                 ],
                 'labor_costs' => [
                     'label' => 'Labor Costs',
-                    'weight' => 0.15,
+                    'weight' => 0.15,  // Category mean: 3.91
                     'indicators' => [
-                        'labor_variance'           => 0.35,
-                        'workforce_shortage'       => 0.20,
-                        'wage_increases'           => 0.20,
-                        'overtime'                 => 0.15,
-                        'subcontracted_labor_cost' => 0.10,
+                        'additional_workers'      => 0.21,  // LC3: Hiring additional workers (Mean: 3.97, Rank: 1)
+                        'overtime'                => 0.20,  // LC2: Overtime pay (Mean: 3.92, Rank: 2)
+                        'wage_increases'          => 0.20,  // LC1: Wage increases (Mean: 3.89, Rank: 3)
+                        'subcontracted_labor_cost'=> 0.20,  // LC5: Subcontracting (Mean: 3.89, Rank: 3)
+                        'low_productivity_cost'   => 0.19,  // LC4: Low productivity (Mean: 3.88, Rank: 4)
                     ],
                 ],
                 'equipment_logistics' => [
                     'label' => 'Equipment and Logistics Costs',
-                    'weight' => 0.15,
+                    'weight' => 0.15,  // Category mean: 3.90
                     'indicators' => [
-                        'equipment_variance'    => 0.30,
-                        'delivery_status'       => 0.15,
-                        'equipment_unavailable' => 0.10,
-                        'equipment_breakdowns'  => 0.20,
-                        'rental_costs'          => 0.10,
-                        'transport_delays'      => 0.15,
+                        'rental_costs'         => 0.21,  // ELC2: Rental fees (Mean: 3.95, Rank: 1)
+                        'equipment_breakdowns' => 0.20,  // ELC1: Breakdowns (Mean: 3.89, Rank: 2)
+                        'transport_delays'     => 0.20,  // ELC3: Transport delays (Mean: 3.89, Rank: 2)
+                        'equipment_maintenance'=> 0.20,  // ELC5: Poor maintenance (Mean: 3.89, Rank: 2)
+                        'fuel_costs'           => 0.19,  // ELC4: Fuel costs (Mean: 3.88, Rank: 3)
                     ],
                 ],
                 'scope_adjustments' => [
                     'label' => 'Project Scope Adjustments',
-                    'weight' => 0.10,
+                    'weight' => 0.10,  // Category mean: 3.99
                     'indicators' => [
-                        'scope_adjustments'     => 0.40,
-                        'client_driven_changes' => 0.35,
-                        'budget_gap'            => 0.25,
+                        'client_changes'         => 0.21,  // PSA1: Client changes (Mean: 4.08, Rank: 1)
+                        'scope_modifications'    => 0.20,  // PSA5: Scope modifications (Mean: 3.98, Rank: 3)
+                        'additional_requirements'=> 0.20,  // PSA2: Additional requirements (Mean: 3.97, Rank: 2)
+                        'project_expansion'      => 0.20,  // PSA3: Project expansion (Mean: 3.97, Rank: 2)
+                        'unplanned_work'         => 0.19,  // PSA4: Unplanned work (Mean: 3.95, Rank: 4)
                     ],
                 ],
                 'political_cost' => [
                     'label' => 'Political & External Cost Factors',
-                    'weight' => 0.10,
+                    'weight' => 0.10,  // Category mean: 3.88
                     'indicators' => [
-                        'tax_fee_changes'  => 0.35,
-                        'regulatory_fees'  => 0.30,
-                        'permit_expenses'  => 0.35,
+                        'permit_requirements'  => 0.21,  // PECF2: Permit requirements (Mean: 3.93, Rank: 1)
+                        'new_regulations_cost' => 0.20,  // PECF1: New regulations (Mean: 3.89, Rank: 2)
+                        'tax_changes'          => 0.20,  // PECF3: Tax changes (Mean: 3.87, Rank: 3)
+                        'economic_instability' => 0.20,  // PECF5: Economic instability (Mean: 3.85, Rank: 4)
+                        'inflation_cost'       => 0.19,  // PECF4: Inflation (Mean: 3.84, Rank: 5)
                     ],
                 ],
             ],

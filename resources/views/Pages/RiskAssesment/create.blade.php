@@ -260,10 +260,10 @@
                         class="mt-1 rounded border-border" {{ old('privacy_consent') ? 'checked' : '' }}>
                     <span class=" text-xs text-on-surface-variant mt-0.5 sm:text-[13px]"> I have read and agree to
                         the
-                        <a target="_blank"
+                        <button type="button" onclick="openPrivacyModal()"
                             class="font-medium text-primary-light underline underline-offset-2 hover:text-primary">
                             Privacy Policy
-                        </a>.
+                        </button>.
                         I consent to the collection, processing, storage, and use of my personal information
                         for project management, risk assessment, and related system services in accordance
                         with the stated purposes and applicable data protection laws.
@@ -286,4 +286,6 @@
         {{-- Full-screen loader with rotating status texts while the model runs --}}
         <x-loading-overlay />
     </div>
+
+    @include('Pages.RiskAssesment._privacy')
 @endsection
