@@ -2,13 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use App\Models\RiskRecommendation;
 use App\Models\RiskLevel;
 use App\Models\RiskCap;
 use App\Models\RiskSetting;
-use Illuminate\Support\Carbon;
 
 class SettingController extends Controller
 {

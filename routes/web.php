@@ -26,15 +26,6 @@ Route::get('/', [DashboardController::class, 'index'])->name('landing');
 Route::get('/auth/google', [GoogleAuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 
-// Test route
-Route::get('/auth/test', function() {
-    return response()->json([
-        'authenticated' => Auth::check(),
-        'user' => Auth::user(),
-        'session_id' => session()->getId(),
-    ]);
-})->name('auth.test');
-
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('ShowLogin');
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 

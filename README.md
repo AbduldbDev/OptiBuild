@@ -172,6 +172,14 @@ routes/web.php              All web routes (auth + role groups)
 
 ---
 
+## Database schema
+
+![Database Schema](docs/db_diagram.png)
+
+View the complete entity-relationship diagram showing all tables, columns, and foreign key relationships.
+
+---
+
 ## Getting started
 
 Quick start on a fresh machine (full details, prerequisites and troubleshooting in the [installation guide](docs/Installation.md)):

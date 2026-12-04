@@ -14,17 +14,11 @@ class GoogleAuthController extends Controller
         $this->service = $service;
     }
 
-    /**
-     * Redirect to Google OAuth page
-     */
     public function redirectToGoogle()
     {
         return Socialite::driver('google')->redirect();
     }
 
-    /**
-     * Handle Google OAuth callback
-     */
     public function handleGoogleCallback()
     {
         try {

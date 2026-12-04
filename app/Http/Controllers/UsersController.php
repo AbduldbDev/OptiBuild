@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Services\UserService;
 use App\Http\Requests\User\Store;
 use App\Http\Requests\User\Update;

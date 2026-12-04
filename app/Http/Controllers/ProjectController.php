@@ -7,7 +7,6 @@ use App\Models\Project;
 use App\Models\RiskLevel;
 use App\Services\ProjectService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ProjectController extends Controller
 {

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Services\ProfileSettingsService;
 use App\Http\Requests\User\ChangePassword;
 
