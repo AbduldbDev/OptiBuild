@@ -17,7 +17,7 @@ class RegisterController extends Controller
 
     public function showRegisterForm()
     {
-        return view('auth.register');
+        return view('auAuthth.register');
     }
 
     public function register(RegisterRequest $request)
@@ -43,7 +43,7 @@ class RegisterController extends Controller
     {
         $email = $request->query('email');
 
-        return view('auth.otp', compact('email'));
+        return view('Auth.otp', compact('email'));
     }
 
     public function verify(Request $request)
@@ -56,7 +56,7 @@ class RegisterController extends Controller
         try {
             $this->service->verifyOtp($validated['email'], $validated['otp']);
 
-          return redirect()->route('dashboard');
+            return redirect()->route('dashboard');
         } catch (\Illuminate\Validation\ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {

@@ -23,7 +23,7 @@ class ForgotPasswordController extends Controller
 
     public function showForgotPasswordForm()
     {
-        return view('auth.forgot-password');
+        return view('Auth.forgot-password');
     }
 
     public function sendResetLinkEmail(Request $request)
@@ -37,13 +37,13 @@ class ForgotPasswordController extends Controller
 
     public function showResetForm(Request $request, $token = null)
     {
-        return view('auth.reset-password', [
+        return view('Auth.reset-password', [
             'token' => $token,
             'email' => $request->email,
         ]);
     }
 
-     public function reset(Request $request): RedirectResponse
+    public function reset(Request $request): RedirectResponse
     {
         $request->validate([
             'token' => ['required'],
