@@ -269,7 +269,7 @@ it('refuses to delete the level that ends at 100', function () {
         ->from(route('risk-levels.index'))
         ->delete(route('risk-levels.delete', $top->id))
         ->assertRedirect(route('risk-levels.index'))
-        ->assertSessionHas('errors');
+        ->assertSessionHas('error');
 
     $this->assertDatabaseHas('risk_levels', ['id' => $top->id]);
 });

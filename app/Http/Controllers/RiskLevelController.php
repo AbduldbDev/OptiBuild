@@ -21,7 +21,7 @@ class RiskLevelController extends Controller
 
             return view('Pages.RiskLevel.index', $data);
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
@@ -37,7 +37,7 @@ class RiskLevelController extends Controller
 
             return view('Pages.RiskLevel.edit', ['level' => $item]);
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
@@ -48,7 +48,7 @@ class RiskLevelController extends Controller
 
             return redirect()->route('risk-levels.index')->with('success', 'Risk level added successfully.');
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors',  $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
 
@@ -59,7 +59,7 @@ class RiskLevelController extends Controller
 
             return redirect()->route('risk-levels.index')->with('success', 'Risk level updated successfully.');
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors',  $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
 
@@ -70,7 +70,7 @@ class RiskLevelController extends Controller
 
             return back()->with('success', 'Risk level deleted successfully.');
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors',  $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 }

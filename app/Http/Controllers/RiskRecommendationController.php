@@ -53,7 +53,7 @@ class RiskRecommendationController extends Controller
 
             return redirect()->route('risk-recommendations.index')->with('success', 'Recommendation successfully added.');
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
 
@@ -64,7 +64,7 @@ class RiskRecommendationController extends Controller
 
             return view('Pages.RiskRecommendation.edit', ['categories' => RiskRecommendation::categories(), 'recommendation' => $item,]);
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
@@ -75,7 +75,7 @@ class RiskRecommendationController extends Controller
 
             return redirect()->route('risk-recommendations.index')->with('success', 'Recommendation updated.');
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
 
@@ -86,7 +86,7 @@ class RiskRecommendationController extends Controller
 
             return back()->with('success', 'Recommendation successfully deleted.');
         } catch (\Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 }
