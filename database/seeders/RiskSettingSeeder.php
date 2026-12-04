@@ -16,12 +16,6 @@ class RiskSettingSeeder extends Seeder
         RiskSetting::updateOrCreate(
             ['id' => 1],
             [
-                'r_squared_disruption' => 0.72,
-                'r_squared_cost'       => 0.68,
-
-                'r_squared_strong'   => 0.70,
-                'r_squared_moderate' => 0.50,
-
                 'overall_weight_disruption' => 0.50,
                 'overall_weight_cost'       => 0.50,
 

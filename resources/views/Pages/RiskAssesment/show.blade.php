@@ -92,13 +92,13 @@
             'title' => 'Project Disruption Risk',
             'score' => $assessment->disruption_risk,
             'level' => $assessment->disruption_level,
-            'note' => 'R² = ' . number_format($assessment->disruption_r2, 2),
+            'note' => null,
         ],
         [
             'title' => 'Cost Overrun Risk',
             'score' => $assessment->cost_overrun_risk,
             'level' => $assessment->cost_overrun_level,
-            'note' => 'R² = ' . number_format($assessment->cost_r2, 2),
+            'note' => null,
         ],
     ];
     $breakdowns = [

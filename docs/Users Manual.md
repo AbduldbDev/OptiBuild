@@ -23,17 +23,17 @@ This manual explains how to use OptiBuild: registering an account, managing proj
 
 OptiBuild has two roles:
 
-| Feature | User | Administrator |
-| --- | :---: | :---: |
-| Register, sign in, change own password | ✅ | ✅ |
-| Create and manage own projects | ✅ | ✅ |
-| Run risk assessments | ✅ | ✅ |
-| View own analytics | ✅ | ✅ |
-| View system-wide analytics | — | ✅ |
-| Browse contractors | ✅ | ✅ |
-| Add / edit / delete contractors | — | ✅ |
-| Manage user accounts | — | ✅ |
-| Configure risk model, levels, caps, recommendations | — | ✅ |
+| Feature                                             | User | Administrator |
+| --------------------------------------------------- | :--: | :-----------: |
+| Register, sign in, change own password              |  ✅  |      ✅       |
+| Create and manage own projects                      |  ✅  |      ✅       |
+| Run risk assessments                                |  ✅  |      ✅       |
+| View own analytics                                  |  ✅  |      ✅       |
+| View system-wide analytics                          |  —   |      ✅       |
+| Browse contractors                                  |  ✅  |      ✅       |
+| Add / edit / delete contractors                     |  —   |      ✅       |
+| Manage user accounts                                |  —   |      ✅       |
+| Configure risk model, levels, caps, recommendations |  —   |      ✅       |
 
 Administrators see two additional sidebar entries: **Configurations** and **User Management**. All data access is checked on the server — changing the address bar cannot reveal another user's records through the normal screens.
 
@@ -45,11 +45,11 @@ Administrators see two additional sidebar entries: **Configurations** and **User
 
 1. Open the application and choose **Register**.
 2. Fill in:
-   - **Full name**
-   - **Email address** (must be unique)
-   - **Functional role** — Project Stakeholder, Technical Evaluator / Auditor, or Municipal Engineering Office (LGU)
-   - **Designation** — Civil Engineer, Licensed Contractor / PCAB, Project Manager, Site / QA Engineer, or Municipal Planning Officer
-   - **Password** — at least 8 characters, entered twice
+    - **Full name**
+    - **Email address** (must be unique)
+    - **Functional role** — Project Stakeholder, Technical Evaluator / Auditor, or Municipal Engineering Office (LGU)
+    - **Designation** — Civil Engineer, Licensed Contractor / PCAB, Project Manager, Site / QA Engineer, or Municipal Planning Officer
+    - **Password** — at least 8 characters, entered twice
 3. Read and tick the **data privacy consent** checkbox.
 4. Submit. A **6-digit verification code** is sent to your email.
 
@@ -93,7 +93,7 @@ The sidebar is organised into groups:
 - **Contractors** — contractor directory.
 - **Weather** — live conditions and forecast for your location.
 
-**Settings** *(administrators only)*
+**Settings** _(administrators only)_
 
 - **Configurations** — risk model, recommendations, risk levels and risk caps.
 - **User Management** — create, edit and remove user accounts.
@@ -121,11 +121,11 @@ Projects hold the basic information that assessments are based on. Each project 
 
 ### 5.1 Project lists
 
-| Tab | Shows |
-| --- | --- |
-| **Active** | Projects that are not archived and not deleted |
-| **Archived** | Archived projects (kept for reference) |
-| **Deleted** | Soft-deleted projects that can still be restored |
+| Tab          | Shows                                            |
+| ------------ | ------------------------------------------------ |
+| **Active**   | Projects that are not archived and not deleted   |
+| **Archived** | Archived projects (kept for reference)           |
+| **Deleted**  | Soft-deleted projects that can still be restored |
 
 Lists are paginated and can be searched.
 
@@ -133,18 +133,18 @@ Lists are paginated and can be searched.
 
 On **Projects → Active**, choose **Add New Project** and complete:
 
-| Field | Notes |
-| --- | --- |
-| Project name | Required, up to 255 characters |
-| Project type | Housing, Road, Bridge, Drainage / Flood Control, Public Building, Other Infrastructure |
-| Location | One of the Laguna municipalities/cities in the list |
-| Contractor | Required text |
-| Project manager | Required text |
-| Start date | Must fall between **2021-01-01 and 2026-12-31** |
-| Target completion | Must be **after** the start date |
-| Total budget | Greater than zero (PHP) |
-| Status | Active, On hold or Completed |
-| Description | Optional, up to 2000 characters |
+| Field             | Notes                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| Project name      | Required, up to 255 characters                                                         |
+| Project type      | Housing, Road, Bridge, Drainage / Flood Control, Public Building, Other Infrastructure |
+| Location          | One of the Laguna municipalities/cities in the list                                    |
+| Contractor        | Required text                                                                          |
+| Project manager   | Required text                                                                          |
+| Start date        | Must fall between **2021-01-01 and 2026-12-31**                                        |
+| Target completion | Must be **after** the start date                                                       |
+| Total budget      | Greater than zero (PHP)                                                                |
+| Status            | Active, On hold or Completed                                                           |
+| Description       | Optional, up to 2000 characters                                                        |
 
 Submit to open the new project's details page.
 
@@ -158,13 +158,13 @@ The details page contains:
 
 Actions available on the page:
 
-| Action | Effect |
-| --- | --- |
-| **Edit project** | Updates the project record and logs the changed fields |
-| **Archive** | Moves the project to the Archived tab (an optional reason can be recorded) |
-| **Unarchive** | Returns an archived project to Active |
-| **Delete** | Soft-deletes the project; it moves to the Deleted tab |
-| **Restore** | Brings a deleted project back |
+| Action           | Effect                                                                     |
+| ---------------- | -------------------------------------------------------------------------- |
+| **Edit project** | Updates the project record and logs the changed fields                     |
+| **Archive**      | Moves the project to the Archived tab (an optional reason can be recorded) |
+| **Unarchive**    | Returns an archived project to Active                                      |
+| **Delete**       | Soft-deletes the project; it moves to the Deleted tab                      |
+| **Restore**      | Brings a deleted project back                                              |
 
 ### 5.4 Rules to remember
 
@@ -193,32 +193,32 @@ Assessments also have their own result page, reachable from the project page, th
 
 ### 6.2 Progress & budget status
 
-| Field | What to enter |
-| --- | --- |
-| Planned completion | Planned progress as of the assessment date, 0–100% |
-| Actual completion | Actual progress, 0–100% |
-| Budget utilized | Percentage of the total budget spent so far, 0–100% |
-| Delays encountered | Number of delays so far |
-| Design changes | 1 = None … 5 = Extensive / major redesign |
-| Scope adjustments | 1 = None … 5 = Major scope expansion |
-| Permit issues | 1 = None … 5 = Work stopped / permit denied |
-| Material cost variance | Current material cost variance, % (may be negative) |
-| Labor cost variance | Optional, % |
-| Equipment cost variance | Optional, % |
-| Weather delay days | Days lost to weather so far |
+| Field                   | What to enter                                       |
+| ----------------------- | --------------------------------------------------- |
+| Planned completion      | Planned progress as of the assessment date, 0–100%  |
+| Actual completion       | Actual progress, 0–100%                             |
+| Budget utilized         | Percentage of the total budget spent so far, 0–100% |
+| Delays encountered      | Number of delays so far                             |
+| Design changes          | 1 = None … 5 = Extensive / major redesign           |
+| Scope adjustments       | 1 = None … 5 = Major scope expansion                |
+| Permit issues           | 1 = None … 5 = Work stopped / permit denied         |
+| Material cost variance  | Current material cost variance, % (may be negative) |
+| Labor cost variance     | Optional, %                                         |
+| Equipment cost variance | Optional, %                                         |
+| Weather delay days      | Days lost to weather so far                         |
 
 The two optional variance fields can be left blank — a blank field means **“not provided”** and is excluded from scoring, not treated as zero risk.
 
 ### 6.3 Resource availability
 
-| Field | What to enter |
-| --- | --- |
-| Required workforce | Workers needed |
-| Available workforce | Workers actually available |
-| Equipment availability | 0–100% |
-| Material delivery status | 1 = Early / on time … 5 = Critical shortage |
-| Subcontractor performance | 1 = Excellent … 5 = Very poor |
-| Cash flow status | 1 = Healthy … 5 = Critical |
+| Field                     | What to enter                               |
+| ------------------------- | ------------------------------------------- |
+| Required workforce        | Workers needed                              |
+| Available workforce       | Workers actually available                  |
+| Equipment availability    | 0–100%                                      |
+| Material delivery status  | 1 = Early / on time … 5 = Critical shortage |
+| Subcontractor performance | 1 = Excellent … 5 = Very poor               |
+| Cash flow status          | 1 = Healthy … 5 = Critical                  |
 
 ### 6.4 Risk factors
 
@@ -229,13 +229,13 @@ Two sections list the model's risk factors:
 
 Each factor is rated **1 (best) to 5 (worst)** using a scale that matches the factor, for example:
 
-| Scale | Meaning |
-| --- | --- |
-| Quality | 1 Excellent → 5 Very poor |
-| Severity | 1 None → 5 Critical |
-| Frequency | 1 Never → 5 Constantly |
-| Price change | 1 Decreased / no change → 5 More than 20% |
-| Dependency | 1 None (all local) → 5 Almost fully imported |
+| Scale        | Meaning                                      |
+| ------------ | -------------------------------------------- |
+| Quality      | 1 Excellent → 5 Very poor                    |
+| Severity     | 1 None → 5 Critical                          |
+| Frequency    | 1 Never → 5 Constantly                       |
+| Price change | 1 Decreased / no change → 5 More than 20%    |
+| Dependency   | 1 None (all local) → 5 Almost fully imported |
 
 Factors can be left blank if unknown; they are then skipped and the remaining weights are rebalanced.
 
@@ -261,22 +261,20 @@ Factors can be left blank if unknown; they are then skipped and the remaining we
 The top of the result page shows three scores, each with its level and colour:
 
 - **Overall Project Risk**
-- **Project Disruption Risk** — with its model fit value, `R²`
-- **Cost Overrun Risk** — with its model fit value, `R²`
+- **Project Disruption Risk**
+- **Cost Overrun Risk**
 
 The default risk scale:
 
-| Score | Level | Meaning |
-| --- | --- | --- |
-| ≤ 20% | Very Low | Negligible risk, no intervention required |
-| ≤ 40% | Low | Minor risk, monitoring required |
-| ≤ 60% | Moderate | Noticeable risk, mitigation recommended |
-| ≤ 80% | High | Serious risk, immediate action required |
+| Score  | Level     | Meaning                                   |
+| ------ | --------- | ----------------------------------------- |
+| ≤ 20%  | Very Low  | Negligible risk, no intervention required |
+| ≤ 40%  | Low       | Minor risk, monitoring required           |
+| ≤ 60%  | Moderate  | Noticeable risk, mitigation recommended   |
+| ≤ 80%  | High      | Serious risk, immediate action required   |
 | ≤ 100% | Very High | Critical risk, urgent intervention needed |
 
 The labels, ranges and colours are configurable by an administrator.
-
-**R²** indicates how well the model fits historical outcomes. It is interpreted as *Strong fit*, *Moderate fit* or *Weak fit* using configured thresholds.
 
 ### 7.2 How the score is produced (plain language)
 
@@ -377,13 +375,13 @@ Open **Analytics** from the sidebar. What you see depends on your role:
 
 ### 10.1 Filters
 
-| Filter | Options |
-| --- | --- |
-| **Period** | All time, Today, Last 7 days, Last 30 days, Last 3 months, Last 6 months, This year, Custom range |
-| **From / To** | Shown for a custom range; both are required and the start cannot be after the end |
-| **Project type** | All types or one type |
-| **Risk level** | All levels or one level |
-| **Location** | All municipalities or one |
+| Filter           | Options                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| **Period**       | All time, Today, Last 7 days, Last 30 days, Last 3 months, Last 6 months, This year, Custom range |
+| **From / To**    | Shown for a custom range; both are required and the start cannot be after the end                 |
+| **Project type** | All types or one type                                                                             |
+| **Risk level**   | All levels or one level                                                                           |
+| **Location**     | All municipalities or one                                                                         |
 
 Choose **Apply** to update the page. **Reset** clears everything. Your selections remain visible after applying, and invalid custom dates show a validation message instead of loading results.
 
@@ -397,12 +395,12 @@ Choose **Apply** to update the page. **Reset** clears everything. Your selection
 
 ### 10.3 Charts
 
-| Section | Charts |
-| --- | --- |
-| **Risk Distribution** | Overall Risk · Disruption Risk · Cost Overrun Risk (donut charts, coloured by level) |
-| **Assessment Trends** | Monthly Assessment Activity · Average Risk Scores Over Time |
-| **Risk Factor Insights** | Disruption Factors · Cost Overrun Factors (highest average contribution) |
-| **Projects, Locations & Users** | Projects by Overall Risk · Assessments by Project Type · Assessments by Location · Assessments by User *(admin only)* |
+| Section                         | Charts                                                                                                                |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Risk Distribution**           | Overall Risk · Disruption Risk · Cost Overrun Risk (donut charts, coloured by level)                                  |
+| **Assessment Trends**           | Monthly Assessment Activity · Average Risk Scores Over Time                                                           |
+| **Risk Factor Insights**        | Disruption Factors · Cost Overrun Factors (highest average contribution)                                              |
+| **Projects, Locations & Users** | Projects by Overall Risk · Assessments by Project Type · Assessments by Location · Assessments by User _(admin only)_ |
 
 All charts are interactive: hover or tap a segment, bar or point for exact values. Charts adapt to the screen size, and the trend charts switch from monthly to **quarterly** grouping on phones so labels stay readable.
 
@@ -453,7 +451,7 @@ Assign **Administrator** only to people who need system-wide analytics and confi
 
 Two editors:
 
-1. **Model settings** — R² values for the disruption and cost models, R² reliability thresholds (strong / moderate), overall weights for combining the two models, and the recommendation and high-severity thresholds.
+1. **Model settings** — Overall weights for combining the disruption and cost models, and the recommendation and high-severity thresholds.
 2. **Weights** — category weights and indicator weights for both models, grouped by category.
 
 Every save creates a **new version**. The latest version is used for new assessments; previous versions remain in the table for reference.
@@ -480,14 +478,14 @@ Manage the risk scale:
 
 Caps set the point at which an input counts as 100% risk during normalization:
 
-| Cap | Default | Meaning |
-| --- | --- | --- |
-| Schedule slippage | 30 points | Planned % − actual % completion |
-| Timeline lag | 30 points | Elapsed time % − actual % completion |
-| Delays | 10 delays | Number of delays encountered |
-| Budget gap | 30 points | Budget used % − actual % completion |
-| Weather delays | 30 days | Days lost to weather |
-| Cost variance | 20% | Material / labor / equipment cost variance |
+| Cap               | Default   | Meaning                                    |
+| ----------------- | --------- | ------------------------------------------ |
+| Schedule slippage | 30 points | Planned % − actual % completion            |
+| Timeline lag      | 30 points | Elapsed time % − actual % completion       |
+| Delays            | 10 delays | Number of delays encountered               |
+| Budget gap        | 30 points | Budget used % − actual % completion        |
+| Weather delays    | 30 days   | Days lost to weather                       |
+| Cost variance     | 20%       | Material / labor / equipment cost variance |
 
 Changing a cap changes how sensitive new assessments are to that input. Existing assessments are not recalculated.
 
@@ -505,7 +503,7 @@ Blank inputs are treated as “not provided”. They stay visible in the breakdo
 No category reached the recommendation threshold (41% by default). That is the expected behaviour for low-risk results.
 
 **Why is AI feedback missing?**
-AI is optional. It is reported as *not available* when no API key is configured, and *could not be generated* when the provider fails or times out. Scores and recommendations are unaffected.
+AI is optional. It is reported as _not available_ when no API key is configured, and _could not be generated_ when the provider fails or times out. Scores and recommendations are unaffected.
 
 **Can I edit a saved assessment?**
 No. Assessments are point-in-time records. Run a new assessment to capture changed conditions.
@@ -537,4 +535,4 @@ Open **Projects → Deleted** or the project's **Deleted assessments** section a
 
 ---
 
-*For setup and deployment instructions, see the [Installation guide](Installation.md).*
+_For setup and deployment instructions, see the [Installation guide](Installation.md)._

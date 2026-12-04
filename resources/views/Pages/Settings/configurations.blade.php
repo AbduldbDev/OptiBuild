@@ -15,9 +15,9 @@
             'unit' => null,
         ],
         [
-            'key' => 'rsquared',
-            'title' => 'R² & Thresholds',
-            'description' => 'Regression R² values, reliability thresholds, and overall risk scoring parameters.',
+            'key' => 'model-settings',
+            'title' => 'Model Settings',
+            'description' => 'Overall risk model weights and scoring thresholds.',
           'icon' => 'fa-solid fa-sliders',
             'route' => 'risk-settings.edit',
             'tint' => 'bg-primary-tint text-primary',
@@ -59,7 +59,6 @@
     $flow = [
         ['title' => 'Caps', 'text' => 'Inputs and category scores are limited.'],
         ['title' => 'Weights', 'text' => 'Category and indicator weights turn inputs into risk scores.'],
-        // ['title' => 'R² & Thresholds', 'text' => 'Regression reliability and scoring thresholds are applied.'],
         ['title' => 'Levels', 'text' => 'Each score is placed on the risk scale.'],
         ['title' => 'Recommendations', 'text' => 'Actions are listed for Moderate and above.'],
     ];

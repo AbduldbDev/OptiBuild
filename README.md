@@ -96,12 +96,12 @@ Blank inputs are treated as _unknown_: they are excluded and the remaining weigh
 
 Everything is configurable without code changes:
 
-| Setting                                                       | Stored in                              | Admin page                            |
-| ------------------------------------------------------------- | -------------------------------------- | ------------------------------------- |
-| Category / indicator weights, R², overall weights, thresholds | `risk_settings` (append-only versions) | Configurations → Risk Model           |
-| Risk level names, ranges, colours, interpretations            | `risk_levels`                          | Configurations → Risk Levels          |
-| Input caps used during normalization                          | `risk_caps`                            | Configurations → Risk Caps            |
-| Mitigation actions per category + severity                    | `risk_recommendations`                 | Configurations → Risk Recommendations |
+| Setting                                                   | Stored in                              | Admin page                            |
+| --------------------------------------------------------- | -------------------------------------- | ------------------------------------- |
+| Category / indicator weights, overall weights, thresholds | `risk_settings` (append-only versions) | Configurations → Risk Model           |
+| Risk level names, ranges, colours, interpretations        | `risk_levels`                          | Configurations → Risk Levels          |
+| Input caps used during normalization                      | `risk_caps`                            | Configurations → Risk Caps            |
+| Mitigation actions per category + severity                | `risk_recommendations`                 | Configurations → Risk Recommendations |
 
 Defaults seeded on a fresh install:
 
@@ -251,12 +251,12 @@ The weather page needs no key: it uses the browser's geolocation with Open-Meteo
 
 ## Documentation
 
-| Document                                                  | Contents                                                                                                                                                                                                                                        |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Installation guide](docs/Installation.md)                | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting                                                                                                                                                                         |
-| [User manual](docs/Users%20Manual.md)                     | Registration, projects, risk assessments, analytics, weather, contractors and administration                                                                                                                                                    |
-| [Risk Computation Explained](docs/Computation%20Guide.md) | **Complete guide** explaining how risk is calculated from user input to final recommendations. Covers survey weights, indicator weights, category weights, R² validation, risk caps normalization, and the full computation flow with examples. |
-| [How the System Works](docs/how-the-system-works.md)      | **Non-technical guide** explaining the MVC architecture, request flow, and how the system processes data. Perfect for clients and stakeholders with zero coding knowledge.                                                                      |
+| Document                                                  | Contents                                                                                                                                                                                                                         |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Installation guide](docs/Installation.md)                | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting                                                                                                                                                          |
+| [User manual](docs/Users%20Manual.md)                     | Registration, projects, risk assessments, analytics, weather, contractors and administration                                                                                                                                     |
+| [Risk Computation Explained](docs/Computation%20Guide.md) | **Complete guide** explaining how risk is calculated from user input to final recommendations. Covers survey weights, indicator weights, category weights, risk caps normalization, and the full computation flow with examples. |
+| [How the System Works](docs/how-the-system-works.md)      | **Non-technical guide** explaining the MVC architecture, request flow, and how the system processes data. Perfect for clients and stakeholders with zero coding knowledge.                                                       |
 
 ## License
 

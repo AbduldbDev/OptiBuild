@@ -83,8 +83,6 @@ class RiskAssessmentService
                 'cost_overrun_level' => $result['cost']['level'],
                 'overall_risk'       => $result['overall']['score'],
                 'overall_level'      => $result['overall']['level'],
-                'disruption_r2'      => $result['disruption']['r_squared'],
-                'cost_r2'            => $result['cost']['r_squared'],
 
                 'disruption_breakdown' => $result['disruption']['categories'],
                 'cost_breakdown'       => $result['cost']['categories'],
@@ -249,15 +247,12 @@ class RiskAssessmentService
         }
 
         $score = $this->weightedMean($pairs);
-        $r2    = $this->settings()['r_squared'][$model];
 
         return [
-            'label'       => $definition['label'],
-            'score'       => round($score, 2),
-            'level'       => $this->level($score)['label'],
-            'r_squared'   => $r2,
-            'reliability' => $this->reliability($r2),
-            'categories'  => $categories,
+            'label'      => $definition['label'],
+            'score'      => round($score, 2),
+            'level'      => $this->level($score)['label'],
+            'categories' => $categories,
         ];
     }
 
@@ -365,17 +360,6 @@ class RiskAssessmentService
         }
 
         return end($levels);
-    }
-
-    protected function reliability(float $r2): string
-    {
-        $t = $this->settings()['r_squared_thresholds'];
-
-        return match (true) {
-            $r2 >= $t['strong']   => 'Strong fit',
-            $r2 >= $t['moderate'] => 'Moderate fit',
-            default               => 'Weak fit',
-        };
     }
 
     /** Time elapsed (up to $asOf, default today) as a % of the planned duration (0-100). */

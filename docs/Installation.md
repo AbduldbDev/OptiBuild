@@ -132,13 +132,13 @@ php artisan migrate --seed
 
 This creates all tables and runs the seeders in this order:
 
-| Seeder                     | What it creates                                                        |
-| -------------------------- | ---------------------------------------------------------------------- |
-| `RiskSettingSeeder`        | Version 1 of the risk model settings (R², overall weights, thresholds) |
-| `UserSeeder`               | The default administrator account (`admin@optibuild.com`)              |
-| `RiskRecommendationSeeder` | Default mitigation actions per category and severity                   |
-| `RiskCapSeeder`            | Default input caps used for normalization                              |
-| `RiskLevelSeeder`          | The five default risk levels (Very Low → Very High)                    |
+| Seeder                     | What it creates                                                    |
+| -------------------------- | ------------------------------------------------------------------ |
+| `RiskSettingSeeder`        | Version 1 of the risk model settings (overall weights, thresholds) |
+| `UserSeeder`               | The default administrator account (`admin@optibuild.com`)          |
+| `RiskRecommendationSeeder` | Default mitigation actions per category and severity               |
+| `RiskCapSeeder`            | Default input caps used for normalization                          |
+| `RiskLevelSeeder`          | The five default risk levels (Very Low → Very High)                |
 
 Notes:
 

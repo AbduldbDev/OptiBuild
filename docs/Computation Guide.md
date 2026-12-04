@@ -91,9 +91,7 @@ INPUT (User)              PROCESSING (System)           OUTPUT (Results)
 
 ## Detailed Steps
 
-### 🎯 Important: Understanding R² (Model Accuracy)
-
-Before we dive into the step-by-step calculations, it's crucial to understand **R² and its role in the system**.
+### Step 1: Normalize Indicators (0-100 Scale)
 
 #### What is R²?
 

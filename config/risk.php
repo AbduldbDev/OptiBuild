@@ -377,8 +377,6 @@ return [
 
     // Fallbacks used only when the database tables are unavailable (e.g. before
     // the first migration). The seeded rows are the source of truth at runtime.
-    'r_squared' => ['disruption' => 0.72, 'cost' => 0.68],
-    'r_squared_thresholds' => ['strong' => 0.70, 'moderate' => 0.50],
     'overall_weights' => ['disruption' => 0.50, 'cost' => 0.50],
     'recommendation_threshold' => 41,
     'high_threshold' => 61,

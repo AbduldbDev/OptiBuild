@@ -104,7 +104,7 @@
                             Primary Purpose: Risk Analysis
                         </h4>
                         <ul class="list-disc list-inside space-y-1 text-text-secondary ml-2 sm:ml-4">
-                            <li>Calculate risk scores using survey-validated models (R² = 0.68-0.72)</li>
+                            <li>Calculate risk scores using survey-validated models</li>
                             <li>Identify high-risk areas requiring immediate attention</li>
                             <li>Generate AI-powered mitigation recommendations specific to your project</li>
                             <li>Track risk trends over time by comparing multiple assessments</li>
@@ -325,7 +325,7 @@
                     <li>Allow OptiBuild to <strong class="text-text-primary">collect and store</strong> your 61 risk
                         assessment inputs and computed results</li>
                     <li>Allow the system to <strong class="text-text-primary">process your data</strong> using
-                        validated risk models (R² = 0.68-0.72)</li>
+                        validated risk models</li>
                     <li>Allow <strong class="text-text-primary">Google Gemini API</strong> to generate recommendations
                         based on risk scores (personal info NOT shared)</li>
                     <li>Allow <strong class="text-text-primary">project team members</strong> to view assessment
