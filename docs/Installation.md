@@ -278,25 +278,36 @@ Work through this checklist:
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Open `/login`                                 | Login page loads fully styled (no unstyled HTML)                                                                                  |
 | Sign in as `admin@optibuild.com` / `password` | Redirected to the dashboard with a welcome message                                                                                |
+| Sign in as `user@optibuild.com` / `password`  | Regular user can access dashboard and create projects                                                                             |
 | Sidebar                                       | Dashboard, Projects, Analytics, Contractors, Weather, Configurations, User Management                                             |
 | Create a project                              | Project appears under **Projects → Active**                                                                                       |
 | Run a risk assessment                         | Loader appears, then the result page shows overall/disruption/cost scores, levels, recommendations and AI status                  |
 | Analytics                                     | Stat cards and 11 charts render after the skeletons                                                                               |
 | Weather                                       | Browser asks for location permission; current, hourly and 7-day data load                                                         |
-| Register a second account                     | OTP email arrives (or is written to the log with `MAIL_MAILER=log`); after verification the account can sign in as a regular user |
+| Register a third account                      | OTP email arrives (or is written to the log with `MAIL_MAILER=log`); after verification the account can sign in as a regular user |
 | `php artisan about`                           | No configuration or database errors                                                                                               |
 
 ---
 
 ## Default accounts
 
-| Account       | Email                 | Password   | Role  |
-| ------------- | --------------------- | ---------- | ----- |
-| Administrator | `admin@optibuild.com` | `password` | admin |
+The seeder creates two accounts for testing:
+
+| Account       | Email                 | Password   | Role  | Purpose                                   |
+| ------------- | --------------------- | ---------- | ----- | ----------------------------------------- |
+| Administrator | `admin@optibuild.com` | `password` | admin | Full system access and user management    |
+| User Account  | `user@optibuild.com`  | `password` | user  | Regular user for testing user permissions |
+
+**Both accounts:**
+
+- Have `is_verified` set to `true` (no OTP verification needed)
+- Have complete profiles (`is_profile_complete = true`)
+- Use functional role: **Project Manager**
+- Use category: **Government**
 
 Public registration creates regular **user** accounts only. Additional administrators are created from **Settings → User Management** (the new account receives a random password by email).
 
-**Change the default password immediately in any shared or deployed environment.**
+**Change the default passwords immediately in any shared or deployed environment.**
 
 ---
 

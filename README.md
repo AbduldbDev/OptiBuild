@@ -204,17 +204,18 @@ Open <http://127.0.0.1:8000>, sign in with the seeded administrator account belo
 
 ---
 
-## Default account
+## Default accounts
 
-The `UserSeeder` creates one administrator on a fresh install:
+The `UserSeeder` creates two test accounts on a fresh install:
 
-| Field    | Value                 |
-| -------- | --------------------- |
-| Email    | `admin@optibuild.com` |
-| Password | `password`            |
-| Role     | Administrator         |
+| Role          | Email                 | Password   | Access Level                   |
+| ------------- | --------------------- | ---------- | ------------------------------ |
+| Administrator | `admin@optibuild.com` | `password` | Full system access + user mgmt |
+| User Account  | `user@optibuild.com`  | `password` | Standard user permissions      |
 
-**Change this password before deploying anywhere beyond a local development machine.**
+**Both accounts are pre-verified and have complete profiles for immediate testing.**
+
+**Change these passwords before deploying anywhere beyond a local development machine.**
 
 Public registration always creates a **user** account. Administrators can create additional accounts (including admins) from **Settings → User Management**; new accounts receive a randomly generated password by email.
 
