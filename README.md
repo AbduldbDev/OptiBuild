@@ -36,16 +36,16 @@ The risk model is calibrated for construction projects in **Laguna Province, Phi
 
 ## Key features
 
-| Area | What it does |
-| --- | --- |
-| **Accounts** | Email/password registration with 6-digit email OTP verification, password reset, role-based access. |
-| **Projects** | Full project lifecycle: active, archived and deleted tabs, soft delete + restore, edit history log, archive reasons. |
-| **Risk assessment** | Guided form covering progress/budget, resources and 30+ rated risk factors; computes disruption, cost overrun and overall risk with recommendations. |
-| **AI feedback** *(optional)* | Supplementary Gemini analysis of the computed result. It explains the scores and adds suggestions; it never changes them. |
-| **Analytics** | Role-scoped dashboard with up to 11 interactive ApexCharts, period/type/level/location filters, stat cards and a recent-assessments table. |
-| **Contractors** | Contractor directory with PCAB licence status, classification, services and contact details. |
-| **Weather** | Live conditions, hourly and 7-day forecasts based on the device's location. |
-| **Administration** | User management plus system configuration for risk weights, recommendations, levels and caps. |
+| Area                         | What it does                                                                                                                                         |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Accounts**                 | Email/password registration with 6-digit email OTP verification, password reset, role-based access.                                                  |
+| **Projects**                 | Full project lifecycle: active, archived and deleted tabs, soft delete + restore, edit history log, archive reasons.                                 |
+| **Risk assessment**          | Guided form covering progress/budget, resources and 30+ rated risk factors; computes disruption, cost overrun and overall risk with recommendations. |
+| **AI feedback** _(optional)_ | Supplementary Gemini analysis of the computed result. It explains the scores and adds suggestions; it never changes them.                            |
+| **Analytics**                | Role-scoped dashboard with up to 11 interactive ApexCharts, period/type/level/location filters, stat cards and a recent-assessments table.           |
+| **Contractors**              | Contractor directory with PCAB licence status, classification, services and contact details.                                                         |
+| **Weather**                  | Live conditions, hourly and 7-day forecasts based on the device's location.                                                                          |
+| **Administration**           | User management plus system configuration for risk weights, recommendations, levels and caps.                                                        |
 
 ### Analytics at a glance
 
@@ -61,17 +61,17 @@ Administrators see system-wide analytics; regular users only see their own asses
 
 ## Roles
 
-| Capability | User | Administrator |
-| --- | :---: | :---: |
-| Register, sign in, manage own password | ✅ | ✅ |
-| Create and manage own projects | ✅ | ✅ |
-| Run and view risk assessments | ✅ | ✅ |
-| View own analytics | ✅ | ✅ |
-| View system-wide analytics | — | ✅ |
-| View contractors | ✅ | ✅ |
-| Add / edit / delete contractors | — | ✅ |
-| Manage user accounts | — | ✅ |
-| Configure the risk model, levels, caps and recommendations | — | ✅ |
+| Capability                                                 | User | Administrator |
+| ---------------------------------------------------------- | :--: | :-----------: |
+| Register, sign in, manage own password                     |  ✅  |      ✅       |
+| Create and manage own projects                             |  ✅  |      ✅       |
+| Run and view risk assessments                              |  ✅  |      ✅       |
+| View own analytics                                         |  ✅  |      ✅       |
+| View system-wide analytics                                 |  —   |      ✅       |
+| View contractors                                           |  ✅  |      ✅       |
+| Add / edit / delete contractors                            |  —   |      ✅       |
+| Manage user accounts                                       |  —   |      ✅       |
+| Configure the risk model, levels, caps and recommendations |  —   |      ✅       |
 
 Roles are stored in `users.user_type` (`user` or `admin`) and enforced by the `UserType` middleware on every protected route. Navigation items are also filtered per role.
 
@@ -92,26 +92,26 @@ Scoring steps:
 4. **Overall score** = weighted mean of the disruption and cost scores (50/50 by default).
 5. **Classification** — each score is matched against the configured risk levels.
 
-Blank inputs are treated as *unknown*: they are excluded and the remaining weights are renormalized, so a missing optional field never lowers the score as if it were zero risk.
+Blank inputs are treated as _unknown_: they are excluded and the remaining weights are renormalized, so a missing optional field never lowers the score as if it were zero risk.
 
 Everything is configurable without code changes:
 
-| Setting | Stored in | Admin page |
-| --- | --- | --- |
-| Category / indicator weights, R², overall weights, thresholds | `risk_settings` (append-only versions) | Configurations → Risk Model |
-| Risk level names, ranges, colours, interpretations | `risk_levels` | Configurations → Risk Levels |
-| Input caps used during normalization | `risk_caps` | Configurations → Risk Caps |
-| Mitigation actions per category + severity | `risk_recommendations` | Configurations → Risk Recommendations |
+| Setting                                                       | Stored in                              | Admin page                            |
+| ------------------------------------------------------------- | -------------------------------------- | ------------------------------------- |
+| Category / indicator weights, R², overall weights, thresholds | `risk_settings` (append-only versions) | Configurations → Risk Model           |
+| Risk level names, ranges, colours, interpretations            | `risk_levels`                          | Configurations → Risk Levels          |
+| Input caps used during normalization                          | `risk_caps`                            | Configurations → Risk Caps            |
+| Mitigation actions per category + severity                    | `risk_recommendations`                 | Configurations → Risk Recommendations |
 
 Defaults seeded on a fresh install:
 
-| Score | Level | Colour |
-| --- | --- | --- |
-| ≤ 20 | Very Low | Green |
-| ≤ 40 | Low | Light green |
-| ≤ 60 | Moderate | Yellow |
-| ≤ 80 | High | Orange |
-| ≤ 100 | Very High | Red |
+| Score | Level     | Colour      |
+| ----- | --------- | ----------- |
+| ≤ 20  | Very Low  | Green       |
+| ≤ 40  | Low       | Light green |
+| ≤ 60  | Moderate  | Yellow      |
+| ≤ 80  | High      | Orange      |
+| ≤ 100 | Very High | Red         |
 
 Recommendations are listed for categories at or above the recommendation threshold (41% by default); 61% and above is treated as high severity. Changes apply to assessments created afterwards — saved assessments keep their original scores, levels and recommendations.
 
@@ -119,18 +119,18 @@ Recommendations are listed for categories at or above the recommendation thresho
 
 ## Tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Backend | PHP 8.2+, Laravel 12 |
-| Database | MySQL / MariaDB |
-| Views | Blade components |
-| Styling | Tailwind CSS 4, custom design tokens (`resources/css/app.css`) |
-| Build tool | Vite 7 |
-| Charts | ApexCharts 3.54 (vendored locally in `public/vendor/apexcharts.min.js`) |
-| Icons / fonts | Font Awesome 6, Google Fonts (Poppins) |
-| Page scripts | Vanilla JS modules in `public/js/` (not bundled by Vite) |
-| Mail | SMTP (Gmail by default) for OTP, password reset and new-account emails |
-| AI (optional) | Google Gemini via HTTPS |
+| Layer         | Technology                                                              |
+| ------------- | ----------------------------------------------------------------------- |
+| Backend       | PHP 8.2+, Laravel 12                                                    |
+| Database      | MySQL / MariaDB                                                         |
+| Views         | Blade components                                                        |
+| Styling       | Tailwind CSS 4, custom design tokens (`resources/css/app.css`)          |
+| Build tool    | Vite 7                                                                  |
+| Charts        | ApexCharts 3.54 (vendored locally in `public/vendor/apexcharts.min.js`) |
+| Icons / fonts | Font Awesome 6, Google Fonts (Poppins)                                  |
+| Page scripts  | Vanilla JS modules in `public/js/` (not bundled by Vite)                |
+| Mail          | SMTP (Gmail by default) for OTP, password reset and new-account emails  |
+| AI (optional) | Google Gemini via HTTPS                                                 |
 
 The app is responsive from small phones to wide desktops. Trend charts aggregate to quarters below 640px, chart cards shrink safely inside their grid tracks, and the recent-assessments table scrolls horizontally on narrow screens instead of widening the page.
 
@@ -208,11 +208,11 @@ Open <http://127.0.0.1:8000>, sign in with the seeded administrator account belo
 
 The `UserSeeder` creates one administrator on a fresh install:
 
-| Field | Value |
-| --- | --- |
-| Email | `admin@com` |
-| Password | `password` |
-| Role | Administrator |
+| Field    | Value         |
+| -------- | ------------- |
+| Email    | `admin@com`   |
+| Password | `password`    |
+| Role     | Administrator |
 
 **Change this password before deploying anywhere beyond a local development machine.**
 
@@ -224,15 +224,15 @@ Public registration always creates a **user** account. Administrators can create
 
 The most relevant `.env` values:
 
-| Variable | Purpose |
-| --- | --- |
-| `APP_NAME`, `APP_URL` | Application name and base URL |
-| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection (default database name: `optibuild`) |
-| `MAIL_*` | SMTP credentials — required for OTP verification, password reset and new-account emails |
-| `RISK_AI_ENABLED` | Set `true` to enable AI feedback (the example file ships with it disabled); requires `GEMINI_API_KEY` |
-| `RISK_AI_PROVIDER` | `gemini` (default) |
-| `GEMINI_API_KEY` | Gemini API key — AI is reported as unavailable when blank |
-| `GEMINI_MODEL` | Gemini model name (default `gemini-3.1-flash-lite`) |
+| Variable                                                                           | Purpose                                                                                               |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `APP_NAME`, `APP_URL`                                                              | Application name and base URL                                                                         |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection (default database name: `optibuild`)                                                 |
+| `MAIL_*`                                                                           | SMTP credentials — required for OTP verification, password reset and new-account emails               |
+| `RISK_AI_ENABLED`                                                                  | Set `true` to enable AI feedback (the example file ships with it disabled); requires `GEMINI_API_KEY` |
+| `RISK_AI_PROVIDER`                                                                 | `gemini` (default)                                                                                    |
+| `GEMINI_API_KEY`                                                                   | Gemini API key — AI is reported as unavailable when blank                                             |
+| `GEMINI_MODEL`                                                                     | Gemini model name (default `gemini-3.1-flash-lite`)                                                   |
 
 For local development without a mail server, set `MAIL_MAILER=log` and read OTP codes from `storage/logs/laravel.log`.
 
@@ -242,12 +242,11 @@ The weather page needs no key: it uses the browser's geolocation with Open-Meteo
 
 ## Documentation
 
-| Document | Contents |
-| --- | --- |
-| [Installation guide](docs/Installation.md) | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting |
-| [User manual](docs/Users%20Manual.md) | Registration, projects, risk assessments, analytics, weather, contractors and administration |
-
----
+| Document                                                  | Contents                                                                                                                                                                                                                                        |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Installation guide](docs/Installation.md)                | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting                                                                                                                                                                         |
+| [User manual](docs/Users%20Manual.md)                     | Registration, projects, risk assessments, analytics, weather, contractors and administration                                                                                                                                                    |
+| [Risk Computation Explained](docs/Computation%20Guide.md) | **Complete guide** explaining how risk is calculated from user input to final recommendations. Covers survey weights, indicator weights, category weights, R² validation, risk caps normalization, and the full computation flow with examples. |
 
 ## License
 
