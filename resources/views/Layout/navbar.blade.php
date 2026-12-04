@@ -25,11 +25,11 @@
             <span class="material-symbols-outlined text-[18px]">location_city</span>
             <span class="font-caption text-caption font-medium">Province of Laguna</span>
         </div>
-        <button
+        {{-- <button
             class="cursor-pointer w-9 h-9 rounded-full hover:bg-surface-container-low flex items-center justify-center text-text-secondary transition-colors"
             type="button">
             <span class="material-symbols-outlined text-[20px]">notifications</span>
-        </button>
+        </button> --}}
         <div class="relative">
             <button type="button" id="profile-menu-toggle" aria-label="Open profile menu" aria-haspopup="true"
                 aria-expanded="false"
