@@ -128,7 +128,7 @@ return [
     ],
 
     'factors' => [
-        // --- Disruption (SOP 1) - Survey-based factors only ---
+        // --- Project Disruption Risk Factors ---
         // Project Management Practices (PMP)
         'planning_accuracy'        => ['label' => 'Inadequate initial project planning',                            'scale' => 'severity',  'model' => 'disruption', 'category' => 'project_management'],  // PMP1
         'schedule_realism'         => ['label' => 'Unrealistic project schedules',                                   'scale' => 'severity',  'model' => 'disruption', 'category' => 'project_management'],  // PMP2
@@ -166,7 +166,7 @@ return [
         'political_interference'   => ['label' => 'Political interference',                                           'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],  // PEF3
         'economic_conditions'      => ['label' => 'External economic conditions',                                     'scale' => 'severity',  'model' => 'disruption', 'category' => 'political'],  // PEF4
 
-        // --- Cost Overrun (SOP 2) - Survey-based factors only ---
+        // --- Cost Overrun Risk Factors ---
         // Material Price Fluctuations (MPF)
         'steel_price_fluctuation'  => ['label' => 'Structural steel price fluctuations',                             'scale' => 'severity',  'model' => 'cost', 'category' => 'material_price'],  // MPF1
         'cement_price_increase'    => ['label' => 'Cement and concrete price increases',                             'scale' => 'severity',  'model' => 'cost', 'category' => 'material_price'],  // MPF2
@@ -217,7 +217,7 @@ return [
     */
     'models' => [
 
-        // SOP 1 - Project disruptions - Survey-based indicators only (N=390)
+        // Project Disruption Risk Model - Weighted aggregation of risk indicators
         'disruption' => [
             'label' => 'Project Disruption Risk',
             'categories' => [
@@ -285,7 +285,7 @@ return [
             ],
         ],
 
-        // SOP 2 - Cost overruns - Survey-based indicators only (N=390)
+        // Cost Overrun Risk Model - Weighted aggregation of cost risk indicators
         'cost' => [
             'label' => 'Cost Overrun Risk',
             'categories' => [

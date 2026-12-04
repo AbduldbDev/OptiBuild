@@ -64,8 +64,8 @@
 
             <section
                 class="bg-surface rounded-[20px] shadow-[0_4px_24px_rgba(23,69,121,0.06)] p-space-lg md:p-space-xl flex flex-col gap-space-lg">
-                <x-form.input name="remarks" label="Reason for change" placeholder="e.g. Weights updated from RII results"
-                    :value="old('remarks')" hint="Optional. Shown in the version history." />
+                {{-- <x-form.input name="remarks" label="Reason for change" placeholder="e.g. Weights updated from RII results"
+                    :value="old('remarks')" hint="Optional. Shown in the version history." /> --}}
 
                 <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-space-sm">
                     <x-ui.button-cancel text="Cancel" />

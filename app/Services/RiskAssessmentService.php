@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
  *   Weighted aggregation        : category risk = sum(sub risk x weight)
  *   Final score                 : model risk    = sum(category risk x weight), normalized to 0-100
  *
- * Two models (disruption = SOP 1, cost overrun = SOP 2) are combined into an overall index.
+ * Two independent risk models (disruption and cost overrun) are calculated separately.
  * R², overall weights and recommendation thresholds come from the risk_settings table
  * (seeded from config/risk.php). Everything else still comes from config/risk.php.
  *

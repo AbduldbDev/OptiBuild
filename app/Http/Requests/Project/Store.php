@@ -36,8 +36,8 @@ class Store extends FormRequest
     {
         return [
             'location.in'                => 'Select a city or municipality in Laguna.',
-            'start_date.after_or_equal'  => 'The study covers projects from ' . config('risk.scope_years.from') . ' onward.',
-            'start_date.before_or_equal' => 'The study covers projects up to ' . config('risk.scope_years.to') . '.',
+            'start_date.after_or_equal'  => 'The system supports projects from ' . config('risk.scope_years.from') . ' onward.',
+            'start_date.before_or_equal' => 'The system supports projects up to ' . config('risk.scope_years.to') . '.',
         ];
     }
 }

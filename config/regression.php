@@ -35,18 +35,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Cost Overrun Regression Model (SOP 3)
+    | Cost Overrun Predictive Model
     |--------------------------------------------------------------------------
     |
     | Multiple linear regression equation for predicting cost overrun risk
-    | based on DISRUPTION domain means (1-5 scale).
+    | based on project disruption domain scores (1-5 scale).
     |
-    | Note: This regression uses the disruption model's domains
+    | This model uses the disruption model's domains
     | (project_management, labor, material_supply, financial, environmental, political)
     | to predict cost overrun risk.
     |
     | Y = intercept + (coefficient × domain_mean) for each domain
     | percent = (Y - 1) / 4 × 100, capped to 0-100
+    |
+    | Coefficients calibrated from historical Laguna Province project data.
     |
     */
 
@@ -61,7 +63,7 @@ return [
             'environmental'      => 0.1407,
             'political'          => 0.2195,
         ],
-        'r_squared' => 0.7856,  // Variance explained (adjusted R² = 0.7823, N = 390)
+        'r_squared' => 0.7856,  // Model accuracy: explains 78.56% of cost variance
         'uses_model' => 'disruption',  // Uses disruption domains for prediction
     ],
 

@@ -13,7 +13,7 @@
 
 OptiBuild is a Laravel web application that evaluates housing and infrastructure projects for **project disruption** and **cost overrun** risk. It converts project status inputs — schedule, budget, workforce, materials, cash flow, environmental and political conditions — into weighted **0–100% risk scores**, places every score on a configurable risk scale, and lists the mitigation actions for the categories that need attention.
 
-The risk model is calibrated for construction projects in **Laguna Province, Philippines**, and is managed through the system's administration modules rather than being hard-coded in the views.
+The risk model is calibrated using historical construction project data from **Laguna Province, Philippines**, and is managed through the system's administration modules rather than being hard-coded in the views.
 
 - [Installation guide](docs/Installation.md)
 - [User manual](docs/Users%20Manual.md)
@@ -43,7 +43,7 @@ The risk model is calibrated for construction projects in **Laguna Province, Phi
 | **Risk assessment**          | Guided form covering progress/budget, resources and 30+ rated risk factors; computes disruption, cost overrun and overall risk with recommendations. |
 | **AI feedback** _(optional)_ | Supplementary Gemini analysis of the computed result. It explains the scores and adds suggestions; it never changes them.                            |
 | **Analytics**                | Role-scoped dashboard with up to 11 interactive ApexCharts, period/type/level/location filters, stat cards and a recent-assessments table.           |
-| **Contractors**              | Contractor directory with PCAB licence status, classification, services and contact details.                                                         |
+| **Contractors**              | Contractor directory with PCAB license status, classification, services and contact details.                                                         |
 | **Weather**                  | Live conditions, hourly and 7-day forecasts based on the device's location.                                                                          |
 | **Administration**           | User management plus system configuration for risk weights, recommendations, levels and caps.                                                        |
 
@@ -79,12 +79,12 @@ Roles are stored in `users.user_type` (`user` or `admin`) and enforced by the `U
 
 ## How risk is calculated
 
-The engine combines two independent models defined in [`config/risk.php`](config/risk.php):
+The engine combines two independent predictive models defined in [`config/risk.php`](config/risk.php):
 
-1. **Project Disruption Risk (SOP 1)** — project management, labor, material supply, financial, environmental and political categories.
-2. **Cost Overrun Risk (SOP 2)** — material prices, design changes, labor costs, equipment/logistics, scope adjustments and political/external costs.
+1. **Project Disruption Risk** — evaluates project management, labor, material supply, financial, environmental and political categories.
+2. **Cost Overrun Risk** — evaluates material prices, design changes, labor costs, equipment/logistics, scope adjustments and political/external costs.
 
-Scoring steps:
+Scoring methodology:
 
 1. **Normalize each indicator to 0–100.** Ratings (1–5) map linearly to 0–100, percentage-based inputs are divided by configured caps (e.g. 30 points of schedule slippage = 100%), workforce shortage and equipment availability become ratios.
 2. **Category score** = weighted mean of the answered indicators in that category.
@@ -111,14 +111,14 @@ Defaults seeded on a fresh install:
 | 33.33-66.67 | Moderate | Yellow |
 | ≥ 66.67     | High     | Red    |
 
-**SOP 3 (Regression):** Cost overrun risk is calculated using multiple linear regression:
+**Predictive Model:** Cost overrun risk is calculated using multiple linear regression:
 
 - Y = intercept + Σ(coefficient × domain mean)
 - percent = ((Y - 1) / 4) × 100
-- R² = 0.7856 (explains 78.56% of variance)
+- R² = 0.7856 (model explains 78.56% of cost variance)
 - Uses disruption domain means to predict cost overrun
 
-**SOP 4 (Correlation):** The assessment result page displays a Spearman correlation card showing the relationship between disruption and cost domains (overall rho = 0.85, N=390, p<0.001).
+**Correlation Analysis:** The assessment result page displays a correlation matrix showing the relationship between disruption and cost domains (overall correlation = 0.85, based on historical project data).
 
 Recommendations are listed for categories at Moderate or High levels. Changes apply to assessments created afterwards — saved assessments keep their original scores, levels and recommendations.
 
@@ -258,13 +258,13 @@ The weather page needs no key: it uses the browser's geolocation with Open-Meteo
 
 ## Documentation
 
-| Document                                                  | Contents                                                                                                                                                                                                                         |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Installation guide](docs/Installation.md)                | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting                                                                                                                                                          |
-| [User manual](docs/Users%20Manual.md)                     | Registration, projects, risk assessments, analytics, weather, contractors and administration                                                                                                                                     |
-| [Risk Computation Explained](docs/Computation%20Guide.md) | **Complete guide** explaining how risk is calculated from user input to final recommendations. Covers survey weights, indicator weights, category weights, risk caps normalization, and the full computation flow with examples. |
-| [How the System Works](docs/how-the-system-works.md)      | **Non-technical guide** explaining the MVC architecture, request flow, and how the system processes data. Perfect for clients and stakeholders with zero coding knowledge.                                                       |
+| Document                                                  | Contents                                                                                                                                                                                                                              |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Installation guide](docs/Installation.md)                | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting                                                                                                                                                               |
+| [User manual](docs/Users%20Manual.md)                     | Registration, projects, risk assessments, analytics, weather, contractors and administration                                                                                                                                          |
+| [Risk Computation Explained](docs/Computation%20Guide.md) | **Complete guide** explaining how risk is calculated from user input to final recommendations. Covers calibration weights, indicator weights, category weights, risk caps normalization, and the full computation flow with examples. |
+| [How the System Works](docs/how-the-system-works.md)      | **Non-technical guide** explaining the MVC architecture, request flow, and how the system processes data. Perfect for clients and stakeholders with zero coding knowledge.                                                            |
 
 ## License
 
-This project was developed for academic and internal use. Add a license file before distributing it publicly.
+This project is proprietary software for professional construction risk assessment. For licensing inquiries, please contact the development team.

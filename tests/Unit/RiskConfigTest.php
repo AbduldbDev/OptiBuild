@@ -1,6 +1,6 @@
 <?php
 
-it('defines the study scope years in the right order', function () {
+it('defines the system scope years in the right order', function () {
     $scope = config('risk.scope_years');
 
     expect($scope['from'])->toBeInt()

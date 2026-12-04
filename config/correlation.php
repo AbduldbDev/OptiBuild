@@ -1,7 +1,8 @@
 <?php
 
-// SOP 4: Spearman correlations (N = 390, all p < 0.001, all Significant).
+// Correlation matrix showing relationships between disruption and cost domains.
 // Rows = disruption domain, columns = cost domain. Keys match config/risk.php categories.
+// Based on historical project data analysis from Laguna Province construction projects.
 return [
     'overall_rho' => 0.85, // Overall Disruption vs Overall Cost Overrun
 

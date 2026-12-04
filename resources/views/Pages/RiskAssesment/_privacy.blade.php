@@ -50,7 +50,7 @@
                         <h4 class="text-[12px] lg:text-[11px] font-semibold text-text-primary mb-2">Your Risk Assessment
                             Inputs</h4>
                         <ul class="list-disc list-inside space-y-1 text-text-secondary">
-                            <li><strong>61 Risk Indicators:</strong> Your ratings (1-5 scale) for 55 survey questions
+                            <li><strong>61 Risk Indicators:</strong> Your ratings (1-5 scale) for 55 risk factor questions
                                 plus 6 computed metrics (schedule slippage, weather delays, budget gaps, cost variances,
                                 delays count, timeline lag)</li>
                             <li><strong>Project Progress Data:</strong> Planned completion %, actual completion %,
@@ -104,7 +104,7 @@
                             Primary Purpose: Risk Analysis
                         </h4>
                         <ul class="list-disc list-inside space-y-1 text-text-secondary ml-2 sm:ml-4">
-                            <li>Calculate risk scores using survey-validated models</li>
+                            <li>Calculate risk scores using industry-validated predictive models</li>
                             <li>Identify high-risk areas requiring immediate attention</li>
                             <li>Generate AI-powered mitigation recommendations specific to your project</li>
                             <li>Track risk trends over time by comparing multiple assessments</li>
@@ -122,7 +122,7 @@
                             <li><strong>Aggregated Analytics:</strong> Generate statistics on common risk patterns
                                 across projects (e.g., "80% of road projects face material delays")</li>
                             <li><strong>Model Validation:</strong> Compare predicted risks vs. actual outcomes to
-                                improve accuracy (always anonymized for research)</li>
+                                improve accuracy (always anonymized for continuous improvement)</li>
                             <li><strong>System Enhancement:</strong> Identify which risk factors are most critical to
                                 Laguna projects for model refinement</li>
                         </ul>
@@ -255,7 +255,7 @@
                         <li class="flex items-start gap-2">
                             <i class="fa-solid fa-check text-primary mt-1 flex-shrink-0" aria-hidden="true"></i>
                             <div><strong class="text-text-primary">Object:</strong> Opt out of using your data for model
-                                validation research (anonymized data only)</div>
+                                validation and system improvements (anonymized data only)</div>
                         </li>
                     </ul>
                 </div>

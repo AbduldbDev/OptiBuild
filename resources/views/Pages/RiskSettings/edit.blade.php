@@ -62,8 +62,8 @@
 
             <hr class="relative border-border/60">
 
-            <x-form.input name="remarks" label="Reason for change" placeholder="e.g. Updated weights based on recent project data"
-                :value="old('remarks')" hint="Optional. Shown in the version history." />
+            {{-- <x-form.input name="remarks" label="Reason for change" placeholder="e.g. Updated weights based on recent project data"
+                :value="old('remarks')" hint="Optional. Shown in the version history." /> --}}
 
             <div class="relative flex flex-col-reverse sm:flex-row sm:flex-row sm:justify-end gap-space-sm pt-space-sm">
                 <x-ui.button-cancel text="Cancel" />

@@ -5,7 +5,7 @@ namespace App\Services;
 class RegressionService
 {
     /**
-     * Calculate cost overrun risk using SOP 3 regression model.
+     * Calculate cost overrun risk using predictive regression model.
      *
      * @param array $rawRatings Raw 1-5 ratings from the form factors array
      * @return array ['score' => percent, 'level' => string, 'y' => float, 'domain_means' => array, 'details' => array]
