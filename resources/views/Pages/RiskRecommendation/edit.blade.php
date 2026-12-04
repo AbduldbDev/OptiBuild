@@ -27,7 +27,7 @@
                     :value="old('category_key', $recommendation->category_key)" :options="collect($categories)->mapWithKeys(fn($cat, $key) => [$key => $cat['label']])->all()" />
 
                 <x-form.select name="severity" label="Applies When Risk Is" required placeholder="Select severity"
-                    :value="old('severity', $recommendation->severity)" :options="\App\Models\RiskRecommendation::SEVERITIES" />
+                    :value="old('severity', $recommendation->severity)" :options="\App\Models\Riskrecommendation::SEVERITIES" />
 
                 <x-form.textarea name="action" label="Recommendation" required
                     placeholder="e.g. Set aside a contingency for permit fees, taxes, and regulatory charges."

@@ -2,7 +2,7 @@
 
 use App\Models\RiskCap;
 use App\Models\RiskLevel;
-use App\Models\RiskRecommendation;
+use App\Models\Riskrecommendation;
 use App\Models\RiskSetting;
 
 function riskSettingsPayload(array $overrides = []): array

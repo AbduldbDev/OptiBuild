@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\RiskRecommendation;
+use App\Models\Riskrecommendation;
 use Illuminate\Database\Seeder;
 
 /**

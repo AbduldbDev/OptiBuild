@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\RiskRecommendation;
+use App\Models\Riskrecommendation;
 use Illuminate\Support\Facades\Auth;
 
 

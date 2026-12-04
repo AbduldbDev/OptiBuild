@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\RiskRecommendation\Store;
-use App\Models\RiskRecommendation;
+use App\Models\Riskrecommendation;
 use Illuminate\Http\Request;
 use App\Services\RiskRecommendationService;
 

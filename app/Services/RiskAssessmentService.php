@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\RiskAssessment;
 use App\Models\RiskCap;
 use App\Models\RiskLevel;
-use App\Models\RiskRecommendation;
+use App\Models\Riskrecommendation;
 use App\Models\RiskSetting;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;

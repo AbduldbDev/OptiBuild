@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\RiskRecommendation;
+use App\Models\Riskrecommendation;
 use App\Models\RiskLevel;
 use App\Models\RiskCap;
 use App\Models\RiskSetting;
@@ -15,7 +15,7 @@ class SettingController extends Controller
         $weights = \App\Models\RiskWeight::latestVersion();
 
         $lastUpdated = fn($model) => $model::latest('updated_at')->first()?->updated_at;
-        $lastWeightUpdate = $weights > 0 
+        $lastWeightUpdate = $weights > 0
             ? \App\Models\RiskWeight::where('version', $weights)->latest('updated_at')->first()?->updated_at
             : null;
 

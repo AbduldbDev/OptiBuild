@@ -4,7 +4,7 @@ namespace App\Http\Requests\RiskRecommendation;
 
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Models\RiskRecommendation;
+use App\Models\Riskrecommendation;
 
 class Store extends FormRequest
 {
