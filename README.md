@@ -208,11 +208,11 @@ Open <http://127.0.0.1:8000>, sign in with the seeded administrator account belo
 
 The `UserSeeder` creates one administrator on a fresh install:
 
-| Field    | Value         |
-| -------- | ------------- |
-| Email    | `admin@com`   |
-| Password | `password`    |
-| Role     | Administrator |
+| Field    | Value                 |
+| -------- | --------------------- |
+| Email    | `admin@optibuild.com` |
+| Password | `password`            |
+| Role     | Administrator         |
 
 **Change this password before deploying anywhere beyond a local development machine.**
 

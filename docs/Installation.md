@@ -23,13 +23,13 @@ This guide walks you through installing OptiBuild on a local development machine
 
 ## 1. Requirements
 
-| Software | Version | Notes |
-| --- | --- | --- |
-| PHP | 8.2 or newer | Extensions: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo` |
-| Composer | 2.x | <https://getcomposer.org/download/> |
-| Node.js | 20.19+ or 22.12+ | Required by Vite 7; npm is bundled |
-| MySQL | 8.0+ (or MariaDB 10.4+) | A database named `optibuild` is used by default |
-| Web browser | Any modern browser | Chrome, Edge, Firefox or Safari |
+| Software    | Version                 | Notes                                                                                           |
+| ----------- | ----------------------- | ----------------------------------------------------------------------------------------------- |
+| PHP         | 8.2 or newer            | Extensions: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo` |
+| Composer    | 2.x                     | <https://getcomposer.org/download/>                                                             |
+| Node.js     | 20.19+ or 22.12+        | Required by Vite 7; npm is bundled                                                              |
+| MySQL       | 8.0+ (or MariaDB 10.4+) | A database named `optibuild` is used by default                                                 |
+| Web browser | Any modern browser      | Chrome, Edge, Firefox or Safari                                                                 |
 
 Optional:
 
@@ -132,13 +132,13 @@ php artisan migrate --seed
 
 This creates all tables and runs the seeders in this order:
 
-| Seeder | What it creates |
-| --- | --- |
-| `RiskSettingSeeder` | Version 1 of the risk model settings (R², overall weights, thresholds) |
-| `UserSeeder` | The default administrator account (`admin@com`) |
-| `RiskRecommendationSeeder` | Default mitigation actions per category and severity |
-| `RiskCapSeeder` | Default input caps used for normalization |
-| `RiskLevelSeeder` | The five default risk levels (Very Low → Very High) |
+| Seeder                     | What it creates                                                        |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `RiskSettingSeeder`        | Version 1 of the risk model settings (R², overall weights, thresholds) |
+| `UserSeeder`               | The default administrator account (`admin@optibuild.com`)              |
+| `RiskRecommendationSeeder` | Default mitigation actions per category and severity                   |
+| `RiskCapSeeder`            | Default input caps used for normalization                              |
+| `RiskLevelSeeder`          | The five default risk levels (Very Low → Very High)                    |
 
 Notes:
 
@@ -274,25 +274,25 @@ With XAMPP/Apache, point a virtual host's document root at the project's `public
 
 Work through this checklist:
 
-| Check | Expected result |
-| --- | --- |
-| Open `/login` | Login page loads fully styled (no unstyled HTML) |
-| Sign in as `admin@com` / `password` | Redirected to the dashboard with a welcome message |
-| Sidebar | Dashboard, Projects, Analytics, Contractors, Weather, Configurations, User Management |
-| Create a project | Project appears under **Projects → Active** |
-| Run a risk assessment | Loader appears, then the result page shows overall/disruption/cost scores, levels, recommendations and AI status |
-| Analytics | Stat cards and 11 charts render after the skeletons |
-| Weather | Browser asks for location permission; current, hourly and 7-day data load |
-| Register a second account | OTP email arrives (or is written to the log with `MAIL_MAILER=log`); after verification the account can sign in as a regular user |
-| `php artisan about` | No configuration or database errors |
+| Check                                         | Expected result                                                                                                                   |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Open `/login`                                 | Login page loads fully styled (no unstyled HTML)                                                                                  |
+| Sign in as `admin@optibuild.com` / `password` | Redirected to the dashboard with a welcome message                                                                                |
+| Sidebar                                       | Dashboard, Projects, Analytics, Contractors, Weather, Configurations, User Management                                             |
+| Create a project                              | Project appears under **Projects → Active**                                                                                       |
+| Run a risk assessment                         | Loader appears, then the result page shows overall/disruption/cost scores, levels, recommendations and AI status                  |
+| Analytics                                     | Stat cards and 11 charts render after the skeletons                                                                               |
+| Weather                                       | Browser asks for location permission; current, hourly and 7-day data load                                                         |
+| Register a second account                     | OTP email arrives (or is written to the log with `MAIL_MAILER=log`); after verification the account can sign in as a regular user |
+| `php artisan about`                           | No configuration or database errors                                                                                               |
 
 ---
 
 ## Default accounts
 
-| Account | Email | Password | Role |
-| --- | --- | --- | --- |
-| Administrator | `admin@com` | `password` | admin |
+| Account       | Email                 | Password   | Role  |
+| ------------- | --------------------- | ---------- | ----- |
+| Administrator | `admin@optibuild.com` | `password` | admin |
 
 Public registration creates regular **user** accounts only. Additional administrators are created from **Settings → User Management** (the new account receives a random password by email).
 
@@ -302,17 +302,17 @@ Public registration creates regular **user** accounts only. Additional administr
 
 ## Daily development commands
 
-| Task | Command |
-| --- | --- |
-| Start the PHP server | `php artisan serve` |
-| Start Vite with hot reload | `npm run dev` |
-| Run both (plus the queue listener) | `composer run dev` |
-| Rebuild production assets | `npm run build` |
-| Apply new migrations | `php artisan migrate` |
-| Reset the database and reseed | `php artisan migrate:fresh --seed` |
-| Clear cached config/routes/views | `php artisan optimize:clear` |
-| Run the test suite | `php artisan test` |
-| Interactive shell | `php artisan tinker` |
+| Task                               | Command                            |
+| ---------------------------------- | ---------------------------------- |
+| Start the PHP server               | `php artisan serve`                |
+| Start Vite with hot reload         | `npm run dev`                      |
+| Run both (plus the queue listener) | `composer run dev`                 |
+| Rebuild production assets          | `npm run build`                    |
+| Apply new migrations               | `php artisan migrate`              |
+| Reset the database and reseed      | `php artisan migrate:fresh --seed` |
+| Clear cached config/routes/views   | `php artisan optimize:clear`       |
+| Run the test suite                 | `php artisan test`                 |
+| Interactive shell                  | `php artisan tinker`               |
 
 When Tailwind classes are added to Blade files, they are only compiled by a new `npm run build` (or by the running `npm run dev` process).
 
@@ -392,36 +392,36 @@ The session or CSRF token is stale. Confirm `APP_KEY` is set, that the `sessions
 
 1. **Environment**
 
-   ```dotenv
-   APP_ENV=production
-   APP_DEBUG=false
-   APP_URL=https://your-domain.example
-   ```
+    ```dotenv
+    APP_ENV=production
+    APP_DEBUG=false
+    APP_URL=https://your-domain.example
+    ```
 
-   Set real database and SMTP credentials. Never enable `APP_DEBUG` on a public server.
+    Set real database and SMTP credentials. Never enable `APP_DEBUG` on a public server.
 
 2. **Dependencies and build**
 
-   ```bash
-   composer install --no-dev --optimize-autoloader
-   npm ci
-   npm run build
-   ```
+    ```bash
+    composer install --no-dev --optimize-autoloader
+    npm ci
+    npm run build
+    ```
 
 3. **Database**
 
-   ```bash
-   php artisan migrate --force
-   ```
+    ```bash
+    php artisan migrate --force
+    ```
 
-   Seed only on a fresh database (`php artisan db:seed --force`), and change the default administrator password immediately afterwards.
+    Seed only on a fresh database (`php artisan db:seed --force`), and change the default administrator password immediately afterwards.
 
 4. **Storage and caches**
 
-   ```bash
-   php artisan storage:link
-   php artisan optimize        # config + route + view cache
-   ```
+    ```bash
+    php artisan storage:link
+    php artisan optimize        # config + route + view cache
+    ```
 
 5. **Remove `public/hot`** if it was copied from a development machine.
 
