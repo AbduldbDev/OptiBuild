@@ -180,8 +180,6 @@ function makeAssessment(User $user, ?Project $project = null, array $overrides =
         'cost_overrun_level' => 'Moderate',
         'overall_risk' => 40.25,
         'overall_level' => 'Low',
-        'disruption_r2' => 0.72,
-        'cost_r2' => 0.68,
         'disruption_breakdown' => [
             'project_management' => [
                 'label' => 'Project Management Practices',

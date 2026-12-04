@@ -21,6 +21,9 @@ class RiskSettingSeeder extends Seeder
 
                 'recommendation_threshold' => 41,
                 'high_threshold'           => 61,
+                
+                'regression_low_threshold'  => 33.33,
+                'regression_high_threshold' => 66.67,
             ]
         );
     }

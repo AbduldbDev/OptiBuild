@@ -27,9 +27,27 @@ class Store extends FormRequest
 
         $project = Project::findOrFail($id);
 
+        // Get all disruption and cost factors from config
+        $disruptionFactors = [];
+        $costFactors = [];
+        
+        foreach (config('risk.factors', []) as $key => $factor) {
+            if ($factor['model'] === 'disruption') {
+                $disruptionFactors[] = $key;
+            } elseif ($factor['model'] === 'cost') {
+                $costFactors[] = $key;
+            }
+        }
+
+        // Build validation rules for factors
         $factorRules = [];
         foreach (array_keys(config('risk.factors')) as $key) {
-            $factorRules["factor_$key"] = ['nullable', 'integer', 'between:1,5'];
+            // All disruption factors are required for regression model
+            if (in_array($key, $disruptionFactors)) {
+                $factorRules["factor_$key"] = ['required', 'integer', 'between:1,5'];
+            } else {
+                $factorRules["factor_$key"] = ['nullable', 'integer', 'between:1,5'];
+            }
         }
 
         $rating = ['required', 'integer', 'between:1,5'];

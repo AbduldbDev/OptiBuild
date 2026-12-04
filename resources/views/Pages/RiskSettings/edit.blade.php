@@ -46,6 +46,22 @@
 
             <hr class="relative border-border/60">
 
+            <section class="relative flex flex-col gap-space-md">
+                <h2 class="text-sm font-semibold text-primary-light">Regression level thresholds (0-100)</h2>
+                <p class="text-xs text-muted">Controls Low/Moderate/High classification for all risk scores</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                    <x-form.input name="regression_low_threshold" type="number" step="0.01" min="0"
+                        max="100" label="Low threshold (below)" required :value="old('regression_low_threshold', $current->regression_low_threshold)"
+                        hint="Scores below this are Low risk." />
+
+                    <x-form.input name="regression_high_threshold" type="number" step="0.01" min="0" max="100"
+                        label="High threshold (at or above)" required :value="old('regression_high_threshold', $current->regression_high_threshold)"
+                        hint="Scores at or above this are High risk. Between = Moderate." />
+                </div>
+            </section>
+
+            <hr class="relative border-border/60">
+
             <x-form.input name="remarks" label="Reason for change" placeholder="e.g. Updated weights based on recent project data"
                 :value="old('remarks')" hint="Optional. Shown in the version history." />
 

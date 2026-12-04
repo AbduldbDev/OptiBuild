@@ -23,14 +23,12 @@ class Store extends FormRequest
     public function rules(): array
     {
         return [
-            'r_squared_disruption'      => ['required', 'numeric', 'between:0,1'],
-            'r_squared_cost'            => ['required', 'numeric', 'between:0,1'],
-            'r_squared_strong'          => ['required', 'numeric', 'between:0,1', 'gte:r_squared_moderate'],
-            'r_squared_moderate'        => ['required', 'numeric', 'between:0,1'],
             'overall_weight_disruption' => ['required', 'numeric', 'between:0,1'],
             'overall_weight_cost'       => ['required', 'numeric', 'between:0,1'],
             'recommendation_threshold'  => ['required', 'integer', 'between:0,100'],
             'high_threshold'            => ['required', 'integer', 'between:0,100', 'gt:recommendation_threshold'],
+            'regression_low_threshold'  => ['required', 'numeric', 'between:0,100'],
+            'regression_high_threshold' => ['required', 'numeric', 'between:0,100', 'gt:regression_low_threshold'],
             'remarks'                   => ['nullable', 'string', 'max:255'],
         ];
     }

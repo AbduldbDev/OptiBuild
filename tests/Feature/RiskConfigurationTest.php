@@ -8,14 +8,12 @@ use App\Models\RiskSetting;
 function riskSettingsPayload(array $overrides = []): array
 {
     return array_merge([
-        'r_squared_disruption' => 0.72,
-        'r_squared_cost' => 0.68,
-        'r_squared_strong' => 0.70,
-        'r_squared_moderate' => 0.50,
         'overall_weight_disruption' => 0.50,
         'overall_weight_cost' => 0.50,
         'recommendation_threshold' => 41,
         'high_threshold' => 61,
+        'regression_low_threshold' => 33.33,
+        'regression_high_threshold' => 66.67,
         'remarks' => 'Adjusted in tests',
     ], $overrides);
 }
@@ -61,7 +59,7 @@ it('shows the current risk settings', function () {
     $this->actingAs(adminUser())
         ->get(route('risk-settings.edit'))
         ->assertOk()
-        ->assertSee('0.72');
+        ->assertSee('Model Settings');
 });
 
 it('creates a new settings version when values change', function () {
@@ -91,22 +89,18 @@ it('does not create a version when nothing changed', function () {
 it('validates risk settings', function () {
     $this->actingAs(adminUser())
         ->put(route('risk-settings.update'), [
-            'r_squared_disruption' => 2,
-            'r_squared_cost' => -1,
-            'r_squared_strong' => 0.4,
-            'r_squared_moderate' => 0.6,
             'overall_weight_disruption' => 2,
             'overall_weight_cost' => -1,
             'recommendation_threshold' => 80,
             'high_threshold' => 70,
+            'regression_low_threshold' => 80,
+            'regression_high_threshold' => 70,
         ])
         ->assertSessionHasErrors([
-            'r_squared_disruption',
-            'r_squared_cost',
-            'r_squared_strong',
             'overall_weight_disruption',
             'overall_weight_cost',
             'high_threshold',
+            'regression_high_threshold',
         ]);
 });
 

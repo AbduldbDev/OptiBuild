@@ -85,7 +85,9 @@ class RiskAssessmentService
                 'overall_level'      => $result['overall']['level'],
 
                 'disruption_breakdown' => $result['disruption']['categories'],
+                'disruption_regression' => $result['disruption']['regression'] ?? null,
                 'cost_breakdown'       => $result['cost']['categories'],
+                'cost_regression'      => $result['cost']['regression'] ?? null,
                 'recommendations'      => $result['recommendations'],
                 'summary'              => $result['summary'],
 
@@ -113,10 +115,54 @@ class RiskAssessmentService
     public function assess(array $data): array
     {
         $indicators = $this->computeIndicators($data);
+        $rawRatings = $data['factors'] ?? [];
 
-        $disruption = $this->scoreModel('disruption', $indicators);
-        $cost       = $this->scoreModel('cost', $indicators);
+        // Use regression for cost overrun if enabled, otherwise use weighted mean
+        $regressionService = app(RegressionService::class);
+        
+        try {
+            $costRegression = $regressionService->calculateCostOverrun($rawRatings);
+            $cost = [
+                'label' => 'Cost Overrun Risk',
+                'score' => $costRegression['score'],
+                'level' => $costRegression['level'],
+                'categories' => $this->scoreModel('cost', $indicators)['categories'], // Keep category breakdowns
+                'regression' => [
+                    'y' => $costRegression['y'],
+                    'domain_means' => $costRegression['domain_means'],
+                    'intercept' => $costRegression['details']['intercept'],
+                    'coefficients' => $costRegression['details']['coefficients'],
+                    'r_squared' => $costRegression['details']['r_squared'],
+                ],
+            ];
+        } catch (\Exception $e) {
+            // Fallback to weighted mean if regression fails
+            $cost = $this->scoreModel('cost', $indicators);
+        }
 
+        // Check if disruption regression is available
+        $disruptionRegression = $regressionService->calculateDisruption($rawRatings);
+        
+        if ($disruptionRegression !== null) {
+            $disruption = [
+                'label' => 'Project Disruption Risk',
+                'score' => $disruptionRegression['score'],
+                'level' => $disruptionRegression['level'],
+                'categories' => $this->scoreModel('disruption', $indicators)['categories'], // Keep category breakdowns
+                'regression' => [
+                    'y' => $disruptionRegression['y'],
+                    'domain_means' => $disruptionRegression['domain_means'],
+                    'intercept' => $disruptionRegression['details']['intercept'],
+                    'coefficients' => $disruptionRegression['details']['coefficients'],
+                    'r_squared' => $disruptionRegression['details']['r_squared'],
+                ],
+            ];
+        } else {
+            // Use weighted mean for disruption
+            $disruption = $this->scoreModel('disruption', $indicators);
+        }
+
+        // Calculate overall score for backward compatibility (but it will be hidden in UI)
         $w = $this->settings()['overall_weights'];
         $overallScore = $this->weightedMean([
             [$disruption['score'], $w['disruption']],
@@ -124,7 +170,7 @@ class RiskAssessmentService
         ]);
         $overall = [
             'score' => round($overallScore, 2),
-            'level' => $this->level($overallScore)['label'],
+            'level' => $this->classifyRegressionLevel($overallScore),
         ];
 
         return [
@@ -152,21 +198,25 @@ class RiskAssessmentService
         $required  = max(1, (float) $d['required_workforce']);
         $available = (float) $d['available_workforce'];
 
-        $core = [
+        // Core indicators - these get normalized to 0-100
+        $normalized = [
             'schedule_slippage'  => $this->cap(max(0, $d['planned_completion'] - $d['actual_completion']), $caps['schedule_slippage_points']),
             'timeline_lag'       => $this->cap(max(0, $elapsed - $d['actual_completion']), $caps['timeline_lag_points']),
             'delays_encountered' => $this->cap($d['delays_count'], $caps['delays_count']),
             'subcontractor'      => $this->ordinal($d['subcontractor_performance']),
 
-            'workforce_shortage' => $this->clamp(max(0, $required - $available) / $required * 100),
+            // Note: Use unique key to avoid overwriting factor ratings
+            'workforce_shortage_normalized' => $this->clamp(max(0, $required - $available) / $required * 100),
 
             'delivery_status'       => $this->ordinal($d['material_delivery_status']),
             'equipment_unavailable' => $this->clamp(100 - (float) $d['equipment_availability']),
 
-            'cash_flow'  => $this->ordinal($d['cash_flow_status']),
+            // Note: Use unique key to avoid overwriting factor ratings
+            'cash_flow_normalized'  => $this->ordinal($d['cash_flow_status']),
             'budget_gap' => $this->cap(max(0, $d['budget_utilized'] - $d['actual_completion']), $caps['budget_gap_points']),
 
-            'weather_delays' => $this->cap($d['weather_delay_days'], $caps['weather_delay_days']),
+            // Note: Use unique key to avoid overwriting factor ratings
+            'weather_delays_normalized' => $this->cap($d['weather_delay_days'], $caps['weather_delay_days']),
             'permit_issues'  => $this->ordinal($d['permit_issues']),
 
             'material_variance'  => $this->cap(max(0, $d['material_cost_variance']), $caps['cost_variance_percent']),
@@ -179,13 +229,14 @@ class RiskAssessmentService
         ];
 
         // Table 1 / Table 2 indicators rated 1-5 on the form (config('risk.factors')).
+        // These are kept as 0-100 normalized values for category scoring
         $factors = [];
         foreach (array_keys(config('risk.factors', [])) as $key) {
             $value = $d['factors'][$key] ?? null;
             $factors[$key] = ($value === null || $value === '') ? null : $this->ordinal($value);
         }
 
-        return $core + $factors;
+        return $normalized + $factors;
     }
 
     // Weighted aggregation and final normalization
@@ -241,7 +292,7 @@ class RiskAssessmentService
                 'label'      => $cat['label'],
                 'weight'     => $catWeight,
                 'score'      => round($categoryScore, 2),
-                'level'      => $this->level($categoryScore)['label'],
+                'level'      => $this->classifyRegressionLevel($categoryScore), // Use new 3-level system
                 'indicators' => $subs,
             ];
         }
@@ -251,7 +302,7 @@ class RiskAssessmentService
         return [
             'label'      => $definition['label'],
             'score'      => round($score, 2),
-            'level'      => $this->level($score)['label'],
+            'level'      => $this->classifyRegressionLevel($score), // Use new 3-level system
             'categories' => $categories,
         ];
     }
@@ -281,17 +332,21 @@ class RiskAssessmentService
     // Recommendations
     protected function buildRecommendations(array $disruption, array $cost): array
     {
-        $s         = $this->settings();
-        $threshold = $s['recommendation_threshold'];
-        $high      = $s['high_threshold'];
-        $items     = [];
+        $recommendationLevels = config('regression.recommendation_levels', ['Moderate', 'High']);
+        $items = [];
 
         foreach (['disruption' => $disruption, 'cost' => $cost] as $type => $model) {
             foreach ($model['categories'] as $key => $cat) {
-                if (! empty($cat['no_data']) || $cat['score'] < $threshold) {
+                if (!empty($cat['no_data'])) {
                     continue;
                 }
-                $severity = $cat['score'] >= $high ? 'high' : 'moderate';
+                
+                // Check if category level warrants a recommendation
+                if (!in_array($cat['level'], $recommendationLevels)) {
+                    continue;
+                }
+                
+                $severity = $cat['level'] === 'High' ? 'high' : 'moderate';
                 $actions  = $this->recommendationActions($key, $severity);
 
                 $items[] = [
@@ -360,6 +415,25 @@ class RiskAssessmentService
         }
 
         return end($levels);
+    }
+
+    /**
+     * Classify a risk percentage using the new 3-level system (Low/Moderate/High).
+     */
+    protected function classifyRegressionLevel(float $percent): string
+    {
+        // Get thresholds from risk_settings table (database-managed)
+        $thresholds = $this->settings()['regression_thresholds'];
+
+        if ($percent < $thresholds['low']) {
+            return 'Low';
+        }
+
+        if ($percent >= $thresholds['high']) {
+            return 'High';
+        }
+
+        return 'Moderate';
     }
 
     /** Time elapsed (up to $asOf, default today) as a % of the planned duration (0-100). */

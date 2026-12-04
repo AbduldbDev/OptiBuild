@@ -17,6 +17,8 @@ class RiskSetting extends Model
         'overall_weight_cost',
         'recommendation_threshold',
         'high_threshold',
+        'regression_low_threshold',
+        'regression_high_threshold',
         'remarks',
     ];
 
@@ -25,6 +27,8 @@ class RiskSetting extends Model
         'overall_weight_cost'       => 'float',
         'recommendation_threshold'  => 'integer',
         'high_threshold'            => 'integer',
+        'regression_low_threshold'  => 'float',
+        'regression_high_threshold' => 'float',
     ];
 
 
@@ -33,6 +37,8 @@ class RiskSetting extends Model
         'overall_weight_cost',
         'recommendation_threshold',
         'high_threshold',
+        'regression_low_threshold',
+        'regression_high_threshold',
     ];
 
     protected static function booted(): void
@@ -58,6 +64,8 @@ class RiskSetting extends Model
             'overall_weight_cost'       => config('risk.overall_weights.cost'),
             'recommendation_threshold'  => config('risk.recommendation_threshold'),
             'high_threshold'            => config('risk.high_threshold'),
+            'regression_low_threshold'  => config('regression.thresholds.low'),
+            'regression_high_threshold' => config('regression.thresholds.high'),
         ];
     }
 
@@ -75,6 +83,10 @@ class RiskSetting extends Model
                 ],
                 'recommendation_threshold' => (int) $v['recommendation_threshold'],
                 'high_threshold'           => (int) $v['high_threshold'],
+                'regression_thresholds' => [
+                    'low'  => (float) $v['regression_low_threshold'],
+                    'high' => (float) $v['regression_high_threshold'],
+                ],
                 'model_weights'            => RiskWeight::resolved()['weights'],
             ];
         });

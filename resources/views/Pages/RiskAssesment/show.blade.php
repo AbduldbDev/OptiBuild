@@ -70,7 +70,7 @@
     ];
     $colorFor = fn($label) => $levelColors[$label] ?? ($classicColors[$label] ?? 'gray');
 
-    $usedLevels = collect([$assessment->overall_level, $assessment->disruption_level, $assessment->cost_overrun_level])
+    $usedLevels = collect([$assessment->disruption_level, $assessment->cost_overrun_level])
         ->merge(collect($assessment->disruption_breakdown)->pluck('level'))
         ->merge(collect($assessment->cost_breakdown)->pluck('level'))
         ->merge(collect($assessment->recommendations)->pluck('level'))
@@ -83,22 +83,18 @@
 
     $scores = [
         [
-            'title' => 'Overall Project Risk',
-            'score' => $assessment->overall_risk,
-            'level' => $assessment->overall_level,
-            'note' => null,
-        ],
-        [
             'title' => 'Project Disruption Risk',
             'score' => $assessment->disruption_risk,
             'level' => $assessment->disruption_level,
             'note' => null,
+            'regression' => $assessment->disruption_regression,
         ],
         [
             'title' => 'Cost Overrun Risk',
             'score' => $assessment->cost_overrun_risk,
             'level' => $assessment->cost_overrun_level,
             'note' => null,
+            'regression' => $assessment->cost_regression,
         ],
     ];
     $breakdowns = [
@@ -257,7 +253,7 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-space-md md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-space-md md:grid-cols-2">
             @foreach ($scores as $s)
                 <div
                     class="flex flex-col gap-3 rounded-[20px] border border-border/60 bg-surface p-space-lg shadow-[0_4px_24px_rgba(23,69,121,0.06)]">
@@ -272,8 +268,46 @@
                         <div class="h-full rounded-full {{ $colors[$s['level']]['bar'] }}"
                             style="width: {{ $s['score'] }}%"></div>
                     </div>
-                    @if ($s['note'])
-                        <p class="text-xs text-muted">Model fit: {{ $s['note'] }}</p>
+                    
+                    @if (!empty($s['regression']))
+                        <div class="mt-2 space-y-1 border-t border-border/60 pt-3">
+                            <p class="text-xs font-semibold text-muted">Regression Model Details</p>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div>
+                                    <span class="text-muted">Y value:</span>
+                                    <span class="font-mono font-semibold">{{ number_format($s['regression']['y'], 4) }}</span>
+                                </div>
+                                <div>
+                                    <span class="text-muted">Intercept:</span>
+                                    <span class="font-mono font-semibold">{{ number_format($s['regression']['intercept'], 4) }}</span>
+                                </div>
+                            </div>
+                            
+                            @if ($s['regression']['r_squared'] !== null)
+                                <div class="text-xs">
+                                    <span class="text-muted">R² (variance explained):</span>
+                                    <span class="font-mono font-semibold">{{ number_format($s['regression']['r_squared'], 4) }}</span>
+                                </div>
+                            @endif
+                            
+                            <details class="text-xs">
+                                <summary class="cursor-pointer text-muted hover:text-foreground">Domain Means & Coefficients</summary>
+                                <div class="mt-2 space-y-1">
+                                    @foreach ($s['regression']['coefficients'] as $domain => $coef)
+                                        @php
+                                            $mean = $s['regression']['domain_means'][$domain] ?? null;
+                                            $label = str_replace('_', ' ', ucfirst($domain));
+                                        @endphp
+                                        <div class="flex justify-between gap-2 rounded bg-surface-container/50 px-2 py-1">
+                                            <span class="text-muted">{{ $label }}:</span>
+                                            <span class="font-mono">
+                                                {{ $mean !== null ? number_format($mean, 2) : 'N/A' }} × {{ number_format($coef, 4) }}
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </details>
+                        </div>
                     @endif
                 </div>
             @endforeach
