@@ -263,6 +263,7 @@ The weather page needs no key: it uses the browser's geolocation with Open-Meteo
 | [Installation guide](docs/Installation.md)                | Prerequisites, setup, seeding, mail, AI, deployment and troubleshooting                                                                                                                                                               |
 | [User manual](docs/Users%20Manual.md)                     | Registration, projects, risk assessments, analytics, weather, contractors and administration                                                                                                                                          |
 | [Risk Computation Explained](docs/Computation%20Guide.md) | **Complete guide** explaining how risk is calculated from user input to final recommendations. Covers calibration weights, indicator weights, category weights, risk caps normalization, and the full computation flow with examples. |
+| [SOP 1–4 Implementation Guide](docs/SOP-1-4-Implementation-Guide.md) | Explains how SOP 1–4 are implemented and computed, including the actual 390-project survey figures, regression coefficients, three-tier classification, and Spearman correlation results. |
 | [How the System Works](docs/how-the-system-works.md)      | **Non-technical guide** explaining the MVC architecture, request flow, and how the system processes data. Perfect for clients and stakeholders with zero coding knowledge.                                                            |
 
 ## License
