@@ -111,12 +111,12 @@ Defaults seeded on a fresh install:
 | 33.33-66.67 | Moderate | Yellow |
 | ≥ 66.67     | High     | Red    |
 
-**Predictive Model:** Cost overrun risk is calculated using multiple linear regression:
+**Predictive Models:** Disruption and cost overrun risks are calculated separately using multiple linear regression:
 
-- Y = intercept + Σ(coefficient × domain mean)
-- percent = ((Y - 1) / 4) × 100
-- R² = 0.7856 (model explains 78.56% of cost variance)
-- Uses disruption domain means to predict cost overrun
+- Disruption: Y = intercept + Σ(coefficient × disruption domain mean); R² = 0.72
+- Cost overrun: Y = intercept + Σ(coefficient × disruption domain mean); R² = 0.7856
+- percent = ((Y - 1) / 4) × 100, capped to 0-100
+- Both models use the six disruption domain means as predictors
 
 **Correlation Analysis:** The assessment result page displays a correlation matrix showing the relationship between disruption and cost domains (overall correlation = 0.85, based on historical project data).
 

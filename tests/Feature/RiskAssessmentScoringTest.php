@@ -60,6 +60,25 @@ function assessWith(array $input): array
     return app(RiskAssessmentService::class)->assess($input);
 }
 
+it('uses the deployed disruption regression equation', function () {
+    $result = assessWith(scoringInput([
+        'factors' => array_fill_keys(array_keys(config('risk.factors')), 3),
+    ]));
+
+    expect($result['disruption']['regression'])->not->toBeNull()
+        ->and($result['disruption']['regression']['intercept'])->toBe(0.0)
+        ->and($result['disruption']['regression']['coefficients'])->toHaveKeys([
+            'project_management',
+            'labor',
+            'material_supply',
+            'financial',
+            'environmental',
+            'political',
+        ])
+        ->and($result['disruption']['regression']['domain_means'])->toHaveKey('project_management')
+        ->and($result['disruption']['score'])->toBe(50.0);
+});
+
 it('scores a best-case project at the bottom of the scale', function () {
     $result = assessWith(scoringInput());
 

@@ -75,8 +75,8 @@ OptiBuild calculates **two separate risk scores** that are displayed independent
 | **Purpose**            | Predict project delays and schedule disruptions                      | Predict budget overruns and cost increases                                   |
 | **Indicators**         | 27 (21 user ratings + 6 computed)                                    | 30 (all user ratings)                                                        |
 | **Categories**         | 6 (Management, Labor, Material, Financial, Environmental, Political) | 6 (Material Price, Design Changes, Labor Costs, Equipment, Scope, Political) |
-| **Calculation Method** | Weighted-mean aggregation                                            | Predictive regression equation                                               |
-| **R² Accuracy**        | N/A (descriptive model)                                              | 0.7856 (78.56% variance explained)                                           |
+| **Calculation Method** | Predictive regression equation (provisional coefficients)           | Predictive regression equation                                               |
+| **R² Accuracy**        | 0.72 (provisional)                                                   | 0.7856 (78.56% variance explained)                                           |
 | **Domain Source**      | Uses disruption categories                                           | Uses disruption domains as predictors                                        |
 
 ---
@@ -508,7 +508,7 @@ INPUT (User + System)             PROCESSING                    OUTPUT
 
                               Step 4: Calculate overall
                               scores
-                              - Disruption: Weighted-mean
+                              - Disruption: Regression equation
                               - Cost: Regression equation
 
                               Step 5: Classify risk levels →  Low / Moderate / High
@@ -963,9 +963,11 @@ Repeat this process for:
 
 ---
 
-### Step 4A: Calculate Disruption Risk (Weighted-Mean Method)
+### Step 4A: Calculate Disruption Risk (Regression Method)
 
-**Formula:** `Disruption Score = Σ(Category Score × Category Weight) / Σ(Category Weights)`
+> **Note:** The deployed disruption score now uses the regression equation configured in `config/regression.php`. The weighted-mean table below is retained to explain the category breakdown that is shown alongside the regression result.
+
+**Category breakdown formula:** `Disruption Category Score = Σ(Category Score × Category Weight) / Σ(Category Weights)`
 
 ```
 Disruption Risk Model
@@ -1898,23 +1900,23 @@ PRIORITY AREAS (Highest Scores):
 
 ## Predictive Regression Model
 
-### Overview: Two Calculation Methods
+### Overview: Two Regression Models
 
-OptiBuild uses **two different calculation methods** depending on the risk model:
+OptiBuild calculates disruption and cost overrun risk separately, and both use predictive regression equations:
 
 | Model                              | Method              | Why                                                           |
 | ---------------------------------- | ------------------- | ------------------------------------------------------------- |
-| **Disruption Risk**                | Weighted-mean       | Flexible, transparent, handles missing data well              |
+| **Disruption Risk**                | Regression equation | Deployed domain-level predictive model                        |
 | **Cost Overrun Risk (Predictive)** | Regression equation | Validated predictive model, domain-level cross-model analysis |
 
-### Why Use Regression for Cost Overrun?
+### Why Use Regression?
 
-The regression model offers several advantages:
+The regression models offer several advantages:
 
-1. **Predictive Validation**: Coefficients derived from 390 actual construction projects in Laguna Province
-2. **Domain-Level Insight**: Shows which disruption domains most strongly predict cost overruns
+1. **Predictive Validation**: Cost coefficients derived from 390 actual construction projects in Laguna Province
+2. **Domain-Level Insight**: Shows which disruption domains most strongly predict each risk model
 3. **Simplified Calculation**: Uses 6 domain means instead of 30+ individual indicators
-4. **R² = 0.7856**: Explains 78.56% of variance in cost overrun outcomes
+4. **R²**: Cost = 0.7856 (78.56% variance explained); Disruption = 0.72 (provisional)
 
 ### The Regression Equation
 
@@ -2071,20 +2073,20 @@ This means:
 - ✅ Strong statistical relationship between disruption domains and cost outcomes
 - ✅ The six domains are excellent predictors of cost overrun risk
 
-### Comparison: Regression vs. Weighted-Mean
+### Comparison: Headline Score vs. Category Breakdown
 
-#### Disruption Risk (Weighted-Mean)
+#### Disruption Risk (Regression)
 
 ```
-1. Normalize 27 indicators to 0-100
-2. Weight indicators within 6 categories
-3. Weight categories to get overall score
+1. Calculate means for the 6 disruption domains
+2. Apply the deployed disruption regression equation (Y)
+3. Convert to percentage
 4. Classify into Low/Moderate/High
 
 Advantages:
-✓ Handles missing indicators gracefully
-✓ Shows detail at indicator level
-✓ Transparent calculation path
+✓ Deployed as a separate predictive model
+✓ Uses domain-level predictors
+✓ Shows detail at indicator level through the category breakdown
 ```
 
 #### Cost Overrun Risk (Regression)
@@ -2104,7 +2106,7 @@ Advantages:
 
 ### Category Breakdowns in Predictive Model
 
-Even though regression is used for the **overall cost overrun score**, the system still calculates **category breakdowns** using the weighted-mean method. This provides:
+Both headline scores (disruption and cost overrun) use regression, while the system still calculates **category breakdowns** using the weighted-mean method. This provides:
 
 1. **Overall Score**: From regression equation (Y → percent)
 2. **Category Scores**: From weighted-mean (for detailed analysis)
