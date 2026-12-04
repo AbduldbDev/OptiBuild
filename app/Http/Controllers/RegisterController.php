@@ -17,7 +17,7 @@ class RegisterController extends Controller
 
     public function showRegisterForm()
     {
-        return view('auAuthth.register');
+        return view('Auth.register');
     }
 
     public function register(RegisterRequest $request)
