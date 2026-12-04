@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\RiskSetting;
+use App\Models\RiskWeight;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -40,8 +41,7 @@ class RiskSettingService
         }
 
         $data = RiskSetting::create($data + [
-            'user_id'       => Auth::id(),
-            'model_weights' => RiskSetting::buildWeights($latest?->model_weights),
+            'user_id' => Auth::id(),
         ]);
 
         return $data;
@@ -88,7 +88,7 @@ class RiskSettingService
 
         Validator::make($input, $rules)->validate();
 
-        $weights = RiskSetting::buildWeights($input['weights']);
+        $weights = RiskWeight::buildWeights($input['weights']);
 
         $errors = [];
 
@@ -115,28 +115,19 @@ class RiskSettingService
             throw ValidationException::withMessages($errors);
         }
 
-        $latest = RiskSetting::latestVersion();
+        // Check if weights have changed
+        $latestWeights = RiskWeight::getLatest();
 
-        if (
-            RiskSetting::buildWeights($latest?->model_weights)
-            == $weights
-        ) {
+        if ($latestWeights == $weights) {
             return 'unchanged';
         }
 
-        $base = $latest
-            ? $latest->only(RiskSetting::VALUE_FIELDS)
-            : Arr::only(
-                RiskSetting::defaults(),
-                RiskSetting::VALUE_FIELDS
-            );
-
-        RiskSetting::create(array_merge($base, [
-            'model_weights' => $weights,
-            'user_id' => $userId,
-            'remarks' => ($input['remarks'] ?? null)
-                ?: 'Model weights updated',
-        ]));
+        // Create new version in RiskWeight table
+        RiskWeight::createVersion(
+            weights: $weights,
+            userId: $userId,
+            remarks: ($input['remarks'] ?? null) ?: 'Model weights updated'
+        );
 
         return 'updated';
     }

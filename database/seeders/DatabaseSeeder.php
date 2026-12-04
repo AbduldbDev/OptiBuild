@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(RiskSettingSeeder::class);
+        $this->call(RiskWeightSeeder::class);
         $this->call(UserSeeder::class);
         $this->call(RiskRecommendationSeeder::class);
         $this->call(RiskCapSeeder::class);

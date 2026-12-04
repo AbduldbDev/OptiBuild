@@ -11,16 +11,14 @@ return new class extends Migration
     {
         Schema::create('risk_recommendations', function (Blueprint $table) {
             $table->id();
-            $table->string('category_key', 60);              // e.g. project_management, political_cost
-            $table->string('severity', 10);                  // moderate | high
+            $table->string('category_key', 60);
+            $table->string('severity', 10);
             $table->text('action');
             $table->boolean('is_active')->default(true);
             $table->unsignedInteger('sort_order')->default(0);
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
-
-            // Not unique on purpose: a category + severity can have several recommendations.
             $table->index(['category_key', 'severity', 'is_active']);
         });
     }
